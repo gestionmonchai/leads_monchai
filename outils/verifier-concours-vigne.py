@@ -49,7 +49,7 @@ try:
    page.screenshot(path=str(args.sortie/f'accueil-{width}.png'),full_page=True)
    page.locator('#try-gesture').click()
    expect(page.locator('#contact-dialog')).to_be_visible()
-   for name in ['monchaiNews','jobvinumNews']:
+   for name in ['monchaiNews','jobvinumNews','bottleflowNews']:
     expect(page.locator(f'[name={name}]')).not_to_be_checked()
     assert not page.locator(f'[name={name}]').get_attribute('required')
    page.screenshot(path=str(args.sortie/f'formulaire-{width}.png'))

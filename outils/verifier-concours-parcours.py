@@ -15,7 +15,7 @@ server=None
 if args.public:base='https://monchai.fr'
 else:
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(root)));threading.Thread(target=server.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{server.server_port}'
-report={'base':base,'formats':[],'errors':[],'transmissions':[],'controles':[]}
+report={'base':base,'formats':[],'errors':[],'transmissions':[],'acces':'session simulée pour les ateliers, aucune inscription réelle','controles':[]}
 def screenshot(p,name,width):
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),name
     p.screenshot(path=str(args.sortie/f'{name}-{width}.png'),full_page=True,animations='disabled')
@@ -30,10 +30,11 @@ try:
         browser=pw.chromium.launch()
         for width in (320,390,768,1440):
             ctx=browser.new_context(viewport={'width':width,'height':1000},is_mobile=width<700,has_touch=width<700,accept_downloads=True)
-            p=ctx.new_page();p.on('pageerror',lambda e:report['errors'].append(str(e)));p.on('request',lambda r:report['transmissions'].append(r.url) if r.method!='GET' or not r.url.startswith(base+'/') else None)
+            ctx.add_init_script("sessionStorage.setItem('monchai-contact-token','00000000-0000-4000-8000-000000000001')")
+            ctx.route('**/api/contact/session',lambda r:r.fulfill(status=200,body='{"registered":true}',headers={'Content-Type':'application/json','Access-Control-Allow-Origin':'*'}))
+            p=ctx.new_page();p.on('pageerror',lambda e:report['errors'].append(str(e)));p.on('request',lambda r:report['transmissions'].append(r.url) if '/api/contact/session' not in r.url and (r.method!='GET' or not r.url.startswith(base+'/')) else None)
             response=p.goto(base+'/concours/millesime/',wait_until='networkidle');assert response.status==200
-            screenshot(p,'accueil',width);p.locator('button[type=submit]').click();expect(p.locator('#registration')).to_be_visible()
-            p.locator('#sample-profile').click();expect(p.locator('#news')).not_to_be_checked();p.locator('button[type=submit]').click();expect(p.locator('#ready')).to_be_visible();p.locator('#start').click()
+            screenshot(p,'accueil',width);p.locator('#launch-profile').click();expect(p.locator('#ready')).to_be_visible();p.locator('#start').click()
             expect(p.locator('#campaign-title')).to_have_text('Le geste juste')
             expect(p.locator('#guide-count')).to_contain_text('Atelier 1 / 6 · Geste 1 / 4');expect(p.locator('.branch-button[data-branch="B"]')).not_to_be_visible()
             screenshot(p,'guide-depart',width)
@@ -72,10 +73,10 @@ try:
             content=Path(d.value.path()).read_text(encoding='utf-8');assert 'camille@example.org' not in content and 'Camille' not in content;assert 'diagnostic' not in d.value.suggested_filename;report['controles'].append({'largeur':width,'portrait_telecharge_sans_coordonnees':True})
             p.locator('#reveal').click();expect(p.locator('#surprise-open')).to_contain_text('aucun lot attribué');screenshot(p,'portrait',width)
             p.locator('#replay').click();p.locator('#start').click();p.locator('#leave-game').click();p.locator('#exit-cancel').click();expect(p.locator('#pause-panel')).to_be_visible();p.locator('#resume').click();p.locator('#leave-game').click();p.locator('#exit-confirm').click();expect(p.locator('#registration')).to_be_visible()
-            assert p.evaluate('localStorage.length===0 && sessionStorage.length===0');report['formats'].append(width);ctx.close()
-        ctx=browser.new_context(java_script_enabled=False);p=ctx.new_page();p.goto(base+'/concours/millesime/');expect(p.locator('#firstname')).to_be_disabled();expect(p.locator('button[type=submit]')).to_be_disabled();ctx.close();browser.close()
+            assert p.evaluate('localStorage.length===0 && sessionStorage.length===1');report['formats'].append(width);ctx.close()
+        ctx=browser.new_context(java_script_enabled=False);p=ctx.new_page();p.goto(base+'/concours/millesime/');expect(p.locator('#launch-profile')).to_be_disabled();ctx.close();browser.close()
         assert not report['errors'],report['errors'];assert not report['transmissions'],report['transmissions']
-        report['controles']+=['six ateliers guidés, un geste à la fois','commande montrée et focus transmis','taille A/B puis C/D','retour au geste précédent sans perte','bilan court et détails dépliables','choix de récolte explicite sans valeur préremplie','prélèvement cinq zones','vanne et réglage thermique','alerte malo et plan ordonné','papier et confirmation enzymatique','volume et réserve d’ouillage','portrait et carnet complet','premier score conservé après réessai','pause/aide/sortie','aucun envoi ou stockage','formulaire désactivé sans JavaScript']
+        report['controles']+=['six ateliers guidés, un geste à la fois','commande montrée et focus transmis','taille A/B puis C/D','retour au geste précédent sans perte','bilan court et détails dépliables','choix de récolte explicite sans valeur préremplie','prélèvement cinq zones','vanne et réglage thermique','alerte malo et plan ordonné','papier et confirmation enzymatique','volume et réserve d’ouillage','portrait et carnet complet','premier score conservé après réessai','pause/aide/sortie','aucun envoi de coordonnées, session d’accès simulée','lancement désactivé sans JavaScript']
 finally:
     if server:server.shutdown()
     (args.sortie/'verification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')

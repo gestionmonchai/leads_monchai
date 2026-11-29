@@ -10,7 +10,7 @@
     phase=name;for(const id of ['registration','ready','campaign','result'])$(id).hidden=id!==name;
     document.body.classList.toggle('playing',name==='campaign');
     document.querySelectorAll('.steps li').forEach((li,i)=>{li.removeAttribute('aria-current');if(i===(name==='registration'?0:name==='result'?2:1))li.setAttribute('aria-current','step');});
-    const target=name==='registration'?$('firstname'):$(name==='campaign'?'campaign-title':name+'-title');target.focus({preventScroll:true});
+    const target=name==='registration'?$('launch-profile'):$(name==='campaign'?'campaign-title':name+'-title');target.focus({preventScroll:true});
     if(name!=='registration')$(name).scrollIntoView({block:'start',behavior:'instant'});
   }
   function progress(){
@@ -104,8 +104,7 @@
   function resume(){if(!paused||phase!=='campaign')return;paused=false;$('pause-panel').hidden=true;$('campaign-content').hidden=beforePause!=='activity';$('debrief').hidden=beforePause!=='debrief';$('pause').hidden=false;window.AtelierTaille.resume();$(beforePause==='activity'?'campaign-title':'debrief-title').focus();}
   function back(){window.AtelierTaille.stop();window.Guidage.stop();records=[];index=0;paused=false;show('registration');}
   $('ready-map').innerHTML=P.steps.map((s,i)=>`<div><span>${icons[i]}</span><p><strong>${s.title}</strong><small>${s.season}</small></p></div>`).join('');
-  $('form-fields').disabled=false;$('sample-profile').addEventListener('click',()=>{for(const [id,v]of Object.entries({firstname:'Camille',lastname:'Martin',email:'camille@example.org',estate:'Domaine de démonstration'}))$(id).value=v;$('demo-consent').checked=true;$('news').checked=false;$('concours-form').querySelector('[type=submit]').focus();});
-  $('concours-form').addEventListener('submit',e=>{e.preventDefault();for(const id of ['firstname','lastname']){$(id).value=$(id).value.trim();if(!$(id).value){$(id).reportValidity();return;}}if(!$('concours-form').reportValidity())return;$('player-name').textContent=$('firstname').value;show('ready');});
+  $('launch-profile').addEventListener('click',()=>{if(window.MonChaiAccess)show('ready');});
   $('start').addEventListener('click',()=>{index=0;records=[];startChapter();});$('retry-chapter').addEventListener('click',startChapter);$('next-chapter').addEventListener('click',()=>{if(index===5)finish();else{index++;startChapter();}});
   $('pause').addEventListener('click',()=>{pause();$('resume').focus();});$('resume').addEventListener('click',resume);$('leave-game').addEventListener('click',()=>{pause();$('exit-dialog').showModal();});$('exit-cancel').addEventListener('click',()=>{$('exit-dialog').close();$('resume').focus();});$('exit-confirm').addEventListener('click',()=>{$('exit-dialog').close();back();});
   $('replay').addEventListener('click',()=>show('ready'));$('restart').addEventListener('click',back);document.querySelector('.back-registration').addEventListener('click',back);

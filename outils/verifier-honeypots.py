@@ -9,7 +9,7 @@ from pathlib import Path
 import threading
 
 ROOT=Path(__file__).resolve().parents[1]
-LOCAL={('aides-vignerons.html','form-aides'),('salons-viticoles.html','form-salons'),('demonstration/index.html','visit-form'),('visite-interactive/index.html','visit-form'),('concours/millesime/index.html','concours-form')}
+LOCAL={('aides-vignerons.html','form-aides'),('salons-viticoles.html','form-salons'),('demonstration/index.html','visit-form'),('visite-interactive/index.html','visit-form')}
 IGNORE={'.git','.github','node_modules','outils'}
 class Scan(HTMLParser):
  def __init__(self):super().__init__();self.forms=[];self.current=None;self.scripts=[]
@@ -87,15 +87,17 @@ try:
     assert trap.get_attribute('tabindex')=='-1'
     assert trap.evaluate("el=>!!el.closest('[aria-hidden=true]')")
     assert trap.evaluate("el=>{const r=el.getBoundingClientRect(),p=el.closest('[aria-hidden=true]'),b=p.getBoundingClientRect(),s=getComputedStyle(p);return r.width<=1||r.x+r.width<=0||(b.width<=1&&s.overflow==='hidden')||s.clipPath!=='none'||!!el.closest('[hidden]')||!!el.closest('dialog:not([open])');}")
-    p.evaluate("window.__hpReached=0;document.querySelector('form[data-honeypot-form]').addEventListener('submit',()=>window.__hpReached++);")
+    form.evaluate("el=>{window.__hpReached=0;el.addEventListener('submit',()=>window.__hpReached++);}")
     trap.evaluate("el=>el.value='robot-spam'")
     form.dispatch_event('submit')
     assert p.evaluate('window.__hpReached')==0
     assert not posts and p.evaluate('window.__hpSent.length')==0
     trap.evaluate("el=>el.value=''")
-    if f['id']=='partner-form':
+    if f['page']=='concours/index.html':
+     form.dispatch_event('submit');assert not posts
+    elif f['id']=='partner-form':
      form.dispatch_event('submit')
-     assert p.evaluate('window.__hpReached')==1
+     assert p.evaluate('window.__hpReached')==1,f
     elif f['id']=='proposition-salon':
      values={'salon-nom':'Salon de recette','salon-organisateur':'Association de recette','salon-source':'https://example.org/salon','salon-debut':'2027-04-17','salon-fin':'2027-04-18','salon-lieu':'Salle de recette','salon-ville':'Guidel','salon-code-postal':'56520','salon-description':'Une description fictive suffisamment longue pour tester le formulaire sans envoyer de message réel.','salon-contact':'Camille Test','salon-email':'test@example.org'}
      form.evaluate("(el,values)=>{for(const [id,value] of Object.entries(values))el.querySelector('#'+id).value=value;for(const s of el.querySelectorAll('select'))s.selectedIndex=1;el.querySelector('[type=checkbox]').checked=true;}",values)
@@ -104,7 +106,7 @@ try:
      values={'prenom':'Camille','nom':'Test','email':'test@example.org','domaine':'Domaine de recette','siret':'00000000000000','message':'Demande fictive de contrôle, sans envoi réel.'}
      form.evaluate("(el,values)=>{for(const [id,value] of Object.entries(values)){const f=el.querySelector('#'+id);if(f)f.value=value;}for(const s of el.querySelectorAll('select'))s.selectedIndex=1;el.querySelector('#consent').checked=true;}",values)
      form.dispatch_event('submit');p.wait_for_function('window.__hpSent.length===1')
-    assert p.evaluate('window.__hpReached')==1
+    assert p.evaluate('window.__hpReached')==1,f
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
     assert not errors,(f,errors)
     ctx.close()

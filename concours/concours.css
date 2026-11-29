@@ -11,3 +11,5 @@
 @media(hover:hover) and (pointer:fine){.pruning-active .foliage,.pruning-active .leaf-cluster:not(:disabled){cursor:none}}
 @media(prefers-reduced-motion:reduce){#pruning-cursor.snipping .secateur-blade{transform:rotate(8deg)}#pruning-cursor.snipping .secateur-counter{transform:rotate(-6deg)}#pruning-cursor.snipping .cut-spark{opacity:1}}
 @media(max-width:760px){.hero-prizes{text-align:left;max-width:300px;margin:0 auto 22px;font-size:.875rem}}
+
+.newsletter-note{font-size:1rem;margin:1.25rem 0 .65rem}.check a{text-decoration:underline}.entry-dialog .privacy{line-height:1.55}

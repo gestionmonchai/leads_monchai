@@ -45,6 +45,7 @@ jobs:
       - name: Concours et jeux viticoles
         run: |
           node --check concours/concours.js
+          node --check concours/millesime/acces.js
           node --check concours/millesime/taille-moteur.js
           node --check concours/millesime/taille-scene.js
           node --check concours/millesime/atelier-taille.js

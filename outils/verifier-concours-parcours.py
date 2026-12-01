@@ -71,7 +71,7 @@ try:
             p.locator('#final-breakdown summary').nth(3).click();expect(p.locator('#final-breakdown details').nth(3)).to_contain_text('ne suffit pas')
             with p.expect_download() as d:p.locator('#download-portrait').click()
             content=Path(d.value.path()).read_text(encoding='utf-8');assert 'camille@example.org' not in content and 'Camille' not in content;assert 'diagnostic' not in d.value.suggested_filename;report['controles'].append({'largeur':width,'portrait_telecharge_sans_coordonnees':True})
-            p.locator('#reveal').click();expect(p.locator('#surprise-open')).to_contain_text('aucun lot attribué');screenshot(p,'portrait',width)
+            p.locator('#reveal').click();expect(p.locator('#surprise-open')).to_contain_text('Le kit dégustation au domaine');screenshot(p,'portrait',width)
             p.locator('#replay').click();p.locator('#start').click();p.locator('#leave-game').click();p.locator('#exit-cancel').click();expect(p.locator('#pause-panel')).to_be_visible();p.locator('#resume').click();p.locator('#leave-game').click();p.locator('#exit-confirm').click();expect(p.locator('#registration')).to_be_visible()
             assert p.evaluate('localStorage.length===0 && sessionStorage.length===1');report['formats'].append(width);ctx.close()
         ctx=browser.new_context(java_script_enabled=False);p=ctx.new_page();p.goto(base+'/concours/millesime/');expect(p.locator('#launch-profile')).to_be_disabled();ctx.close();browser.close()

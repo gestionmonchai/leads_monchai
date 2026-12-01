@@ -22,3 +22,22 @@
 
 .vine-scene:has(.vine-result:not([hidden])){height:auto;min-height:450px;padding:30px 0}
 .vine-result:not([hidden]){position:relative;inset:auto;margin:0 4%;max-height:none;overflow:visible}
+
+/* Parcours épuré : cadeau, quiz et meilleur score. */
+.hero{min-height:0;padding:38px clamp(22px,5vw,85px) 18px;align-items:center}
+.hero-copy{padding-bottom:20px}.hero h1{font-size:clamp(3.2rem,5.5vw,5.3rem)}
+.hero-copy .eyebrow{margin-bottom:20px}.hero .intro{margin:22px 0 14px}.hero .promise{margin-bottom:20px}
+.quiz-shortcut{display:block;width:fit-content;margin-top:12px}.vine-column{align-self:center}.vine-scene{height:510px}
+.games-section{padding:48px clamp(22px,5vw,85px)}
+.quiz-and-board{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.quiz-and-board .game-tile{padding:30px;min-height:0;display:block;border-radius:12px}
+.quiz-tile h2{font-size:clamp(2rem,3vw,3rem);line-height:1.1;margin:18px 0}.quiz-tile>p{margin:14px 0}
+.quiz-tile .quiz-overview{font-size:.875rem}.quiz-tile .privacy{font-size:.875rem;line-height:1.55}
+.quiz-and-board .leaderboard{display:block;margin:0;padding:28px 0 0;border-top:1px solid var(--line);border-bottom:0}
+.quiz-and-board .leaderboard h3{font-size:2rem}.quiz-and-board .board-table{margin-top:20px}.board-table>.privacy{margin-top:16px}
+.profile-link{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-top:28px;margin-top:32px;border-top:1px solid var(--line)}
+.profile-link p{font-size:.9375rem}.profile-link .text-button{white-space:nowrap}footer{padding-top:24px;padding-bottom:24px}
+@media(max-width:800px){.hero{padding-top:28px;gap:12px}.vine-scene{height:450px}.quiz-and-board{grid-template-columns:1fr;gap:24px}.games-section{padding-top:32px;padding-bottom:32px}.quiz-and-board .game-tile{padding:24px}.quiz-and-board .leaderboard{padding-top:24px}.profile-link{align-items:flex-start;flex-direction:column;gap:8px}.hero h1{font-size:3.4rem}}
+
+.hero h1 br{display:initial}.hero h1 em{white-space:normal}.quiz-tile .privacy{color:#e4e9dc}
+@media(max-width:800px){.hero h1{font-size:clamp(2.6rem,12vw,3.4rem);line-height:1.04}}

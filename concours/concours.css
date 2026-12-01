@@ -13,3 +13,12 @@
 @media(max-width:760px){.hero-prizes{text-align:left;max-width:300px;margin:0 auto 22px;font-size:.875rem}}
 
 .newsletter-note{font-size:1rem;margin:1.25rem 0 .65rem}.check a{text-decoration:underline}.entry-dialog .privacy{line-height:1.55}
+
+.kit-actions{display:grid;gap:.8rem;margin:1rem 0;max-width:25rem}.kit-actions .primary,.kit-actions .secondary{width:100%}.kit-preview{max-width:68rem;margin:0 auto 2rem;padding:1.5rem;border:1px solid #b9b1a1;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}.kit-preview h3{font-size:1.6rem}.kit-preview>span{font-family:Georgia,serif;font-size:2rem;white-space:nowrap}.partner-prizes{max-width:68rem;margin:1.5rem auto;padding:1rem;border-top:1px solid #b9b1a1}.vine-result{max-height:100%;overflow:auto;overscroll-behavior:contain}.kit-actions p{font-size:1rem}.kit-actions .privacy{font-size:.875rem}@media(max-width:550px){.kit-preview{margin:0 1rem 1.5rem;display:block}.kit-preview>span{display:none}}
+
+.kit-actions[hidden]{display:none!important}
+
+.vine-result{justify-content:flex-start;gap:10px;padding:24px 18px;inset:30px 4% 30px;border-radius:28px}.vine-result .kit-actions{margin:.5rem 0}.vine-result .kit-actions p{margin:.2rem 0}.vine-result>p:empty{display:none}
+
+.vine-scene:has(.vine-result:not([hidden])){height:auto;min-height:450px;padding:30px 0}
+.vine-result:not([hidden]){position:relative;inset:auto;margin:0 4%;max-height:none;overflow:visible}

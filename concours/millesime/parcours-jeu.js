@@ -32,7 +32,7 @@
     const first=records.find(r=>r.id===trial.id);if(!first)records.push(trial);
     chapterView='debrief';window.Guidage.stop();$('campaign-content').hidden=true;$('debrief').hidden=false;$('debrief-details').open=false;
     $('debrief-score').textContent=`${trial.score} / 100`;$('debrief-title').textContent=P.steps[index].title;
-    $('debrief-attempt').textContent=first?`Essai d’entraînement. Le premier score de ${first.score} / 100 reste dans votre portrait.`:'Premier essai enregistré dans votre portrait de jeu.';
+    $('debrief-attempt').textContent=first?`Atelier rejoué. Le premier score de ${first.score} / 100 reste dans votre portrait.`:'Premier passage enregistré dans votre portrait de jeu.';
     $('debrief-observed').textContent=trial.observed;$('debrief-explain').textContent=trial.explain;$('debrief-takeaway').textContent=trial.takeaway;
     $('debrief-source').href=P.steps[index].source[1];$('debrief-source').textContent=`Pour aller plus loin : ${P.steps[index].source[0]}`;
     $('next-chapter').textContent=index===5?'Découvrir mon portrait':'Continuer le millésime';progress();$('debrief-title').focus({preventScroll:true});$('debrief').scrollIntoView({block:'start',behavior:'instant'});

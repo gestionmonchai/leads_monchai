@@ -1,0 +1,110 @@
+{
+  "steps": [
+    [
+      "Accueillir",
+      "5 min",
+      "Présentez le lieu et le fil conducteur : une parcelle, un cépage ou une intention de vinification. Invitez chacun à décrire ses impressions avec ses propres mots."
+    ],
+    [
+      "Observer et sentir",
+      "10 min",
+      "Présentez la première cuvée. Laissez un moment d’observation et de découverte. Utilisez une fiche, sans chercher une réponse parfaite."
+    ],
+    [
+      "Comparer et échanger",
+      "10 à 15 min",
+      "Proposez une autre cuvée. Qu’est-ce qui semble différent ? Choisissez une ou deux cartes de la page 4 et expliquez ce qu’elles évoquent."
+    ],
+    [
+      "Relier au domaine",
+      "5 à 10 min",
+      "Racontez un choix concret derrière les cuvées. Terminez par une question libre et laissez chacun garder sa fiche en souvenir."
+    ]
+  ],
+  "aromas": [
+    [
+      "Fruits rouges",
+      "Fraise · cerise · framboise"
+    ],
+    [
+      "Fruits noirs",
+      "Cassis · mûre · myrtille"
+    ],
+    [
+      "Fruits du verger",
+      "Pomme · poire · pêche"
+    ],
+    [
+      "Agrumes",
+      "Citron · orange · pamplemousse"
+    ],
+    [
+      "Fleurs",
+      "Rose · violette · fleurs blanches"
+    ],
+    [
+      "Herbes",
+      "Menthe · thym · herbe fraîche"
+    ],
+    [
+      "Épices",
+      "Poivre · cannelle · girofle"
+    ],
+    [
+      "Notes boisées",
+      "Bois · vanille · cèdre"
+    ],
+    [
+      "Notes grillées",
+      "Pain grillé · café · cacao"
+    ],
+    [
+      "Fruits secs",
+      "Noisette · amande · noix"
+    ],
+    [
+      "Notes gourmandes",
+      "Miel · brioche · fruits confits"
+    ],
+    [
+      "Mon souvenir",
+      "Un lieu, une saison, une émotion…"
+    ]
+  ],
+  "invite": [
+    "<b>Objet :</b> Un moment de découverte au [nom du domaine]",
+    "Bonjour,",
+    "Nous vous proposons un moment convivial au [nom du domaine], le [date] à [heure], autour de [votre fil conducteur : parcelle, cépage, millésime…].",
+    "Au programme : découvrir le domaine, observer et échanger autour de [nombre] cuvées, à votre rythme. Sentir et commenter suffit pour participer ; goûter reste facultatif.",
+    "[Précisez ici l’alternative sans alcool, les conditions d’accueil, le tarif éventuel et la durée prévue.] Si du vin est proposé, cette dégustation est réservée aux adultes.",
+    "Adresse : [lieu et accès].<br/>Pour réserver ou poser une question : [votre contact ou lien].",
+    "Au plaisir de vous accueillir,<br/>[signature du domaine]"
+  ],
+  "checks": [
+    [
+      "Avant l’accueil",
+      [
+        "Cuvées et fil conducteur choisis.",
+        "Verres, eau, crachoirs et alternative sans alcool prêts.",
+        "Fiches imprimées, crayons et cartes à portée de main.",
+        "Lieu, durée et conditions d’accueil annoncés."
+      ]
+    ],
+    [
+      "Pendant le moment partagé",
+      [
+        "Chacun peut observer et commenter sans goûter.",
+        "Les impressions personnelles sont accueillies sans correction imposée.",
+        "Le groupe a le temps de poser ses questions."
+      ]
+    ],
+    [
+      "Après la visite",
+      [
+        "Les participants peuvent repartir avec leurs notes.",
+        "Le matériel et l’espace sont remis en ordre.",
+        "Un détail à garder et un détail à changer sont notés ci-dessous."
+      ]
+    ]
+  ]
+}

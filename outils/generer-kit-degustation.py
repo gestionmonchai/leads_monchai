@@ -1,8 +1,9 @@
-"""Génère le kit original Mon Chai : PDF A4 et page HTML accessible, sans réseau."""
+"""Génère le carnet PDF et ses illustrations vectorielles, sans toucher à l’HTML."""
 from pathlib import Path
-import html
+import json
+import math
 from reportlab.pdfgen import canvas
-from reportlab.lib.colors import HexColor, Color
+from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
@@ -10,283 +11,365 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import Paragraph
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.utils import ImageReader
+from reportlab.graphics import renderPDF, renderSVG
+from reportlab.graphics.shapes import Drawing, Group, Path as GPath, Circle, Ellipse, Line, Rect, Polygon
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "concours"
+ASSETS = OUT / "assets/kit"
+ASSETS.mkdir(parents=True, exist_ok=True)
+DATA = json.loads((ROOT / "outils/kit-degustation/contenu.json").read_text(encoding="utf-8"))
 W, H = A4
-M = 18 * mm
+M = 16 * mm
 CW = W - 2 * M
-INK = HexColor("#35232d")
-WINE = HexColor("#60243b")
-CREAM = HexColor("#faf6ed")
-GOLD = HexColor("#935d29")
-LINE = HexColor("#d7cabc")
-GREEN = HexColor("#476443")
-PDF = "kit-degustation-monchai.pdf"
-PAGE = "kit-degustation.html"
+INK = HexColor("#302a2b")
+WINE = HexColor("#54263b")
+GREEN = HexColor("#3e5744")
+SAGE = HexColor("#e8ecdf")
+ROSE = HexColor("#f5e9e7")
+GOLD = HexColor("#936331")
+LINE = HexColor("#d9d5cd")
+MUTED = HexColor("#655f59")
+WHITE = HexColor("#ffffff")
 URL = "https://monchai.fr/concours/"
-HTML_URL = URL + PAGE
-LOGO = ROOT / "assets/img/logo-header-344.webp"
-QR = OUT / "qr-concours.png"
+PDF = OUT / "kit-degustation-monchai.pdf"
 
-def register(name, candidates):
-    for path in candidates:
-        if Path(path).exists():
-            pdfmetrics.registerFont(TTFont(name, str(path)))
+def register(name, win, linux):
+    for candidate in ["C:/Windows/Fonts/" + win, "/usr/share/fonts/truetype/dejavu/" + linux]:
+        if Path(candidate).exists():
+            pdfmetrics.registerFont(TTFont(name, candidate))
             return
     raise RuntimeError(f"Police introuvable : {name}")
 
-register("MCBody", ["C:/Windows/Fonts/arial.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"])
-register("MCBold", ["C:/Windows/Fonts/arialbd.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"])
-register("MCSerif", ["C:/Windows/Fonts/georgia.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"])
-register("MCItalic", ["C:/Windows/Fonts/georgiai.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf"])
+register("MCBody", "arial.ttf", "DejaVuSans.ttf")
+register("MCBold", "arialbd.ttf", "DejaVuSans-Bold.ttf")
+register("MCSerif", "georgia.ttf", "DejaVuSerif.ttf")
+register("MCItalic", "georgiai.ttf", "DejaVuSerif-Italic.ttf")
+register("MCHand", "segoepr.ttf", "DejaVuSans-Oblique.ttf")
 pdfmetrics.registerFontFamily("MCBody", normal="MCBody", bold="MCBold", italic="MCBody", boldItalic="MCBold")
+pdfmetrics.registerFontFamily("MCSerif", normal="MCSerif", italic="MCItalic", bold="MCSerif", boldItalic="MCItalic")
 
-c = canvas.Canvas(str(OUT / PDF), pagesize=A4, pageCompression=1, invariant=1)
+def path(commands, fill=None, stroke=WINE, sw=1.6):
+    p = GPath(fillColor=fill, strokeColor=stroke, strokeWidth=sw, strokeLineCap=1, strokeLineJoin=1)
+    for name, args in commands:
+        getattr(p, name)(*args)
+    return p
+
+def leaf(x, y, angle=0, scale=1, fill=SAGE):
+    g = Group()
+    g.add(path([("moveTo", (0, 0)), ("curveTo", (-22, 13, -17, 38, 0, 48)), ("curveTo", (17, 31, 16, 11, 0, 0)), ("closePath", ())], fill, GREEN, 1.4))
+    g.add(Line(0, 0, 0, 37, strokeColor=GREEN, strokeWidth=1.1))
+    rad = math.radians(angle)
+    g.transform = (scale*math.cos(rad), scale*math.sin(rad), -scale*math.sin(rad), scale*math.cos(rad), x, y)
+    return g
+
+def aroma(index):
+    d = Drawing(100, 100)
+    if index == 0:
+        for x, y in [(33, 29), (67, 25)]:
+            d.add(Circle(x, y, 16, fillColor=ROSE, strokeColor=WINE, strokeWidth=1.8))
+            d.add(path([("moveTo", (x, y+16)), ("curveTo", (x, 65, 50, 66, 54, 82))]))
+        d.add(leaf(54, 75, -65, .48))
+    elif index == 1:
+        for row, count in [(0, 2), (1, 3), (2, 4), (3, 3)]:
+            for col in range(count):
+                d.add(Circle(50 + (col-(count-1)/2)*15, 22+row*14, 9.5, fillColor=ROSE, strokeColor=WINE, strokeWidth=1.5))
+        d.add(leaf(48, 69, -40, .42))
+        d.add(leaf(53, 69, 45, .35))
+    elif index == 2:
+        d.add(path([("moveTo", (48, 77)), ("curveTo", (32, 75, 38, 58, 24, 43)), ("curveTo", (1, 12, 82, 6, 79, 37)), ("curveTo", (78, 56, 61, 58, 59, 73)), ("curveTo", (57, 78, 53, 80, 48, 77)), ("closePath", ())], SAGE, GREEN, 1.8))
+        d.add(path([("moveTo", (53, 77)), ("curveTo", (52, 86, 57, 88, 59, 93))], stroke=GOLD))
+        d.add(leaf(56, 79, -65, .42))
+        d.add(path([("moveTo", (31, 31)), ("curveTo", (27, 38, 30, 43, 33, 47))], stroke=WHITE, sw=2.8))
+    elif index == 3:
+        d.add(Circle(50, 49, 33, fillColor=HexColor("#f5e9cf"), strokeColor=GOLD, strokeWidth=1.8))
+        d.add(Circle(50, 49, 27, fillColor=None, strokeColor=GOLD, strokeWidth=1))
+        for n in range(8):
+            a = n*math.pi/4
+            d.add(Line(50+6*math.cos(a), 49+6*math.sin(a), 50+25*math.cos(a), 49+25*math.sin(a), strokeColor=GOLD, strokeWidth=1))
+        d.add(leaf(68, 77, -65, .39))
+    elif index == 4:
+        d.add(path([("moveTo", (46, 13)), ("curveTo", (43, 31, 59, 44, 51, 59))], stroke=GREEN))
+        d.add(leaf(46, 22, -55, .55))
+        for n in range(5):
+            a = n*2*math.pi/5
+            d.add(Ellipse(51+17*math.sin(a), 64+17*math.cos(a), 12, 13, fillColor=ROSE, strokeColor=WINE, strokeWidth=1.2))
+        d.add(Circle(51, 64, 8, fillColor=HexColor("#ead9aa"), strokeColor=GOLD, strokeWidth=1.2))
+    elif index == 5:
+        d.add(path([("moveTo", (48, 9)), ("curveTo", (49, 29, 47, 66, 54, 88))], stroke=GREEN))
+        for x, y, a, s in [(49, 24, 55, .68), (48, 38, -55, .67), (50, 53, 45, .57), (51, 67, -38, .44)]:
+            d.add(leaf(x, y, a, s))
+    elif index == 6:
+        for n in range(8):
+            a = n*math.pi/4
+            g = Group()
+            g.add(path([("moveTo", (0, 0)), ("curveTo", (-11, 12, -9, 26, 0, 36)), ("curveTo", (10, 25, 10, 10, 0, 0)), ("closePath", ())], HexColor("#f2e4d7"), GOLD, 1.6))
+            g.add(Line(0, 8, 0, 25, strokeColor=GOLD, strokeWidth=1))
+            g.transform = (math.cos(a), math.sin(a), -math.sin(a), math.cos(a), 50, 50)
+            d.add(g)
+        d.add(Circle(50, 50, 6, fillColor=GOLD, strokeColor=None))
+    elif index == 7:
+        d.add(Polygon([22, 20, 72, 39, 82, 72, 33, 57], fillColor=HexColor("#f2e4d7"), strokeColor=GOLD, strokeWidth=1.8))
+        d.add(Ellipse(28, 40, 16, 22, fillColor=HexColor("#faf2df"), strokeColor=GOLD, strokeWidth=1.8))
+        for rx, ry in [(10, 16), (5, 9)]:
+            d.add(Ellipse(28, 40, rx, ry, fillColor=None, strokeColor=GOLD, strokeWidth=1))
+        d.add(Line(44, 38, 76, 52, strokeColor=GOLD, strokeWidth=1))
+        d.add(Line(42, 49, 78, 63, strokeColor=GOLD, strokeWidth=1))
+    elif index == 8:
+        for x, y, angle in [(33, 55, -28), (66, 36, 25)]:
+            g = Group()
+            g.add(Ellipse(0, 0, 17, 24, fillColor=HexColor("#f2e4d7"), strokeColor=GOLD, strokeWidth=1.8))
+            g.add(path([("moveTo", (0, -19)), ("curveTo", (-10, -5, 11, 6, 0, 19))], stroke=GOLD))
+            a = math.radians(angle)
+            g.transform = (math.cos(a), math.sin(a), -math.sin(a), math.cos(a), x, y)
+            d.add(g)
+    elif index == 9:
+        d.add(path([("moveTo", (34, 15)), ("curveTo", (5, 43, 23, 72, 42, 85)), ("curveTo", (72, 50, 57, 28, 34, 15)), ("closePath", ())], HexColor("#f2e4d7"), GOLD, 1.6))
+        d.add(path([("moveTo", (34, 24)), ("curveTo", (30, 43, 41, 58, 41, 75))], stroke=GOLD))
+        d.add(Circle(72, 30, 15, fillColor=HexColor("#ead9aa"), strokeColor=GOLD, strokeWidth=1.6))
+        d.add(path([("moveTo", (57, 39)), ("curveTo", (69, 50, 81, 46, 88, 39))], stroke=GREEN, sw=3))
+    elif index == 10:
+        d.add(Rect(24, 17, 52, 51, rx=8, ry=8, fillColor=HexColor("#f5e9cf"), strokeColor=GOLD, strokeWidth=1.6))
+        d.add(Rect(22, 68, 56, 9, rx=2, ry=2, fillColor=SAGE, strokeColor=GREEN, strokeWidth=1.4))
+        d.add(Rect(32, 29, 36, 25, fillColor=WHITE, strokeColor=GOLD, strokeWidth=1))
+        d.add(path([("moveTo", (50, 49)), ("curveTo", (35, 36, 50, 30, 55, 37)), ("curveTo", (59, 40, 51, 47, 50, 49)), ("closePath", ())], HexColor("#ead9aa"), GOLD, 1))
+    else:
+        d.add(Rect(15, 23, 70, 53, rx=2, ry=2, fillColor=ROSE, strokeColor=WINE, strokeWidth=1.6))
+        d.add(Polygon([15, 76, 50, 46, 85, 76], fillColor=WHITE, strokeColor=WINE, strokeWidth=1.4))
+        d.add(Line(15, 23, 37, 45, strokeColor=WINE, strokeWidth=1))
+        d.add(Line(85, 23, 63, 45, strokeColor=WINE, strokeWidth=1))
+        d.add(path([("moveTo", (50, 49)), ("curveTo", (30, 62, 42, 73, 50, 63)), ("curveTo", (59, 73, 71, 62, 50, 49)), ("closePath", ())], ROSE, WINE, 1.2))
+    return d
+
+def cover():
+    d = Drawing(360, 420)
+    d.add(Ellipse(179, 193, 145, 172, fillColor=SAGE, strokeColor=None))
+    d.add(path([("moveTo", (130, 58)), ("lineTo", (130, 220)), ("curveTo", (129, 240, 145, 245, 153, 262)), ("lineTo", (153, 322)), ("lineTo", (178, 322)), ("lineTo", (178, 262)), ("curveTo", (186, 245, 201, 240, 201, 220)), ("lineTo", (201, 58)), ("curveTo", (201, 48, 130, 48, 130, 58)), ("closePath", ())], WHITE, GREEN, 2.4))
+    d.add(Rect(151, 313, 29, 21, fillColor=WINE, strokeColor=WINE, strokeWidth=1.5))
+    d.add(Rect(136, 122, 59, 70, fillColor=ROSE, strokeColor=None))
+    d.add(leaf(166, 140, 0, .8))
+    d.add(Line(145, 133, 186, 133, strokeColor=GOLD, strokeWidth=1))
+    for x, y, s in [(92, 83, 1), (250, 69, 1.12)]:
+        g = Group()
+        g.add(path([("moveTo", (-31, 93)), ("curveTo", (-40, 44, -30, 21, 0, 21)), ("curveTo", (30, 21, 40, 44, 31, 93)), ("closePath", ())], WHITE, WINE, 1.9))
+        g.add(path([("moveTo", (-31, 62)), ("curveTo", (-32, 30, -20, 24, 0, 24)), ("curveTo", (20, 24, 32, 30, 31, 62)), ("closePath", ())], ROSE, None))
+        g.add(Line(0, 21, 0, -33, strokeColor=WINE, strokeWidth=1.9))
+        g.add(path([("moveTo", (-24, -39)), ("curveTo", (-18, -30, 18, -30, 24, -39)), ("closePath", ())], WHITE, WINE, 1.6))
+        g.transform = (s, 0, 0, s, x, y)
+        d.add(g)
+    d.add(path([("moveTo", (30, 23)), ("curveTo", (81, 3, 140, 20, 166, 43))], stroke=GREEN, sw=1.5))
+    for args in [(61, 16, 50, .7), (93, 17, -25, .6), (119, 26, 38, .6), (277, 300, -45, .8), (284, 324, 25, .63), (275, 348, -42, .55)]:
+        d.add(leaf(*args))
+    for x, y in [(290, 223), (308, 220), (283, 206), (300, 203), (316, 205), (292, 187), (309, 187), (300, 171)]:
+        d.add(Circle(x, y, 10, fillColor=ROSE, strokeColor=WINE, strokeWidth=1.5))
+    for x, y in [(70, 298), (227, 351), (327, 119)]:
+        d.add(Line(x-6, y, x+6, y, strokeColor=GOLD, strokeWidth=1.3))
+        d.add(Line(x, y-6, x, y+6, strokeColor=GOLD, strokeWidth=1.3))
+    return d
+
+ICONS = [aroma(i) for i in range(12)]
+COVER = cover()
+renderSVG.drawToFile(COVER, str(ASSETS / "cover.svg"))
+for i, icon in enumerate(ICONS, 1):
+    renderSVG.drawToFile(icon, str(ASSETS / f"aroma-{i:02}.svg"))
+
+c = canvas.Canvas(str(PDF), pagesize=A4, pageCompression=1, invariant=1)
 c.setTitle("Le petit kit dégustation au domaine | Mon Chai")
 c.setAuthor("Mon Chai")
-c.setSubject("Six pages originales pour préparer et animer une dégustation conviviale au domaine.")
+c.setSubject("Un carnet illustré de six pages pour préparer et animer une dégustation conviviale au domaine.")
 c.setCreator("Mon Chai | générateur ReportLab")
+PAGE = 0
 
-def para(text, x, y, width=CW, size=10.5, leading=15, color=INK, font="MCBody", max_h=None):
-    style = ParagraphStyle("mc", fontName=font, fontSize=size, leading=leading, textColor=color, spaceAfter=0)
-    p = Paragraph(text, style)
-    pw, ph = p.wrap(width, H)
-    if max_h is not None and ph > max_h + .1:
-        raise ValueError(f"Texte trop haut ({ph}/{max_h}) : {text[:60]}")
-    if y - ph < 24 * mm:
+def para(text, x, y, width=CW, size=10.4, leading=15, font="MCBody", color=INK, max_h=None):
+    p = Paragraph(text, ParagraphStyle("mc", fontName=font, fontSize=size, leading=leading, textColor=color))
+    _, height = p.wrap(width, H)
+    if max_h is not None and height > max_h + .1:
+        raise ValueError(f"Texte trop haut ({height}/{max_h}) : {text[:60]}")
+    if y-height < 24*mm:
         raise ValueError(f"Texte en pied de page : {text[:70]}")
-    p.drawOn(c, x, y - ph)
-    return y - ph
+    p.drawOn(c, x, y-height)
+    return y-height
 
-def label(text, x, y, color=GOLD):
+def label(text, x, y, color=GOLD, size=8):
     c.setFillColor(color)
-    c.setFont("MCBold", 8.5)
+    c.setFont("MCBold", size)
     c.drawString(x, y, text.upper())
 
-def title(text, x, y, size=28, color=WINE):
-    return para(text, x, y, size=size, leading=size * 1.17, font="MCSerif", color=color)
-
-def line(x, y, width, color=LINE, dash=None):
+def rule(x, y, width=CW, color=LINE, dash=None):
     c.setStrokeColor(color)
-    c.setLineWidth(.7)
-    c.setDash(*(dash or []))
-    c.line(x, y, x + width, y)
-    c.setDash()
+    c.setLineWidth(.6)
+    c.setDash(dash or [])
+    c.line(x, y, x+width, y)
+    c.setDash([])
 
-def box(x, y, width, height, fill=HexColor("#ffffff"), stroke=None):
-    c.setFillColor(fill)
-    c.setStrokeColor(stroke or fill)
-    c.roundRect(x, y - height, width, height, 9, fill=1, stroke=bool(stroke))
+def panel(x, y, width, height, color=SAGE, stroke=None):
+    c.setFillColor(color)
+    c.setStrokeColor(stroke or color)
+    c.setLineWidth(.6)
+    c.rect(x, y, width, height, fill=1, stroke=bool(stroke))
 
-def footer(number):
-    line(M, 21 * mm, CW)
-    c.setFillColor(INK)
+def draw(d, x, y, width):
+    c.saveState()
+    c.translate(x, y)
+    c.scale(width/d.width, width/d.width)
+    renderPDF.draw(d, c, 0, 0)
+    c.restoreState()
+
+def footer():
+    rule(M, 21*mm)
+    label("MON CHAI · LE PETIT KIT DÉGUSTATION", M, 15*mm, MUTED, 7)
     c.setFont("MCBody", 8)
-    c.drawString(M, 15 * mm, "MON CHAI  ·  LE PETIT KIT DÉGUSTATION AU DOMAINE")
-    c.drawRightString(W - M, 15 * mm, f"{number} / 6")
-    c.setFont("MCBody", 7.5)
-    c.setFillColor(WINE)
-    c.drawString(M, 10 * mm, "Version numérique accessible : monchai.fr/concours/kit-degustation.html")
-    c.linkURL(HTML_URL, (M, 8 * mm, W - M, 13 * mm), relative=0)
+    c.setFillColor(MUTED)
+    c.drawRightString(W-M, 15*mm, f"{PAGE} / 6")
+    c.setFont("MCBody", 7)
+    c.drawString(M, 10*mm, "monchai.fr/concours/kit-degustation.html")
+    c.linkURL(URL+"kit-degustation.html", (M, 8*mm, M+65*mm, 13*mm), relative=0)
 
-def start(number, eyebrow, heading, intro=None):
-    c.setFillColor(CREAM)
-    c.rect(0, 0, W, H, fill=1, stroke=0)
-    c.drawImage(ImageReader(str(LOGO)), M, H - 31 * mm, width=43 * mm, height=14.5 * mm, mask="auto", preserveAspectRatio=True)
-    label(eyebrow, M, H - 42 * mm)
-    y = title(heading, M, H - 47 * mm)
-    if intro:
-        y = para(intro, M, y - 11, size=11, leading=16)
-    footer(number)
-    return y
+def page(tag, heading, intro):
+    global PAGE
+    PAGE += 1
+    label("MON CHAI / À PARTAGER AU DOMAINE", M, H-20*mm, GREEN)
+    label(tag, M, H-33*mm)
+    y = para(heading, M, H-38*mm, size=31, leading=36, font="MCSerif", color=WINE)
+    y = para(intro, M, y-14, size=10.2, leading=14)
+    footer()
+    return y-23
 
-def end():
-    c.showPage()
+def qr(x, y, size):
+    c.drawImage(ImageReader(str(OUT / "qr-concours.png")), x, y, size, size)
+    c.linkURL(URL, (x, y, x+size, y+size), relative=0)
 
-def bullet(text, x, y, width=CW):
+# Couverture éditoriale sur papier blanc.
+PAGE += 1
+c.drawImage(ImageReader(str(ROOT / "assets/img/logo-header-344.webp")), M, H-31*mm, 43*mm, 14.5*mm, mask="auto", preserveAspectRatio=True)
+label("À PARTAGER AU DOMAINE", M, H-44*mm, GREEN)
+para("Le petit kit<br/><i>dégustation.</i>", M, H-53*mm, 460, 49, 55, "MCSerif", WINE)
+para("Moins de discours.<br/>Plus de découvertes.", M, H-100*mm, 245, 20, 25, "MCSerif", WINE)
+para("Un carnet pour préparer un moment convivial, laisser parler les sensations et raconter votre domaine avec simplicité.", M, H-126*mm, 230, 11, 16)
+draw(COVER, W-118*mm, 83*mm, 112*mm)
+para("À vous de jouer.", M, 100*mm, 250, 16, 23, "MCHand", GREEN)
+rule(M, 86*mm)
+for i, text in enumerate(["30 à 45 min · une trame souple pour vous guider", "2 fiches à remplir · 12 cartes d’arômes à découper", "1 invitation à personnaliser · 1 checklist pour le jour J"]):
+    para(text, M, 80*mm-i*17, 355, 10, 14)
+para("Pour les curieux, les débutants et ceux qui aiment transmettre.<br/>Imprimez les pages utiles, prenez un crayon, partagez.", M, 52*mm, 345, 9.6, 14)
+qr(W-M-29*mm, 29*mm, 29*mm)
+para("Si du vin est proposé, dégustation réservée aux adultes.<br/>Goûter reste facultatif. Eau, crachoirs et alternative sans alcool à prévoir.<br/>L’abus d’alcool est dangereux pour la santé. À consommer avec modération.", M, 35*mm, 350, 7.6, 10)
+footer()
+c.showPage()
+
+# Guide de l’hôte.
+y = page("LE GUIDE DE L’HÔTE", "Le bon rythme.", "Un exemple pour deux ou trois cuvées. Adaptez la durée au groupe : le plaisir de l’échange compte plus que le chronomètre.")
+for i, (title, timing, body) in enumerate(DATA["steps"], 1):
+    rule(M, y)
+    c.setFillColor(SAGE if i%2 else ROSE)
+    c.circle(M+11, y-24, 11, fill=1, stroke=0)
+    c.setFillColor(GREEN if i%2 else WINE)
+    c.setFont("MCBold", 9)
+    c.drawCentredString(M+11, y-27, str(i))
+    para(title, M+38, y-10, CW-138, 18, 23, "MCSerif", WINE)
+    c.setFont("MCBold", 8.5)
     c.setFillColor(GOLD)
-    c.circle(x + 2, y - 5, 2, fill=1, stroke=0)
-    return para(text, x + 13, y, width - 13) - 7
+    c.drawRightString(W-M, y-26, timing)
+    y = para(body, M+38, y-41, CW-38, 10.3, 15)-23
+boxh = 111
+panel(M, y-boxh, CW, boxh)
+label("À PRÉPARER", M+15, y-21, GREEN)
+para("Verres, eau, crachoirs, crayons, fiches et cartes imprimées. Deux ou trois cuvées autour d’un fil conducteur clair.", M+15, y-32, CW/2-29, 9.5, 13, max_h=65)
+label("UNE PLACE POUR CHACUN", M+CW/2+8, y-21, GREEN)
+para("Sentir et commenter suffit ; goûter reste facultatif. Prévoyez une alternative sans alcool. Si du vin est proposé, dégustation réservée aux adultes.", M+CW/2+8, y-32, CW/2-25, 9.5, 13, max_h=78)
+c.showPage()
 
-def blank(label_text, x, y, width):
-    label(label_text, x, y)
-    line(x, y - 22, width)
-    return y - 34
-
-# 1. Un vrai petit objet à conserver, et un mode d'emploi immédiat.
-y = start(1, "Un cadeau pour les moments au domaine", "Le petit kit<br/>dégustation.",
-          "Des fiches à imprimer, un jeu de mots et un déroulé à adapter pour partager vos vins avec simplicité.")
-box(M, y - 20, CW, 67 * mm, WINE)
-para("Moins de discours.<br/>Plus de découvertes.", M + 16, y - 36, CW - 32, 23, 29, CREAM, "MCSerif")
-para("Une animation proposée de 30 à 45 minutes, à ajuster au groupe et à votre domaine. Aucun niveau de dégustation requis.",
-     M + 16, y - 117, CW - 32, 11, 16, CREAM, max_h=55)
-y -= 67 * mm + 42
-label("Votre kit, prêt à utiliser", M, y)
-y -= 17
-for text in ["Un déroulé pour l’animateur et une liste de matériel.", "Deux fiches de dégustation à photocopier librement.",
-             "Douze cartes d’évocations pour faire parler tout le monde.", "Une invitation à personnaliser et une checklist pour le jour J."]:
-    y = bullet(text, M, y)
-y -= 9
-para("<b>Pour commencer :</b> choisissez quelques cuvées, imprimez les pages 3 et 4, puis adaptez le déroulé de la page 2.", M, y)
-para("Si du vin est proposé : réservé aux adultes, dégustation facultative.<br/>L’abus d’alcool est dangereux pour la santé, à consommer avec modération.", M, 82 * mm, size=9, leading=13)
-c.drawImage(ImageReader(str(QR)), W - M - 33 * mm, 29 * mm, 33 * mm, 33 * mm)
-para("Retrouvez le jeu Mon Chai<br/>et la version numérique du kit.", M, 55 * mm, CW - 45 * mm, 10, 15)
-para("<b>monchai.fr/concours/</b>", M, 40 * mm, CW - 45 * mm, 10, 15, WINE)
-c.linkURL(URL, (M, 29 * mm, W - M, 62 * mm), relative=0)
-end()
-
-# 2. Déroulé, matériel, et attitude d'accueil.
-y = start(2, "Le guide de l’animateur", "Préparer. Faire découvrir.<br/>Laisser raconter.",
-          "Un exemple de déroulé pour deux ou trois cuvées. Les temps ci-dessous sont des repères d’animation, pas un objectif à tenir.")
-y -= 20
-steps = [
-    ("Accueillir", "5 min", "Présentez le lieu et le fil conducteur : une parcelle, un cépage ou une intention de vinification. Invitez chacun à décrire ses impressions avec ses propres mots."),
-    ("Observer et sentir", "10 min", "Présentez la première cuvée. Laissez un moment d’observation et de découverte. Utilisez une fiche, sans chercher une réponse parfaite."),
-    ("Comparer et échanger", "10 à 15 min", "Proposez une autre cuvée. Qu’est-ce qui semble différent ? Choisissez une ou deux cartes de la page 4 et expliquez ce qu’elles évoquent."),
-    ("Relier au domaine", "5 à 10 min", "Racontez un choix concret derrière les cuvées. Terminez par une question libre et laissez chacun garder sa fiche en souvenir."),
-]
-for heading, timing, body in steps:
-    line(M, y, CW)
-    y -= 17
-    label(timing, W - M - 22 * mm, y)
-    para(heading, M, y + 3, CW - 30 * mm, 14, 18, WINE, "MCBold")
-    y = para(body, M, y - 20, size=10, leading=14) - 17
-box(M, y - 2, CW, 45 * mm, HexColor("#ede7db"))
-yy = y - 18
-label("À poser sur la table", M + 12, yy)
-para("Verres, eau, crachoirs, fiches, crayons, cartes découpées et cuvées identifiées. Prévoyez un espace où poser les verres et une alternative sans alcool.", M + 12, yy - 14, CW - 24, 10, 14)
-para("<b>Un accueil ouvert :</b> sentir et commenter suffit pour participer. La dégustation est facultative. Si du vin est proposé, réservez cette partie aux adultes.", M + 12, yy - 69, CW - 24, 9.5, 13)
-end()
-
-# 3. Deux fiches vierges suffisamment grandes pour être réellement utilisées.
-y = start(3, "À photocopier · une fiche par cuvée", "Ce que ce verre<br/>vous évoque.")
-y -= 19
+# Deux fiches à garder en souvenir.
+y = page("LES FICHES À REMPLIR", "Mes mots, mon verre.", "Une fiche par cuvée. Quelques mots, un dessin ou une impression : il n’y a pas de réponse parfaite.")
 for n in range(2):
-    card_h = 86 * mm
-    box(M, y, CW, card_h, HexColor("#ffffff"), LINE)
-    x = M + 13
-    yy = y - 18
-    label("Ma fiche de dégustation", x, yy)
-    yy -= 23
-    para("Cuvée / millésime :", x, yy + 4, 37 * mm, 9.5, 13)
-    line(x + 38 * mm, yy - 7, CW - 38 * mm - 26)
-    yy -= 26
-    para("À l’œil, je remarque…", x, yy + 4, CW - 26, 9.5, 13)
-    line(x, yy - 16, CW - 26)
-    yy -= 34
-    para("Au nez, cela m’évoque…", x, yy + 4, CW - 26, 9.5, 13)
-    line(x, yy - 16, CW - 26)
-    yy -= 34
-    para("En bouche, mon impression… <font color='#65584f'>(si je souhaite goûter)</font>", x, yy + 4, CW - 26, 9.5, 13)
-    line(x, yy - 16, CW - 26)
-    yy -= 34
-    para("Trois mots à garder :", x, yy + 4, 36 * mm, 9.5, 13)
-    line(x + 37 * mm, yy - 7, CW - 37 * mm - 26)
-    yy -= 28
-    para("Un moment, un plat ou un souvenir associé :", x, yy + 4, CW - 26, 9.5, 13)
-    line(x, yy - 16, CW - 26)
-    y -= card_h + 14
-    if n == 0:
-        line(M + 8, y + 7, CW - 16, LINE, [2, 3])
-para("Il n’y a pas de vocabulaire imposé. Une couleur, une sensation, un souvenir ou une comparaison sont de bons points de départ.", M, y - 4, size=9.5, leading=14)
-end()
+    h = 240
+    c.setStrokeColor(LINE)
+    c.rect(M, y-h, CW, h, fill=0, stroke=1)
+    panel(M, y-27, CW, 27, SAGE if n==0 else ROSE)
+    label("MA FICHE DE DÉGUSTATION", M+13, y-18, GREEN if n==0 else WINE)
+    label("CUVÉE", M+13, y-46, MUTED, 7.6)
+    rule(M+55, y-48, CW-210)
+    label("MILLÉSIME", W-M-125, y-46, MUTED, 7.6)
+    rule(W-M-65, y-48, 52)
+    for text, off, end in [("L’ŒIL · couleur, reflets, aspect", 72, 96), ("LE NEZ · mes premières évocations", 108, 132), ("LA BOUCHE · si je choisis de goûter", 144, 168), ("MES TROIS MOTS", 184, 198), ("LE MOMENT AUQUEL CE VIN ME FAIT PENSER", 216, 230)]:
+        label(text, M+13, y-off, MUTED, 7.6)
+        rule(M+13, y-end, CW-26)
+    y -= h+19
+    if n==0:
+        rule(M, y+9, dash=[3, 4])
+para("Un vocabulaire personnel suffit. Les cartes de la page suivante peuvent aider à trouver vos mots.", M, y+1, CW, 8.8, 12)
+c.showPage()
 
-# 4. Cartes d'évocations, jeu subjectif plutôt que pseudo-évaluation technique.
-y = start(4, "À découper · un jeu de conversation", "Douze cartes.<br/>Autant d’évocations.",
-          "Étalez les cartes. Chacun en choisit une et complète : « Cela m’évoque… ». On peut aussi choisir un souvenir absent des cartes. Aucune bonne réponse n’est imposée.")
-y -= 18
-aromas = [
-    ("Fruits rouges", "Fraise · cerise · framboise"), ("Fruits noirs", "Cassis · mûre · myrtille"),
-    ("Fruits du verger", "Pomme · poire · pêche"), ("Agrumes", "Citron · orange · pamplemousse"),
-    ("Fleurs", "Rose · violette · fleurs blanches"), ("Herbes", "Menthe · thym · herbe fraîche"),
-    ("Épices", "Poivre · cannelle · girofle"), ("Notes boisées", "Bois · vanille · cèdre"),
-    ("Notes grillées", "Pain grillé · café · cacao"), ("Fruits secs", "Noisette · amande · noix"),
-    ("Notes gourmandes", "Miel · brioche · fruits confits"), ("Mon souvenir", "Un lieu, une saison, une émotion…"),
-]
-gap = 9
-card_w = (CW - 2 * gap) / 3
-card_h = 38 * mm
-for i, (heading, text) in enumerate(aromas):
-    row, col = divmod(i, 3)
-    xx, yy = M + col * (card_w + gap), y - row * (card_h + gap)
-    box(xx, yy, card_w, card_h, HexColor("#ffffff"), LINE)
-    c.setFillColor(GOLD)
-    c.circle(xx + 12, yy - 13, 2, fill=1, stroke=0)
-    para(heading, xx + 10, yy - 28, card_w - 20, 12, 15, WINE, "MCBold", max_h=34)
-    para(text, xx + 10, yy - 71, card_w - 20, 9, 13, INK, max_h=32)
-y -= 4 * (card_h + gap)
-para("<b>Variante :</b> utilisez le même jeu avec une boisson sans alcool. Ces cartes sont des pistes de discussion ; elles ne certifient ni la composition ni la qualité d’une cuvée.", M, y - 6, size=9.5, leading=14)
-end()
+# Douze cartes illustrées.
+y = page("LES CARTES À DÉCOUPER", "Des mots au bout du nez.", "Choisissez une ou deux cartes pour raconter ce que vous ressentez. Ce sont des pistes d’association, pas une liste d’arômes à retrouver obligatoirement.")
+gap = 8
+card_w = (CW-2*gap)/3
+card_h = 111
+for i, (title, body) in enumerate(DATA["aromas"]):
+    x = M+(i%3)*(card_w+gap)
+    top = y-(i//3)*(card_h+gap)
+    c.setLineWidth(.6)
+    c.setStrokeColor(LINE)
+    c.setDash([2, 3])
+    c.rect(x, top-card_h, card_w, card_h, fill=0, stroke=1)
+    c.setDash([])
+    c.setFillColor(SAGE if i%3==1 else ROSE if i%3==0 else HexColor("#f6eddc"))
+    c.ellipse(x+card_w/2-25, top-54, x+card_w/2+25, top-6, fill=1, stroke=0)
+    draw(ICONS[i], x+card_w/2-26, top-55, 52)
+    para(title, x+10, top-61, card_w-20, 11.6, 14, "MCSerif", WINE, 16)
+    para(body, x+10, top-81, card_w-20, 8.4, 11.3, max_h=25)
+y -= 4*(card_h+gap)
+para("Variante sans alcool : utilisez de vrais fruits, des épices ou des herbes pour un jeu de reconnaissance olfactive.", M, y-9, CW, 9.2, 13)
+c.showPage()
 
-# 5. Un modèle que le domaine peut réellement recopier.
-y = start(5, "L’invitation à personnaliser", "Donnez envie<br/>de venir vous voir.",
-          "Copiez ce texte, remplacez les éléments entre crochets et adaptez le ton à votre domaine. Les coordonnées restent les vôtres.")
-y -= 20
-invite = [
-    "<b>Objet :</b> Un moment de découverte au [nom du domaine]",
-    "Bonjour,",
-    "Nous vous proposons un moment convivial au [nom du domaine], le [date] à [heure], autour de [votre fil conducteur : parcelle, cépage, millésime…].",
-    "Au programme : découvrir le domaine, observer et échanger autour de [nombre] cuvées, à votre rythme. Sentir et commenter suffit pour participer ; goûter reste facultatif.",
-    "[Précisez ici l’alternative sans alcool, les conditions d’accueil, le tarif éventuel et la durée prévue.] Si du vin est proposé, cette dégustation est réservée aux adultes.",
-    "Adresse : [lieu et accès].<br/>Pour réserver ou poser une question : [votre contact ou lien].",
-    "Au plaisir de vous accueillir,<br/>[signature du domaine]",
-]
-box(M, y, CW, 143 * mm, HexColor("#ffffff"), LINE)
-yy = y - 17
-for text in invite:
-    yy = para(text, M + 14, yy, CW - 28, 10.5, 15) - 13
-y -= 143 * mm + 22
-label("Avant de partager l’invitation", M, y)
-y -= 16
-for text in ["Renseignez toutes les zones entre crochets.", "Annoncez clairement le lieu, la réservation et le prix éventuel.", "Précisez l’accueil prévu et la possibilité de participer sans goûter."]:
-    y = bullet(text, M, y)
-end()
+# Invitation prête à adapter.
+y = page("L’INVITATION À PERSONNALISER", "Donnez envie<br/>de venir vous voir.", "Copiez ce texte dans votre e-mail ou votre invitation. Remplacez les passages entre crochets par les informations du domaine.")
+box_h = 345
+panel(M, y-box_h, CW, box_h, WHITE, LINE)
+panel(M, y-4, CW, 4, GREEN)
+yy = y-24
+for text in DATA["invite"]:
+    yy = para(text, M+22, yy, CW-44, 10.2, 14.4)-11
+if yy < y-box_h+12:
+    raise ValueError("Invitation trop longue pour son cadre")
+y -= box_h+26
+label("AVANT DE PARTAGER L’INVITATION", M, y, GREEN)
+for text in ["Tous les champs entre crochets sont remplacés.", "L’accès, la durée et les conditions d’accueil sont clairs.", "Le contact ou le lien de réservation a été vérifié."]:
+    y -= 23
+    c.setStrokeColor(GREEN)
+    c.rect(M, y-2, 8, 8, fill=0, stroke=1)
+    para(text, M+19, y+9, CW-19, 9.5, 13)
+c.showPage()
 
-# 6. Une checklist exploitable et une page de notes.
-y = start(6, "La checklist du jour J", "Le plaisir se prépare<br/>dans les détails.")
-y -= 20
-checks = [
-    ("Avant l’accueil", ["Cuvées et fil conducteur choisis.", "Verres, eau, crachoirs et alternative sans alcool prêts.", "Fiches imprimées, crayons et cartes à portée de main.", "Lieu, durée et conditions d’accueil annoncés."]),
-    ("Pendant le moment partagé", ["Chacun peut observer et commenter sans goûter.", "Les impressions personnelles sont accueillies sans correction imposée.", "Le groupe a le temps de poser ses questions."]),
-    ("Après la visite", ["Les participants peuvent repartir avec leurs notes.", "Le matériel et l’espace sont remis en ordre.", "Un détail à garder et un détail à changer sont notés ci-dessous."]),
-]
-for heading, items in checks:
-    label(heading, M, y, WINE)
-    y -= 17
-    for text in items:
-        c.setStrokeColor(GOLD)
-        c.rect(M + 1, y - 10, 8, 8, fill=0, stroke=1)
-        y = para(text, M + 18, y + 1, CW - 18, 10, 14) - 9
-    y -= 10
-y = blank("À garder pour la prochaine fois", M, y - 1, CW)
-y = blank("À améliorer", M, y - 4, CW)
-c.drawImage(ImageReader(str(QR)), W - M - 32 * mm, 30 * mm, 32 * mm, 32 * mm)
-para("Un cadeau de Mon Chai.<br/><b>Votre domaine, simplement.</b>", M, 57 * mm, CW - 42 * mm, 13, 19, WINE, "MCSerif")
-para("À imprimer et à utiliser au domaine.<br/>Kit original Mon Chai · monchai.fr/concours/", M, 39 * mm, CW - 42 * mm, 9, 13)
-c.linkURL(URL, (M, 29 * mm, W - M, 62 * mm), relative=0)
-end()
+# Checklist et retour d’expérience.
+y = page("LA CHECKLIST DU DOMAINE", "Le plaisir est<br/>dans les détails.", "Gardez cette page à portée de main. Une fois la visite terminée, notez ce qui a plu et ce que vous aimeriez ajuster.")
+half = (CW-25)/2
+bottoms = []
+for index, (title, entries) in enumerate(DATA["checks"][:2]):
+    x = M+index*(half+25)
+    yy = para(title, x, y, half, 15, 19, "MCSerif", WINE)-13
+    for text in entries:
+        c.setStrokeColor(GREEN)
+        c.rect(x, yy-9, 8, 8, fill=0, stroke=1)
+        yy = para(text, x+19, yy+2, half-19, 9.6, 13.5)-10
+    bottoms.append(yy)
+y = min(bottoms)-13
+title, entries = DATA["checks"][2]
+y = para(title, M, y, CW, 15, 19, "MCSerif", WINE)-13
+for text in entries:
+    c.setStrokeColor(GREEN)
+    c.rect(M, y-9, 8, 8, fill=0, stroke=1)
+    y = para(text, M+19, y+2, CW-19, 9.6, 13.5)-8
+y -= 12
+for index, title in enumerate(["Ce que je garde", "Ce que j’ajuste"]):
+    x = M+index*(half+25)
+    panel(x, y-112, half, 112, SAGE if index==0 else ROSE)
+    para(title, x+12, y-12, half-24, 15, 19, "MCSerif", GREEN if index==0 else WINE)
+    for off in [50, 68, 86, 104]:
+        rule(x+12, y-off, half-24)
+qr(W-M-27*mm, 29*mm, 27*mm)
+para("À votre tour de créer<br/>un beau moment au domaine.", M, 54*mm, 345, 15, 21, "MCSerif", WINE)
+para("Imprimez en A4, à taille réelle. Les cartes et les fiches se découpent.<br/>Les fonds clairs gardent la place aux mots et facilitent l’impression.", M, 34*mm, 345, 8.4, 11.5)
+c.showPage()
 c.save()
-
-def e(s):
-    return html.escape(s)
-
-cards = "".join(f'<li><h3>{e(h)}</h3><p>{e(t)}</p></li>' for h, t in aromas)
-schedule = "".join(f'<li><div><h3>{e(h)}</h3><span>{e(t)}</span></div><p>{e(b)}</p></li>' for h, t, b in steps)
-check_html = "".join(f'<section><h3>{e(h)}</h3><ul class="checklist">'+"".join(f'<li>{e(i)}</li>' for i in items)+'</ul></section>' for h, items in checks)
-invite_html = "".join(f'<p>{p}</p>' for p in invite)
-content = f'''<!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Le petit kit dégustation au domaine · Mon Chai</title><meta name="description" content="Un kit original Mon Chai offert : déroulé, fiches à imprimer, cartes d’évocations et invitation pour animer une dégustation au domaine."><link rel="icon" href="../assets/img/favicon-mon-chai-96.png"><link rel="stylesheet" href="kit-degustation.css?v=1"></head>
-<body><a class="skip" href="#contenu">Aller au contenu</a><header><a href="../" aria-label="Mon Chai, accueil"><img src="../assets/img/logo-header-344.webp" width="172" height="58" alt="Mon Chai"></a><a class="back" href="./">Retour au concours</a></header>
-<main id="contenu"><section class="hero"><p class="eyebrow">VOTRE CADEAU MON CHAI</p><h1>Le petit kit<br/><em>dégustation au domaine.</em></h1><p class="lead">Des fiches à imprimer, un jeu de mots et un déroulé à adapter pour partager vos vins avec simplicité.</p><a class="primary" href="{PDF}" download="{PDF}">Télécharger le kit PDF</a><p class="format">6 pages A4 · version originale Mon Chai · à conserver et à imprimer</p></section>
-<nav aria-label="Dans le kit"><a href="#commencer">Pour commencer</a><a href="#deroule">Le déroulé</a><a href="#fiches">Les fiches</a><a href="#cartes">Les cartes</a><a href="#invitation">L’invitation</a><a href="#checklist">La checklist</a></nav>
-<section id="commencer" class="sheet"><p class="eyebrow">UN MOMENT À PARTAGER</p><h2>Moins de discours.<br/>Plus de découvertes.</h2><p>Une animation proposée de <strong>30 à 45 minutes</strong>, à ajuster au groupe et à votre domaine. Aucun niveau de dégustation requis.</p><p>Pour commencer : choisissez quelques cuvées, imprimez les fiches et les cartes du PDF, puis adaptez le déroulé ci-dessous.</p><aside><strong>Un accueil ouvert</strong><p>Sentir et commenter suffit pour participer. La dégustation est facultative. Si du vin est proposé, réservez cette partie aux adultes. Prévoyez de l’eau, des crachoirs et une alternative sans alcool.</p></aside></section>
-<section id="deroule" class="sheet"><p class="eyebrow">LE GUIDE DE L’ANIMATEUR</p><h2>Préparer. Faire découvrir.<br/>Laisser raconter.</h2><p>Un exemple pour deux ou trois cuvées. Les temps sont des repères d’animation, pas un objectif à tenir.</p><ol class="schedule">{schedule}</ol><aside><strong>À poser sur la table</strong><p>Verres, eau, crachoirs, fiches, crayons, cartes découpées et cuvées identifiées. Prévoyez un espace où poser les verres et une alternative sans alcool.</p></aside></section>
-<section id="fiches" class="sheet"><p class="eyebrow">À IMPRIMER POUR CHAQUE CUVÉE</p><h2>Ce que ce verre<br/>vous évoque.</h2><p>La page 3 du PDF contient deux fiches à photocopier. Vous pouvez aussi reprendre ces questions sur votre carnet.</p><article class="tasting-card"><h3>Ma fiche de dégustation</h3><dl><dt>Cuvée / millésime</dt><dd>À compléter</dd><dt>À l’œil, je remarque…</dt><dd>Vos observations</dd><dt>Au nez, cela m’évoque…</dt><dd>Vos évocations</dd><dt>En bouche, mon impression…</dt><dd>Si je souhaite goûter</dd><dt>Trois mots à garder</dt><dd>Vos propres mots</dd><dt>Un moment, un plat ou un souvenir associé</dt><dd>Votre association personnelle</dd></dl></article><p>Il n’y a pas de vocabulaire imposé. Une couleur, une sensation, un souvenir ou une comparaison sont de bons points de départ.</p></section>
-<section id="cartes" class="sheet"><p class="eyebrow">UN JEU DE CONVERSATION</p><h2>Douze cartes.<br/>Autant d’évocations.</h2><p>Étalez les cartes imprimées. Chacun en choisit une et complète : <strong>« Cela m’évoque… »</strong> On peut aussi choisir un souvenir absent des cartes. Aucune bonne réponse n’est imposée.</p><ul class="aroma-grid">{cards}</ul><p><strong>Variante :</strong> utilisez le même jeu avec une boisson sans alcool. Ces cartes sont des pistes de discussion ; elles ne certifient ni la composition ni la qualité d’une cuvée.</p></section>
-<section id="invitation" class="sheet"><p class="eyebrow">LE TEXTE À PERSONNALISER</p><h2>Donnez envie<br/>de venir vous voir.</h2><p>Copiez ce texte, remplacez les éléments entre crochets et adaptez le ton à votre domaine. Les coordonnées restent les vôtres.</p><article class="invitation" aria-label="Modèle d’invitation à personnaliser">{invite_html}</article><ul><li>Renseignez toutes les zones entre crochets.</li><li>Annoncez clairement le lieu, la réservation et le prix éventuel.</li><li>Précisez l’accueil prévu et la possibilité de participer sans goûter.</li></ul></section>
-<section id="checklist" class="sheet"><p class="eyebrow">LE JOUR J</p><h2>Le plaisir se prépare<br/>dans les détails.</h2><div class="check-sections">{check_html}</div><aside><strong>Le petit bilan</strong><p>À garder pour la prochaine fois : ____________________</p><p>À améliorer : ____________________</p></aside></section>
-<section class="closing"><h2>Un cadeau de Mon Chai.</h2><p>Votre domaine, simplement.</p><a class="primary" href="{PDF}" download="{PDF}">Télécharger le kit PDF</a><a class="back" href="./">Revenir aux jeux</a></section></main>
-<footer><p>© Mon Chai · Kit original à imprimer et à utiliser au domaine.</p><p>Si du vin est proposé : réservé aux adultes. L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</p><a href="../politique-confidentialite.html#concours-vinitech">Confidentialité</a></footer></body></html>'''
-(OUT / PAGE).write_bytes(content.encode("utf-8"))
-print(f"Kit créé : {OUT / PDF} et {OUT / PAGE}")
+print(f"Kit PDF et 13 illustrations générés : {PDF}")

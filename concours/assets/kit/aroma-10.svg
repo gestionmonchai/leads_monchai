@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="100" height="100" preserveAspectRatio="xMinYMin meet" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="100" height="100"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-100)" style="clip-path: url(#clip)">
+		<g transform="">
+			<path d="M 34 15 C 5 43 23 72 42 85 C 72 50 57 28 34 15 Z " style="stroke: rgb(57%,38%,19%); stroke-linecap: round; stroke-width: 1.6; fill: rgb(94%,89%,84%); fill-rule: evenodd;"/>
+			<path d="M 34 24 C 30 43 41 58 41 75 " style="stroke: rgb(57%,38%,19%); stroke-linecap: round; stroke-width: 1.6; fill: none; fill-rule: evenodd;"/>
+			<circle cx="72" cy="30" r="15" style="stroke: rgb(57%,38%,19%); stroke-linecap: butt; stroke-width: 1.6; fill: rgb(91%,85%,66%); fill-rule: evenodd;"/>
+			<path d="M 57 39 C 69 50 81 46 88 39 " style="stroke: rgb(24%,34%,26%); stroke-linecap: round; stroke-width: 3; fill: none; fill-rule: evenodd;"/>
+		</g>
+	</g>
+</svg>

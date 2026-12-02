@@ -18,6 +18,7 @@ OUT = ROOT / "concours"
 ART = OUT / "assets/kit/aquarelles"
 DATA = json.loads((ROOT / "outils/kit-degustation/contenu.json").read_text(encoding="utf-8"))
 ILLUSTRATIONS = json.loads((ROOT / "outils/kit-degustation/illustrations.json").read_text(encoding="utf-8"))
+LICENCE = json.loads((ROOT / "outils/kit-degustation/licence.json").read_text(encoding="utf-8"))
 W, H = A4
 M = 16 * mm
 CW = W - 2 * M
@@ -137,9 +138,15 @@ def footer():
     c.setFont("MCBody", 8)
     c.setFillColor(MUTED)
     c.drawRightString(W-M, 15*mm, f"{PAGE} / 6")
+    c.setFont("MCBody", 6.8)
+    visible_url = "monchai.fr/mentions-legales.html"
+    url_width = pdfmetrics.stringWidth(visible_url, "MCBody", 6.8)
+    url_x = W-M-36-url_width
+    c.drawString(url_x, 15*mm, visible_url)
+    c.linkURL(LICENCE["url"], (url_x, 13*mm, W-M-36, 18*mm), relative=0)
     c.setFont("MCBody", 7)
-    c.drawString(M, 10*mm, "monchai.fr/concours/kit-degustation.html")
-    c.linkURL(URL+"kit-degustation.html", (M, 8*mm, M+65*mm, 13*mm), relative=0)
+    c.drawString(M, 10*mm, LICENCE["pdf_footer"])
+    c.linkURL(LICENCE["url"], (M, 8*mm, W-M, 13*mm), relative=0)
 
 def page(tag, heading, intro):
     global PAGE
@@ -292,7 +299,7 @@ for index, title in enumerate(["Ce que je garde", "Ce que j’ajuste"]):
         rule(x+12, y-off, half-24)
 qr(W-M-27*mm, 29*mm, 27*mm)
 para("À votre tour de créer<br/>un beau moment au domaine.", M, 54*mm, 345, 15, 21, "MCSerif", WINE)
-para("Imprimez en A4, à taille réelle. Les cartes et les fiches se découpent.<br/>Les zones d’écriture restent claires pour garder la place à vos mots.", M, 34*mm, 345, 8.4, 11.5)
+para(LICENCE["pdf_note"], M, 34*mm, CW-92, 8.4, 11.5)
 c.showPage()
 c.save()
 print(f"Kit PDF illustré avec les aquarelles de l’application : {PDF}")

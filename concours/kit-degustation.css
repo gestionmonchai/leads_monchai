@@ -152,3 +152,5 @@ aside{font-size:8.5pt;margin-top:5mm;padding:4mm}
 .check-sections{grid-template-columns:repeat(3,minmax(0,1fr));gap:7mm;margin-top:6mm}.check-sections>section{padding-top:3mm;break-inside:avoid}.check-illustration{float:none;width:32mm;height:24mm;margin:0 auto 4mm}.check-illustration img{width:21mm;height:21mm;left:0}.check-illustration img:nth-child(2){left:13mm}.check-sections h3{display:block;font-size:15pt;min-height:12mm;margin-bottom:5mm}.checklist li{font-size:8.5pt;line-height:1.65;margin-bottom:4mm;padding-left:5mm}.checklist li:before{width:3mm;height:3mm}#checklist>aside{grid-template-columns:1fr 1fr;margin-top:7mm;padding:5mm}
 aside,.tasting-card,.invitation{break-inside:avoid}a{color:inherit}p,li{orphans:3;widows:3}
 }
+
+.kit-rights{max-width:470px;font-size:.875rem;line-height:1.75;color:var(--ink);margin:18px 0 0}.kit-rights a{white-space:normal}@media print{.kit-rights{max-width:none;font:8pt/1.4 Arial,sans-serif;margin:3mm 0 0}}

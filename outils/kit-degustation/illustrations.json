@@ -1,0 +1,312 @@
+{
+  "direction": "Aquarelles de l’application de dégustation Mon Chai : papier ivoire, cadres cuivre, titres bordeaux. Réutilisation des fichiers existants sans modification.",
+  "aromas": [
+    [
+      "framboise.webp",
+      "fraise.webp"
+    ],
+    [
+      "cassis.webp",
+      "mure.webp"
+    ],
+    [
+      "pomme.webp",
+      "peche.webp"
+    ],
+    [
+      "citron.webp",
+      "pamplemousse.webp"
+    ],
+    [
+      "rose.webp",
+      "violette.webp"
+    ],
+    [
+      "menthe.webp",
+      "thym.webp"
+    ],
+    [
+      "poivre.webp",
+      "cannelle.webp"
+    ],
+    [
+      "chene.webp",
+      "vanille.webp"
+    ],
+    [
+      "cafe.webp",
+      "cacao.webp"
+    ],
+    [
+      "noisette.webp",
+      "amande.webp"
+    ],
+    [
+      "miel.webp",
+      "brioche.webp"
+    ],
+    [
+      "domaine.webp"
+    ]
+  ],
+  "guide": [
+    [
+      "acacia.webp",
+      "rose.webp"
+    ],
+    [
+      "pomme.webp",
+      "citron.webp"
+    ],
+    [
+      "framboise.webp",
+      "cassis.webp"
+    ],
+    [
+      "chene.webp",
+      "cedre.webp"
+    ]
+  ],
+  "assets": [
+    {
+      "file": "framboise.webp",
+      "source": "static/img/tasting/webp/framboise.webp",
+      "sha256": "db94079bea63098fc2729c87ba6a4d4653aa4f532e8014b5f43ed9de1ecba1f7",
+      "bytes": 5290,
+      "nature": "extrait",
+      "provenance": "graphiste Mon Chai — aquarelle des CARTES DESIGN (mot de Denis, 23/09/2026)"
+    },
+    {
+      "file": "fraise.webp",
+      "source": "static/img/tasting/webp/fraise.webp",
+      "sha256": "08675d1971cef2ef4de914aa5fa6b0cf06cbe5a4c14b617723abcb7e8bcac8b2",
+      "bytes": 6638,
+      "nature": "extrait",
+      "provenance": "graphiste Mon Chai — aquarelle des CARTES DESIGN (mot de Denis, 23/09/2026)"
+    },
+    {
+      "file": "cassis.webp",
+      "source": "static/img/tasting/webp/cassis.webp",
+      "sha256": "9ac2c74deaa71b3fcb21a744fd1f1b81dd1cfdfffdf2f39dd86027509c99839c",
+      "bytes": 4690,
+      "nature": "extrait",
+      "provenance": "graphiste Mon Chai — aquarelle des CARTES DESIGN (mot de Denis, 23/09/2026)"
+    },
+    {
+      "file": "mure.webp",
+      "source": "static/img/tasting/webp/supplement-blackberry.webp",
+      "sha256": "6b966e9b612303b96b6aab56ce89181c78fdba4c0d6100aba9c876ea8b822974",
+      "bytes": 4406,
+      "nature": "genere",
+      "provenance": "produite à l'outil image_gen le 18/09 pour huit arômes ABSENTS des cartes ; style dérivé de deux dessins du graphiste Mon Chai (framboise, menthe). Documentée dans GENERATED_ASSETS.md — ce n'est pas une aquarelle du graphiste."
+    },
+    {
+      "file": "pomme.webp",
+      "source": "static/img/tasting/webp/pomme.webp",
+      "sha256": "61d5f4cd1e8e2689b3147f405b4332c282f94bb3a11aa3f62ba86ffa8a1d52a3",
+      "bytes": 4680,
+      "nature": "extrait",
+      "provenance": "graphiste Mon Chai — aquarelle des CARTES DESIGN (mot de Denis, 23/09/2026)"
+    },
+    {
+      "file": "peche.webp",
+      "source": "static/img/tasting/webp/peche.webp",
+      "sha256": "02635a78f3dded0ece7cd7166fafe1e3ee9eef290d0cb9bdeacdd787392cf26a",
+      "bytes": 6178,
+      "nature": "extrait",
+      "provenance": "graphiste Mon Chai — aquarelle des CARTES DESIGN (mot de Denis, 23/09/2026)"
+    },
+    {
+      "file": "citron.webp",
+      "source": "static/img/tasting/webp/citron.webp",
+      "sha256": "91a0883a5e341c688901d2aba30373c541dadb228e9a76f34eea8c754dc608cc",
+      "bytes": 5628,
+      "nature": "extrait",
+      "provenance": "graphiste Mon Chai — aquarelle des CARTES DESIGN (mot de Denis, 23/09/2026)"
+    },
+    {
+      "file": "pamplemousse.webp",
+      "source": "static/img/tasting/webp/pamplemousse.webp",
+      "sha256": "7990cc15df1887d41565ec5ec41d160e38c418175e1168681b22c01f7e471c98",
+      "bytes": 6602,
+      "nature": "extrait",
+      "provenance": "graphiste Mon Chai — aquarelle des CARTES DESIGN (mot de Denis, 23/09/2026)"
+    },
+    {
+      "file": "rose.webp",
+      "source": "static/img/tasting/webp/rose.webp",
+      "sha256": "6671338bfb1e5e7af40ba370b676c7758ca09f1a6509041ffa967885ebc722e8",
+      "bytes": 6132,
+      "nature": "extrait",
+      "provenance": "graphiste Mon Chai — aquarelle des CARTES DESIGN (mot de Denis, 23/09/2026)"
+    },
+    {
+      "file": "violette.webp",
+      "source": "static/img/tasting/webp/violette.webp",
+      "sha256": "004e0223a6ae8dae1101706c64385d0ee64d37d1dfec065dc053ce46e5829fbe",
+      "bytes": 5466,
+      "nature": "extrait",
+      "provenance": "graphiste Mon Chai — aquarelle des CARTES DESIGN (mot de Denis, 23/09/2026)"
+    },
+    {
+      "file": "menthe.webp",
+      "source": "static/img/tasting/webp/menthe.webp",
+      "sha256": "20d46488f02da22cc01ea2b167d86bf0891eea2be58ac576681e983020e254bb",
+      "bytes": 7402,
+      "nature": "extrait",
+      "provenance": "graphiste Mon Chai — aquarelle des CARTES DESIGN (mot de Denis, 23/09/2026)"
+    },
+    {
+      "file": "thym.webp",
+      "source": "static/img/tasting/aromes/thym.webp",
+      "sha256": "b05db82c418113435f8b8a01d0382659df10414d105d0510aea11228ade99dc7",
+      "bytes": 12448,
+      "nature": "extrait",
+      "provenance": "graphiste Mon Chai — aquarelle des CARTES DESIGN (mot de Denis, 23/09/2026)"
+    },
+    {
+      "file": "poivre.webp",
+      "source": "static/img/tasting/webp/poivre.webp",
+      "sha256": "ba64f06eda4b2f24a0c671ba9717889eabf8f6db637064e056f499422c05b493",
+      "bytes": 5930,
+      "nature": "extrait",
+      "provenance": "graphiste Mon Chai — aquarelle des CARTES DESIGN (mot de Denis, 23/09/2026)"
+    },
+    {
+      "file": "cannelle.webp",
+      "source": "static/img/tasting/webp/cannelle.webp",
+      "sha256": "13875dd52f6eef2737035eb046c946623486d162f6f0339cb82d192b12f67bad",
+      "bytes": 7676,
+      "nature": "extrait",
+      "provenance": "graphiste Mon Chai — aquarelle des CARTES DESIGN (mot de Denis, 23/09/2026)"
+    },
+    {
+      "file": "chene.webp",
+      "source": "static/img/tasting/webp/chene.webp",
+      "sha256": "0e426bdc629e63ce8b1a466b502fca41078b2ddee7deba2cfff90161c887ff66",
+      "bytes": 6960,
+      "nature": "extrait",
+      "provenance": "graphiste Mon Chai — aquarelle des CARTES DESIGN (mot de Denis, 23/09/2026)"
+    },
+    {
+      "file": "vanille.webp",
+      "source": "static/img/tasting/webp/vanille.webp",
+      "sha256": "98d4fb589469de6a6128d6a387cb1140bd82557ae48fa982f532590fbb7fcacc",
+      "bytes": 3226,
+      "nature": "extrait",
+      "provenance": "graphiste Mon Chai — aquarelle des CARTES DESIGN (mot de Denis, 23/09/2026)"
+    },
+    {
+      "file": "cafe.webp",
+      "source": "static/img/tasting/webp/cafe.webp",
+      "sha256": "29be849b8e46ea0e316f4858cc8152056c68e8be764b68e11dfbd835273440af",
+      "bytes": 6112,
+      "nature": "extrait",
+      "provenance": "graphiste Mon Chai — aquarelle des CARTES DESIGN (mot de Denis, 23/09/2026)"
+    },
+    {
+      "file": "cacao.webp",
+      "source": "static/img/tasting/webp/cacao.webp",
+      "sha256": "ad340e605ebe2cde75753ad8611ac3eb1a47b3f120b968c801b48b1afe9e5092",
+      "bytes": 6698,
+      "nature": "extrait",
+      "provenance": "graphiste Mon Chai — aquarelle des CARTES DESIGN (mot de Denis, 23/09/2026)"
+    },
+    {
+      "file": "noisette.webp",
+      "source": "static/img/tasting/aromes/noisette.webp",
+      "sha256": "15414c019637e98be0ea39d93206144ce532b578d6aacf3be5d7ff54095f8990",
+      "bytes": 8156,
+      "nature": "extrait",
+      "provenance": "graphiste Mon Chai — aquarelle des CARTES DESIGN (mot de Denis, 23/09/2026)"
+    },
+    {
+      "file": "amande.webp",
+      "source": "static/img/tasting/aromes/amande.webp",
+      "sha256": "4fb8502a436fd2fff2386f504ee78d36b8db5a6cedc23df11143b001bcb7cab4",
+      "bytes": 8274,
+      "nature": "extrait",
+      "provenance": "graphiste Mon Chai — aquarelle des CARTES DESIGN (mot de Denis, 23/09/2026)"
+    },
+    {
+      "file": "miel.webp",
+      "source": "static/img/tasting/aromes/miel.webp",
+      "sha256": "b6a74c66950e8f89390dae2ed5fbe7a44e3fd553fbfce317338a892d2f278930",
+      "bytes": 7332,
+      "nature": "extrait",
+      "provenance": "graphiste Mon Chai — aquarelle des CARTES DESIGN (mot de Denis, 23/09/2026)"
+    },
+    {
+      "file": "brioche.webp",
+      "source": "static/img/tasting/webp/brioche.webp",
+      "sha256": "f1f193c5a670bf0d7b2a81d1c70cb296ac14e8011f30a2049ea460873c3fedb5",
+      "bytes": 7250,
+      "nature": "extrait",
+      "provenance": "graphiste Mon Chai — aquarelle des CARTES DESIGN (mot de Denis, 23/09/2026)"
+    },
+    {
+      "file": "cedre.webp",
+      "source": "static/img/tasting/aromes/cedre.webp",
+      "sha256": "f5818a3f2e216802ed7ba2d5bc5e5e0aaac5679f2031c7f809e04f9404131e69",
+      "bytes": 15438,
+      "nature": "extrait",
+      "provenance": "graphiste Mon Chai — aquarelle des CARTES DESIGN (mot de Denis, 23/09/2026)"
+    },
+    {
+      "file": "toast.webp",
+      "source": "static/img/tasting/webp/toast.webp",
+      "sha256": "4c0177b3634ef5f251e39dcbd69f53b05bc980f00b3e413ac76d5318ec4cca51",
+      "bytes": 7980,
+      "nature": "extrait",
+      "provenance": "graphiste Mon Chai — aquarelle des CARTES DESIGN (mot de Denis, 23/09/2026)"
+    },
+    {
+      "file": "acacia.webp",
+      "source": "static/img/tasting/webp/acacia.webp",
+      "sha256": "3eca8e11fb8e49a1d3dc65dd3da8240785db3234a1d5fd8fcb621830dc9edfb1",
+      "bytes": 10234,
+      "nature": "extrait",
+      "provenance": "graphiste Mon Chai — aquarelle des CARTES DESIGN (mot de Denis, 23/09/2026)"
+    },
+    {
+      "file": "romarin.webp",
+      "source": "static/img/tasting/aromes/romarin.webp",
+      "sha256": "109375b66401923fd029eb35a1508fc6ce73d2546a665f0b415d4eee21b5712d",
+      "bytes": 12770,
+      "nature": "extrait",
+      "provenance": "graphiste Mon Chai — aquarelle des CARTES DESIGN (mot de Denis, 23/09/2026)"
+    },
+    {
+      "file": "robe-rubis.webp",
+      "source": "static/img/tasting/robes/robe-rubis.webp",
+      "sha256": "6db5f70ce3033f54590b35d96bfb8516b0b74780a18cf8de0e1bf81d770207e8",
+      "bytes": 6158,
+      "nature": "extrait",
+      "provenance": "graphiste Mon Chai — aquarelle des CARTES DESIGN (mot de Denis, 23/09/2026)"
+    },
+    {
+      "file": "robe-jaune-paille.webp",
+      "source": "static/img/tasting/robes/robe-jaune_paille.webp",
+      "sha256": "cd41f0839f7bad404361b33eb53a4aa72faf5638983b96a6668dcb0dedd9d21e",
+      "bytes": 5840,
+      "nature": "extrait",
+      "provenance": "graphiste Mon Chai — aquarelle des CARTES DESIGN (mot de Denis, 23/09/2026)"
+    },
+    {
+      "file": "robe-rose.webp",
+      "source": "static/img/tasting/robes/robe-rose.webp",
+      "sha256": "44acc2eec2496cdd27b5fac3c5971ce5b3bee62be4ef863501064c473fa16237",
+      "bytes": 6394,
+      "nature": "extrait",
+      "provenance": "graphiste Mon Chai — aquarelle des CARTES DESIGN (mot de Denis, 23/09/2026)"
+    },
+    {
+      "file": "domaine.webp",
+      "source": "static/img/tasting/degustation-fond-1400.webp",
+      "sha256": "15a6b27926f187a2e2b6ce611f44e4c1c0d8e1ab74e471c41348d4f40fe3caaf",
+      "bytes": 202784,
+      "nature": "genere",
+      "provenance": "Découpe de img/peaux/degustation/fond_connexion.jpg — la photo de l'écran de connexion de degustation.monchai.fr — recadrée sur le verre ; décision de Denis du 23/09 : « je veux plus voir le belvèdere de la cité du vin, on remplace tout par la photo de fond qui sert sur l'interface de connexion ». Aucune génération."
+    }
+  ]
+}

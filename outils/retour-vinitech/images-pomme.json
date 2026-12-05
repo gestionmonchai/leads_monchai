@@ -1,0 +1,27 @@
+{
+  "checked": "2026-12-05",
+  "images": [
+    {
+      "file": "bordeaux-parc-expositions-2012.jpg",
+      "title": "Parc des expositions Bordeaux",
+      "author": "A. Delesse (Prométhée)",
+      "date": "2012-02-04",
+      "source": "https://commons.wikimedia.org/wiki/File:Parc_des_expositions_Bordeaux.JPG",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Parc_des_expositions_Bordeaux.JPG/1280px-Parc_des_expositions_Bordeaux.JPG",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Rendu Wikimedia à largeur réduite ; aucun recadrage ni retouche locale."
+    },
+    {
+      "file": "flavescence-doree-josef-klement-2009.jpg",
+      "title": "Flavescence dorée 1",
+      "author": "Josef Klement",
+      "date": "2009",
+      "source": "https://commons.wikimedia.org/wiki/File:Flavescence_dor%C3%A9e_1.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Flavescence_dor%C3%A9e_1.jpg/960px-Flavescence_dor%C3%A9e_1.jpg",
+      "license": "CC BY 2.0 AT",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/at/",
+      "changes": "Rendu Wikimedia à largeur réduite ; aucun recadrage ni retouche locale."
+    }
+  ]
+}

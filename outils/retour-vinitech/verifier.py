@@ -12,9 +12,9 @@ from xml.etree import ElementTree
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
 
-PAGES = ['retour-vinitech-2026.html', 'pomme-flavescence-doree-vinitech.html',
-         'chouette-observation-vigne-api.html', 'onafis-suivi-chai-api.html',
-         'weenat-meteo-vigne-api.html']
+PAGES = ['retour-vinitech-2026.html', 'pomme-flavescence-doree-vinitech.html']
+WITHHELD = ['chouette-observation-vigne-api.html', 'onafis-suivi-chai-api.html',
+            'weenat-meteo-vigne-api.html']
 parser = argparse.ArgumentParser()
 parser.add_argument('--sortie', type=Path, required=True)
 parser.add_argument('--base', default='')
@@ -42,6 +42,11 @@ else:
 try:
     sitemap = ElementTree.parse(site / 'sitemap.xml')
     urls = {e.text for e in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
+    published = [*site.glob('*.html'), *site.glob('*/index.html'), site/'sitemap.xml']
+    for path in WITHHELD:
+        check('withheld-source-'+path, not (site/path).exists())
+        check('withheld-sitemap-'+path, 'https://monchai.fr/'+path not in urls)
+    check('no-withheld-references', all(not re.search('chouette|onafis|weenat', p.read_text(encoding='utf-8'), re.I) for p in published))
     for path in PAGES:
         soup = BeautifulSoup((site/path).read_text(encoding='utf-8'), 'html.parser')
         check('sitemap-'+path, 'https://monchai.fr/'+path in urls)
@@ -55,6 +60,11 @@ try:
 
     with sync_playwright() as p:
         browser = p.chromium.launch()
+        for path in WITHHELD:
+            response = browser.new_page()
+            result = response.goto(base+path, wait_until='domcontentloaded')
+            check('withheld-http-'+path, result.status==404)
+            response.close()
         for width, height in [(320,568),(390,844),(768,1024),(1440,900)]:
             for path in PAGES:
                 context=browser.new_context(viewport={'width':width,'height':height})
@@ -108,7 +118,7 @@ try:
             page.locator('#cookieRefus').click()
         page.locator('.mobile-news__card--salon h3 a').click()
         page.wait_for_url('**/'+PAGES[0])
-        check('entry-from-home',page.locator('.vinitech-carte').count()==4)
+        check('entry-from-home',page.locator('.vinitech-carte').count()==1)
         page.locator('.vinitech-carte h2 a').first.click()
         page.wait_for_url('**/'+PAGES[1])
         page.locator('.article-cta__btn').click()
@@ -117,7 +127,7 @@ try:
         page.goto(base+'ressources.html',wait_until='load')
         page.locator('#retour-vinitech h2 a').click()
         page.wait_for_url('**/'+PAGES[0])
-        check('entry-from-resources',page.locator('.vinitech-carte').count()==4)
+        check('entry-from-resources',page.locator('.vinitech-carte').count()==1)
         context.close()
         browser.close()
 finally:

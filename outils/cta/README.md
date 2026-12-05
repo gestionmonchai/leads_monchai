@@ -1,5 +1,30 @@
 # Invitations contextuelles du site vitrine
 
+## Proposition SIVAL, 4 décembre 2026
+
+Version locale en attente de validation de Denis avant publication : une seule
+invitation SIVAL 2027, du 12 au 14 janvier au Parc des Expositions d'Angers.
+Source des dates : https://www.sival-angers.com/ (consulté le 4 décembre 2026).
+Le lien rejoint `contact.html?objet=autre#formulaire` dans la langue de la page.
+L'ancien lien de réservation Vinitech n'est pas réutilisé.
+
+UX/UI : hiérarchie présence/salon, dates/lieu, échange puis contact ; charte et
+photo locales, texte HTML en cinq langues. Apparition après 20 secondes,
+une fois par session, priorité aux cookies/saisie/modales, exclusions des
+parcours engagés et du concours. Croix, Échap et retour de focus conservés.
+Fermeture et action fixes, contenu défilant sur écran court, marges mobiles
+de 12 px et cibles de 44 px minimum. Le fond bordeaux maintient la lisibilité
+si la photo échoue ; le stockage indisponible limite la fréquence au document.
+La campagne expire le 15 janvier 2027 à 00 h, heure de Paris. Les mesures
+attendent le consentement d'audience. Aucun nouveau parcours applicatif.
+
+Acceptation : affichage 320/390/768/1440 px et paysage, cinq langues, dates,
+contact réel et présélection de l'objet, délai, cookies, session, clavier,
+expiration, exclusions et absence de mesure sans consentement. Recette :
+`outils/sival/verifier.py --sortie DOSSIER`, sans envoi de formulaire.
+Les sections suivantes décrivent les invitations historiques ; leurs anciens
+textes, liens et recettes ne constituent pas le contrat de cette proposition.
+
 ## Visite interactive, 18 novembre 2026
 
 L'action principale devient « Lancer la visite interactive », vers

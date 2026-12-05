@@ -57,6 +57,8 @@ try:
         check('series-links-'+path, all(soup.main.select_one(f'a[href="{p}"]') for p in PAGES if p!=path))
         if path!=PAGES[0]:
             check('sources-and-status-'+path, soup.select_one('.article__sources a') and soup.select_one('.vinitech-statut'))
+            check('credited-images-'+path, len(soup.select('figure.carnet-photo'))==2 and all(f.select_one('figcaption a[href*="creativecommons.org/licenses/"]') for f in soup.select('figure.carnet-photo')))
+            check('useful-links-'+path, all(soup.main.select_one(f'a[href="{u}"]') for u in ['https://www.vinitech-sifel.com/visiter/2026-en-images','https://plateforme-de-formation-outil-pomme.my.canva.site/']))
 
     with sync_playwright() as p:
         browser = p.chromium.launch()
@@ -86,20 +88,28 @@ try:
                 if page.locator('#cookieRefus').is_visible():
                     page.locator('#cookieRefus').click()
                 page.evaluate('document.fonts.ready')
+                for img in page.locator('main img').all():
+                    img.scroll_into_view_if_needed()
+                page.wait_for_function('Array.from(document.querySelectorAll("main img")).every(i=>i.complete&&i.naturalWidth>0)')
+                page.locator('main img').evaluate_all('(imgs)=>Promise.all(imgs.map(img=>img.decode()))')
+                page.clock.run_for(200)
+                if path==PAGES[1] and width in [390,1440]:
+                    page.screenshot(path=str(args.sortie/f'pomme-photo-terrain-{width}.png'))
                 check(f'h1-{width}-{path}',page.locator('h1:visible').count()==1)
                 check(f'overflow-{width}-{path}',page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
                 check(f'images-{width}-{path}',page.locator('main img').evaluate_all('(imgs)=>imgs.every(i=>i.complete&&i.naturalWidth>0)'))
                 check(f'no-js-errors-{width}-{path}',not errors)
                 check(f'no-trackers-{width}-{path}',not any(re.search('google-analytics|googletagmanager|hubspot',u) for u in requests))
+                if (width==390) or (width==1440 and path in PAGES[:2]) or (width==320 and path==PAGES[0]):
+                    page.evaluate('window.scrollTo(0,0)')
+                    page.clock.run_for(200)
+                    page.screenshot(path=str(args.sortie/f'{path[:-5]}-{width}.png'),full_page=True)
+                    if (width==390 and path==PAGES[1]) or (width==1440 and path==PAGES[0]):
+                        page.screenshot(path=str(args.sortie/f'{path[:-5]}-{width}-entete.png'))
                 page.keyboard.press('Tab')
                 page.locator('.news-skip').focus()
                 page.keyboard.press('Enter')
                 check(f'skip-link-{width}-{path}',page.locator('main').evaluate('(el)=>el===document.activeElement'))
-                if (width==390) or (width==1440 and path in PAGES[:2]) or (width==320 and path==PAGES[0]):
-                    page.evaluate('window.scrollTo(0,0)')
-                    page.screenshot(path=str(args.sortie/f'{path[:-5]}-{width}.png'),full_page=True)
-                    if (width==390 and path==PAGES[1]) or (width==1440 and path==PAGES[0]):
-                        page.screenshot(path=str(args.sortie/f'{path[:-5]}-{width}-entete.png'))
                 report['views'].append({'path':path,'viewport':[width,height]})
                 context.close()
 

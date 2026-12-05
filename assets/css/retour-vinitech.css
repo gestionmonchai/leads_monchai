@@ -15,4 +15,9 @@
 .article-vinitech .vinitech-carte__tag{margin:0 0 12px;font-size:.875rem;font-weight:600;color:#705b51}
 .article-vinitech .vinitech-carte__lire{display:inline-flex;align-items:center;min-height:44px;margin-top:auto;font-size:1rem;font-weight:600}
 .article-vinitech .vinitech-carte>p:not(.vinitech-carte__tag){margin:0 0 12px}
+.article-carnet .carnet-photo img{width:100%;height:auto;object-fit:contain}
+.article-carnet .carnet-photo--terrain{max-width:640px;margin:32px auto}
+.article-carnet .carnet-escale{padding:18px 22px;border-left:3px solid #c99159;background:#faf5eb;border-radius:0 10px 10px 0}
+.article-carnet .carnet-liens li{margin-bottom:12px}
+.article-carnet .carnet-photo figcaption a{color:#681d2c;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:600px){.vinitech-grille{grid-template-columns:minmax(0,1fr);gap:16px}.article-vinitech .vinitech-carte{padding:20px}.article-vinitech .vinitech-statut{padding:18px}}

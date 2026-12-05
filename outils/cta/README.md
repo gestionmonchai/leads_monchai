@@ -1,8 +1,8 @@
 # Invitations contextuelles du site vitrine
 
-## Proposition SIVAL, 4 décembre 2026
+## Invitation SIVAL, publiée le 5 décembre 2026
 
-Version locale en attente de validation de Denis avant publication : une seule
+Visuel validé par Denis et publié par la PR 87 : une seule
 invitation SIVAL 2027, du 12 au 14 janvier au Parc des Expositions d'Angers.
 Source des dates : https://www.sival-angers.com/ (consulté le 4 décembre 2026).
 Le lien rejoint `contact.html?objet=autre#formulaire` dans la langue de la page.

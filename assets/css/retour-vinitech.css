@@ -1,0 +1,17 @@
+/* Série éditoriale : mêmes composants et couleurs que les actualités. */
+.article-vinitech{font-size:1rem}
+.article-vinitech .article__ariane{overflow-wrap:anywhere}
+.article-vinitech .article-news__media figcaption{font-size:.875rem}
+.article-vinitech .article__meta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.article-vinitech .article__meta .actu-date{font-size:.875rem}
+.article-vinitech .vinitech-statut{margin:28px 0;padding:20px 24px;border-left:4px solid #7b1e22;border-radius:0 12px 12px 0;background:#f9f2e8}
+.article-vinitech .vinitech-statut h2{margin:0 0 10px;font:600 1.125rem/1.45 Inter,system-ui,sans-serif}
+.article-vinitech .vinitech-statut p{margin:0}
+.vinitech-grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:32px 0}
+.article-vinitech .vinitech-carte{display:flex;flex-direction:column;min-width:0;padding:24px;border:1px solid #d5bd98;border-radius:14px;background:#faf5eb}
+.article-vinitech .vinitech-carte h2{margin:0 0 14px;font-size:1.55rem;line-height:1.25}
+.article-vinitech .vinitech-carte h2 a{color:#7b1e22;text-decoration-thickness:1px;text-underline-offset:4px}
+.article-vinitech .vinitech-carte__tag{margin:0 0 12px;font-size:.875rem;font-weight:600;color:#705b51}
+.article-vinitech .vinitech-carte__lire{display:inline-flex;align-items:center;min-height:44px;margin-top:auto;font-size:1rem;font-weight:600}
+.article-vinitech .vinitech-carte>p:not(.vinitech-carte__tag){margin:0 0 12px}
+@media(max-width:600px){.vinitech-grille{grid-template-columns:minmax(0,1fr);gap:16px}.article-vinitech .vinitech-carte{padding:20px}.article-vinitech .vinitech-statut{padding:18px}}

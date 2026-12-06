@@ -108,7 +108,7 @@
   position:relative; width:1920px; background:#fff;
   padding:0 138px 130px;
 }
-.tar__sec{ padding-top:112px; }
+.tar__sec{ padding-top:112px; scroll-margin-top:80px; }
 /* Bande sable pleine largeur : elle annule les marges latérales du conteneur. */
 .tar__sec--fond{
   margin:112px -138px 0; padding:96px 138px;
@@ -124,9 +124,9 @@
 }
 .tar__intro strong{ font-weight:700; }
 
-/* Accompagnement : 4 cartes */
+/* Accompagnement de démarrage : 2 cartes */
 .acc__grille{
-  display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:28px;
+  display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:28px;
   margin-top:52px; align-items:stretch;
 }
 .acc__carte{

@@ -91,7 +91,7 @@ Exécuter `node --test outils/test-autodiagnostic.cjs`, puis
 `python outils/autodiagnostic/recette.py --sortie <dossier-temporaire>`.
 La recette utilise Chrome installé, bloque les requêtes externes et remplace
 EmailJS par un témoin local : aucun envoi réel. Elle vérifie quatre largeurs,
-les filtres publicitaires, la navigation, le téléchargement et le partage.
+les filtres publicitaires, la navigation, le compte rendu sur site et le partage.
 La qualification générale du site et la recette sont rejouées sur le commit figé.
 
 Livraison limitée à la vitrine statique, sans migration ni base de données.
@@ -104,3 +104,35 @@ sans réécriture forcée. Arrêt si un contrôle échoue ou si main a évolué.
 Deux unités d’assistant sont préparées sur la référence ERP courante, dans un
 commit séparé. Leur intégration et le réentraînement dense restent à effectuer
 au gel de la prochaine livraison ERP ; aucun ERP n’est déployé dans ce lot.
+
+
+## AD-03 : compte rendu sur le site
+
+- Problème utilisateur : Denis demande le 08/12/2026 de retirer le téléchargement
+  TXT et de proposer simplement le compte rendu sur le site.
+- Règle : le résultat complet se lit directement après les huit réponses.
+  Le partage reste facultatif. Aucun fichier généré ni copie textuelle parallèle.
+- Priorité : P2 ; correction de la présentation du résultat.
+
+### Préconisation UX/UI
+
+- Point d’entrée : Découvrir mon bilan à la dernière question.
+- Hiérarchie : compte rendu personnalisé, fonctionnement, pistes, exemple Mon Chai,
+  premiers pas et huit réponses consultables ; partage secondaire.
+- États : résultat complet ou sans difficulté, modification puis recalcul ; erreurs
+  et reprise du questionnaire inchangées. Aucun état de téléchargement.
+- Feedback : focus sur le titre du compte rendu ; accordéon natif des réponses.
+- Données : contexte, sources, conseils, bénéfices et limites déjà calculés.
+- Responsive : lecture dans les composants existants à 320/390/768/1440 px.
+- Accessibilité : titres, focus et accordéon clavier existants conservés.
+- Cohérence : réutiliser les sections du bilan ; aucun nouveau composant.
+
+### Critères d’acceptation UX/UI
+
+1. Après huit réponses, le compte rendu complet est lisible sur la page.
+2. Aucun bouton ni fichier TXT ; conseils, limites et huit réponses accessibles.
+3. Modification, profil sans difficulté, stockage bloqué et partage fonctionnent.
+4. Recette aux quatre largeurs et qualification sur le commit figé.
+
+Base de cette correction et retour arrière :
+`b410b6c8ccfcb4b9c2c8aaa4d4b83fa3de7b6127` ; aucune migration.

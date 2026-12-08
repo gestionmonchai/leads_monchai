@@ -135,11 +135,6 @@
     const details=node('details',null,'source');details.append(node('summary','Pourquoi cette piste ?'));
     axis.evidence.forEach(e=>{details.append(node('p',e.question),node('blockquote',e.answer));});return details;
   }
-  function download(result) {
-    const blob=new Blob(['\ufeff'+engine.fullText(config,answers,result)],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob);
-    const a=document.createElement('a');a.href=url;a.download='mon-chai-bilan-organisation.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
-    privacy.measure(config,'bilan_telecharge');
-  }
   function openShare(result,trigger) {
     const dialog=node('dialog',null,'share-dialog');dialog.setAttribute('aria-labelledby','mc-diagnostic-share-title');
     const heading=node('h2','Partager ce bilan, à votre façon.');heading.id='mc-diagnostic-share-title';
@@ -173,11 +168,11 @@
     let r;try {r=engine.diagnose(config,answers);}catch(_){failure();return;}
     reset('results');
     const mast=node('div',null,'result-mast'), copy=node('div');
-    copy.append(node('p','Votre bilan d’organisation','eyebrow'));
+    copy.append(node('p','Votre compte rendu d’organisation','eyebrow'));
     const title=node('h1',r.headline,'result-title');copy.append(title,node('p',r.intro,'lead'));
     const actions=node('div',null,'actions');
     const share=button('Partager avec Mon Chai',()=>openShare(r,share),true);
-    actions.append(button('Télécharger mon bilan',()=>download(r)),share);copy.append(actions);
+    actions.append(share);copy.append(actions);
     const side=node('div',null,'result-side');side.append(photo('result-photo'));
     if(r.focusId!=='none') {
       const preview=node('div',null,'benefit-preview');preview.append(node('p','Avec Mon Chai, à explorer','eyebrow'),list(r.focus.benefits));side.append(preview);

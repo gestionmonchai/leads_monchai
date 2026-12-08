@@ -67,11 +67,15 @@ test('cas métier et combinaisons de difficultés : aucune piste sans preuve, pa
   }
   assert.equal(cases,2560);
 });
-test('le bilan conservé contient contexte, actions, bénéfices, limites et réponses',()=>{
-  const text=e.fullText(c,base());assert.match(text,/3 personnes/);assert.match(text,/VOS RÉPONSES/);
-  assert.match(text,/quantités réservées/);assert.match(text,/https:\/\/monchai.fr\/stocks-tracabilite.html/);
-  assert.ok(text.includes(c.focus.stocks.boundary));assert.ok(text.length>2000);
+test('le compte rendu expose contexte, actions, bénéfices, limites et les huit réponses',()=>{
+  const r=e.diagnose(c,base());
+  assert.match(r.intro,/3 personnes/);assert.equal(r.answers.length,8);
+  assert.ok(r.axes.every(x=>x.action&&x.gain&&x.test&&x.evidence.length));
+  assert.ok(r.focus.benefits.length&&r.focus.boundary&&r.focus.product&&r.after&&r.before);
+  assert.equal(r.focus.href,'stocks-tracabilite.html');
+  assert.ok(r.plan.length&&r.plan.every(x=>x.action&&x.check));
 });
+
 test('correspondances et liens internes vérifiés, injection de destinations rejetée',()=>{
   for(const f of Object.values(c.focus)){assert.ok(e.safeLink(f.href));assert.ok(fs.existsSync(path.join(__dirname,'..',f.href)));}
   for(const href of ['javascript:alert(1)','//example.org','../contact.html','https://example.org'])assert.equal(e.safeLink(href),false);

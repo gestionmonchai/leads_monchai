@@ -95,12 +95,5 @@
     if (text.length>1900) throw new Error('La synthèse dépasse le formulaire de contact');
     return text;
   }
-  function fullText(c,a,r=diagnose(c,a)) {
-    const lines=['MON CHAI · VOTRE BILAN D’ORGANISATION','',r.headline,r.intro,'','VOTRE FONCTIONNEMENT',r.before,'Rythme : '+r.rhythm,...(r.roles?['Rôles précisés : '+r.roles]:[]),...(r.toolDetail?['Outils précisés : '+r.toolDetail]:[]),'','LES REPÈRES DÉJÀ PRÉSENTS',...r.strengths.map(s=>s.title+' : '+s.text),'','VOS PISTES'];
-    if (!r.axes.length) lines.push('Aucune difficulté particulière n’est mise en évidence sur les sujets que vous avez renseignés.');
-    r.axes.forEach(x=>lines.push('',x.title,x.finding,...x.evidence.map(e=>'Votre réponse : '+e.answer),'À essayer : '+x.action,'Ce que cela peut apporter : '+x.gain,'Pour vérifier : '+x.test));
-    lines.push('','CE QUE MON CHAI PEUT CHANGER SUR VOTRE SUJET',r.focus.product,r.after,...r.focus.benefits,r.focus.boundary,'https://monchai.fr/'+r.focus.href,'','POUR COMMENCER',...r.plan.map((p,i)=>(i+1)+'. '+p.action),'','VOS RÉPONSES',...r.answers.map(x=>x.title+'\n'+x.answer),'','Bilan déclaratif fondé sur vos réponses, sans comparaison sectorielle ni promesse de gain chiffré. Ce n’est pas un audit professionnel.');
-    return lines.join('\n');
-  }
-  return {validate,question,answerValid,selected,labels,diagnose,shareText,fullText,safeLink,eligible,IDS};
+  return {validate,question,answerValid,selected,labels,diagnose,shareText,safeLink,eligible,IDS};
 }));

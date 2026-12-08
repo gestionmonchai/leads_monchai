@@ -31,7 +31,7 @@ profile=dict(team=3,activities=['vines','stocks'],priority='stocks',flow='relay'
 order=['team','activities','priority','flow','tools','rhythm','pains','case']
 
 def open_page(browser,path='autodiagnostic.html',width=1440,height=1000,override=None,blocked=False,accepted=False,ads=False):
-    ctx=browser.new_context(viewport={'width':width,'height':height},reduced_motion='reduce',accept_downloads=True)
+    ctx=browser.new_context(viewport={'width':width,'height':height},reduced_motion='reduce')
     ctx.route('**/*',lambda route:route.continue_() if route.request.url.startswith((base,'data:','blob:')) else route.abort())
     if override is not None:ctx.route('**/assets/data/autodiagnostic.json',lambda route:route.fulfill(json=override))
     if blocked:ctx.add_init_script("Object.defineProperty(window,'sessionStorage',{get(){throw new Error('blocked')}});Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked')}})")
@@ -98,10 +98,18 @@ try:
                 page.evaluate('scrollTo(0,0)')
                 page.screenshot(path=str(args.sortie/f'bilan-{width}.png'),full_page=True)
                 page.screenshot(path=str(args.sortie/f'bilan-premier-ecran-{width}.png'))
-            with page.expect_download() as downloaded:page.get_by_role('button',name='Télécharger mon bilan',exact=True).click()
-            download=downloaded.value
-            text=Path(download.path()).read_text(encoding='utf-8-sig')
-            assert '3 personnes' in text and 'VOS RÉPONSES' in text and 'quantités réservées' in text
+            expect(page.locator('#mc-diagnostic-app')).to_contain_text('Votre compte rendu d’organisation')
+            assert page.get_by_role('button',name='Télécharger mon bilan',exact=True).count()==0
+            assert page.locator('#mc-diagnostic-app a[download]').count()==0
+            for title in ['Votre fonctionnement, tel que vous le décrivez','Vos premières pistes de simplification','Et concrètement, avec Mon Chai ?','Un premier pas que vous pouvez faire tout de suite']:
+                expect(page.get_by_role('heading',name=title,exact=True)).to_be_visible()
+            expect(page.locator('#mc-diagnostic-app')).to_contain_text(config['focus']['stocks']['boundary'])
+            expect(page.locator('#mc-diagnostic-app')).to_contain_text('quantités réservées')
+            page.get_by_text('Relire les huit réponses',exact=True).click()
+            assert page.locator('.mc-diagnostic-answers dt').count()==8
+            assert page.locator('.mc-diagnostic-answers dd').count()==8
+            expect(page.locator('.mc-diagnostic-answers')).to_contain_text('3 personne(s)')
+            page.get_by_text('Relire les huit réponses',exact=True).click()
             page.get_by_role('button',name='Partager avec Mon Chai',exact=True).click()
             expect(page.locator('.mc-diagnostic-share-dialog')).to_be_visible()
             assert not remember_keys(page) and not posts
@@ -120,7 +128,7 @@ try:
             for key,val in [('flow','self'),('tools',['paper']),('rhythm','live'),('pains',['none']),('case','partial')]:answer(page,key,val)
             expect(page.locator('#mc-diagnostic-app')).to_contain_text('Un coût plus lisible')
             assert not errors and not posts
-            results.append({'scenario':'parcours, notes, modification dépendante et téléchargement','width':width,'passed':True})
+            results.append({'scenario':'compte rendu sur site, notes et modification dépendante','width':width,'passed':True})
             ctx.close()
 
         for width in [390,1440]:

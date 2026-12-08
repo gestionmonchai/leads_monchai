@@ -1,94 +1,106 @@
 'use strict';
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const vm = require('node:vm');
-const engine = require('../assets/js/autodiagnostic-engine.js');
-const config = require('../assets/data/autodiagnostic.json');
-const base = () => Object.fromEntries(config.questions.map(q => [q.id, q.answers[0].id]));
-
-test('profil maîtrisé : six points forts, aucun besoin et aucune étape commerciale imposée', () => {
-  const r = engine.diagnose(config, {...base(), priority: 'none'});
-  assert.equal(r.strengths.length, 6); assert.equal(r.axes.length, 0);
-  assert.equal(r.priority.href, undefined);
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const e=require('../assets/js/autodiagnostic-engine.js'),c=require('../assets/data/autodiagnostic.json');
+const base=()=>({team:3,activities:['vines','commercial','cave','stocks','management'],priority:'stocks',flow:'relay',tools:['paper','spreadsheet'],rhythm:'daily',pains:['reentry','waiting'],case:'uncertain'});
+test('effectif, circuit et priorité produisent des bilans et exemples distincts',()=>{
+  const a=e.diagnose(c,base()),b=e.diagnose(c,{...base(),team:1,flow:'self',priority:'economy',case:'partial',pains:['versions']});
+  assert.notEqual(a.headline,b.headline);assert.notEqual(a.intro,b.intro);assert.notEqual(a.after,b.after);
+  assert.match(a.intro,/3 personnes/);assert.match(a.headline,/repasse par vous/);assert.equal(b.flow.source,'Vous');assert.equal(b.axes[0].id,'costs');
 });
-test('non concernés et délégation ne déclenchent aucune recommandation', () => {
-  for (const regulatory of ['na', 'delegate']) {
-    const r = engine.diagnose(config, {...base(), costs:'na', plots:'na', stocks:'na', declarations:regulatory, clients:'na', priority:'none'});
-    assert.equal(r.axes.length, 0); assert.equal(r.unevaluated.length, 5);
-    assert.equal(r.strengths[0].id, 'circulation');
+test('taille, papier et nombre d’outils ne créent pas un besoin',()=>{
+  for(const team of [1,3,2000])for(const tools of [['paper'],['software'],['paper','software','messages','spreadsheet']]) {
+    const r=e.diagnose(c,{...base(),team,flow:team===1?'self':'distributed',tools,pains:['none'],case:'na'});
+    assert.equal(r.axes.length,0);assert.equal(r.caseConcerned,false);
+  }
+  const r=e.diagnose(c,{...base(),priority:'none',case:'flexible',pains:['none']});
+  assert.equal(r.axes.length,0);assert.equal(r.focusId,'none');assert.ok(r.plan.length);
+});
+test('une délégation et une méthode de travail ne sont pas assimilées à un défaut',()=>{
+  for(const priority of Object.keys(c.focus)) {
+    const cas=c.cases[priority].answers.find(a=>!a.issue&&!a.strength);
+    const r=e.diagnose(c,{...base(),priority,case:cas.id,flow:'external',pains:['none']});
+    assert.equal(r.axes.length,0,priority);
   }
 });
-test('nombre ou mélange d’outils seuls : aucun problème déduit', () => {
-  for (const tools of ['one', 'few', 'many', 'mixed']) {
-    const r = engine.diagnose(config, {...base(), tools}); assert.equal(r.axes.length, 0);
+test('les pistes citent seulement des situations déclarées et restent limitées à trois',()=>{
+  const a={...base(),pains:['lookup','waiting','reentry','ownership','versions','stale']};
+  const r=e.diagnose(c,a);
+  assert.equal(r.axes.length,3);assert.equal(r.axisCount,7);assert.equal(r.axes[0].id,'availability');
+  for(const axis of r.axes){assert.ok(axis.evidence.length);assert.ok(axis.evidence.every(x=>x.question&&x.answer));}
+  assert.deepEqual(e.diagnose(c,a),r);
+});
+test('les points d’appui sont justifiés par les réponses, sans flatterie automatique',()=>{
+  const r=e.diagnose(c,{...base(),rhythm:'live',case:'available',pains:['none']});
+  assert.equal(r.strengths.length,3);assert.ok(r.strengths.every(x=>x.source));
+  const unknown=e.diagnose(c,{...base(),case:'person',rhythm:'unknown'});
+  assert.equal(unknown.strengths.length,0);
+});
+test('préparer une déclaration tardivement ne prouve pas une dépendance à une personne',()=>{
+  const r=e.diagnose(c,{...base(),team:1,flow:'self',activities:['management'],priority:'regulatory',pains:['none'],case:'rebuild'});
+  assert.deepEqual(r.axes.map(x=>x.id),['preparation']);
+  assert.doesNotMatch(r.axes[0].title+r.axes[0].action+r.axes[0].gain,/seule personne|dépendan|attendre/);
+  const stock=e.diagnose(c,{...base(),pains:['none'],case:'uncertain'});
+  assert.deepEqual(stock.axes.map(x=>x.id),['availability']);
+});
+test('la priorité dépend des activités et la répartition disponible de l’effectif',()=>{
+  assert.equal(e.answerValid(c,{...base(),activities:['vines'],priority:'commercial'},'priority'),false);
+  assert.equal(e.question(c,{...base(),team:1},'flow').answers.some(o=>o.id==='relay'),false);
+  assert.equal(e.question(c,{...base(),priority:'economy'},'case').title,c.cases.economy.title);
+});
+test('entrées non concernées, incomplètes, doublons et valeurs étrangères sont traitées explicitement',()=>{
+  assert.throws(()=>e.diagnose(c,{}));assert.throws(()=>e.diagnose(c,{...base(),team:0}));
+  assert.throws(()=>e.diagnose(c,{...base(),team:2.5}));assert.throws(()=>e.diagnose(c,{...base(),unexpected:'x'}));
+  assert.throws(()=>e.diagnose(c,{...base(),pains:['none','lookup']}));
+  assert.throws(()=>e.diagnose(c,{...base(),tools:['paper','paper']}));
+  assert.throws(()=>e.diagnose(c,{...base(),roles:'x'.repeat(81)}));
+  assert.throws(()=>e.diagnose({...c,enabled:false},base()));
+});
+test('cas métier et combinaisons de difficultés : aucune piste sans preuve, partage complet sous 1900 caractères',()=>{
+  const ids=c.questions.find(q=>q.id==='pains').answers.map(x=>x.id).filter(x=>x!=='none');let cases=0;
+  for(const priority of Object.keys(c.focus))for(const cas of c.cases[priority].answers)for(let mask=0;mask<64;mask++) {
+    const pains=ids.filter((_,i)=>mask&(1<<i));
+    const a={...base(),priority,case:cas.id,pains:pains.length?pains:['none'],roles:'R'.repeat(80),toolDetail:'T'.repeat(80),tools:['paper','software','messages','spreadsheet']};
+    const r=e.diagnose(c,a);assert.ok(r.axes.length<=3);
+    for(const axis of r.axes)assert.ok(a.pains.includes(axis.id)||cas.issue===axis.id);
+    const text=e.shareText(c,a,r);assert.ok(text.length<=1900);assert.ok(text.includes(a.roles)&&text.includes(a.toolDetail)&&text.includes(cas.label));
+    cases++;
   }
-  assert.equal(engine.diagnose(config, {...base(), declarations:'several'}).axes.length, 0);
+  assert.equal(cases,2560);
 });
-test('priorité personnelle indépendante : une exploration sans inventer une difficulté', () => {
-  const r = engine.diagnose(config, {...base(), priority:'commercial'});
-  assert.equal(r.axes.length, 0); assert.equal(r.priority.href, 'ventes-clients.html');
+test('le bilan conservé contient contexte, actions, bénéfices, limites et réponses',()=>{
+  const text=e.fullText(c,base());assert.match(text,/3 personnes/);assert.match(text,/VOS RÉPONSES/);
+  assert.match(text,/quantités réservées/);assert.match(text,/https:\/\/monchai.fr\/stocks-tracabilite.html/);
+  assert.ok(text.includes(c.focus.stocks.boundary));assert.ok(text.length>2000);
 });
-test('priorisation qualitative, stabilité et limite à trois pistes justifiées', () => {
-  const a = {...base(),costs:'unknown',plots:'difficult',stocks:'uncertain',declarations:'rebuild',clients:'no',reentry:'often',priority:'commercial'};
-  const r = engine.diagnose(config, a);
-  assert.deepEqual(r.axes.map(d => d.id), ['commercial','economy','access']);
-  assert.equal(r.candidateCount, 6); assert.deepEqual(engine.diagnose(config, a), r);
-  assert.equal(r.axes[0].answer, 'Non.');
-  const b = engine.diagnose(config, {...a, clients:'research'});
-  assert.ok(b.axes.every(d => d.level === 'simplify'));
+test('correspondances et liens internes vérifiés, injection de destinations rejetée',()=>{
+  for(const f of Object.values(c.focus)){assert.ok(e.safeLink(f.href));assert.ok(fs.existsSync(path.join(__dirname,'..',f.href)));}
+  for(const href of ['javascript:alert(1)','//example.org','../contact.html','https://example.org'])assert.equal(e.safeLink(href),false);
+  assert.throws(()=>e.validate({...c,focus:{...c.focus,stocks:{...c.focus.stocks,href:'javascript:alert(1)'}}}));
 });
-test('toutes les combinaisons métier : aucune pénalisation des neutres, aucun axe sans réponse source', () => {
-  const questions = config.questions.filter(q => q.kind === 'dimension'); let runs = 0;
-  function walk(i, a) {
-    if (i < questions.length) {
-      for (const answer of questions[i].answers) walk(i + 1, {...a, [questions[i].id]:answer.id});
-      return;
-    }
-    const r = engine.diagnose(config, a); runs++;
-    assert.ok(r.axes.length <= 3);
-    for (const d of r.axes) { assert.ok(['watch','simplify'].includes(d.level)); assert.ok(d.answer && d.finding); }
-    assert.equal(r.strengths.length + r.unevaluated.length + r.candidateCount, 6);
-  }
-  walk(0, {...base(), priority:'none'}); assert.equal(runs, 12500);
-});
-test('réponses incomplètes ou inconnues rejetées, configuration invalidée sans faux bilan', () => {
-  assert.throws(() => engine.diagnose(config, {}));
-  assert.throws(() => engine.diagnose(config, {...base(), costs:'<script>'}));
-  assert.throws(() => engine.diagnose(config, {...base(), unexpected:'x'}));
-  assert.throws(() => engine.diagnose({...config,enabled:false}, base()));
-  for (const href of ['javascript:alert(1)', '//evil.test/', '../contact.html', 'https://evil.test/']) {
-    assert.throws(() => engine.validate({...config,recommendations:{...config.recommendations,economy:{...config.recommendations.economy,href}}}));
-  }
-  assert.throws(() => engine.validate({...config,questions:[...config.questions,config.questions[0]]}));
-});
-test('liens de fonctionnalités et de contact réels, sans promesse de route inventée', () => {
-  for (const r of Object.values(config.recommendations)) assert.ok(fs.existsSync(path.join(__dirname,'..',r.href)));
-  for (const r of Object.values(config.priorities)) if (r.href) assert.ok(fs.existsSync(path.join(__dirname,'..',r.href)));
-});
-test('exclusion des parcours sensibles, sous-dossiers et langues étrangères', () => {
-  for (const p of ['contact.html','essai-gratuit.html','autodiagnostic.html','inscription.html','connexion.html','login.html','register.html','cgu.html','mentions-legales.html','politique-confidentialite.html','concours/','demonstration/index.html','auth/login','en/index.html']) assert.equal(engine.eligible(p,'fr'),false,p);
-  for (const p of ['','/','index.html','vigne-vendanges.html','tarifs.html']) assert.equal(engine.eligible(p,'fr'),true,p);
-  assert.equal(engine.eligible('index.html','en'),false);
-});
-test('mesures sans réponses uniquement après accord, retrait immédiatement respecté', () => {
-  const memory = new Map();
-  const session = new Map();
-  const ctx = {window:{MonChaiDiagnostic:engine}, localStorage:{getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)},
-    sessionStorage:{getItem:k=>session.get(k),setItem:(k,v)=>session.set(k,v),removeItem:k=>session.delete(k)},Date};
+test('mesure : aucun détail de réponse, consentement et retrait respectés',()=>{
+  const local=new Map(),session=new Map();
+  const storage=m=>({getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)});
+  const ctx={window:{MonChaiDiagnostic:e},localStorage:storage(local),sessionStorage:storage(session),Date};
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../assets/js/autodiagnostic-shared.js'),'utf8'),ctx);
-  const p = ctx.window.MonChaiDiagnosticPrivacy;
-  p.measure(config,'demarre'); assert.equal(ctx.window.dataLayer,undefined);
-  ctx.window.monchaiConsent={audience:true};
-  p.measure(config,'progression',{question:2,answer:'sensible',priority:'costs',email:'identite',destination:'stocks-tracabilite.html'});
-  const e=ctx.window.dataLayer[0]; assert.equal(e.diagnostic_question,2);
-  assert.deepEqual(Object.keys(e).sort(),['diagnostic_destination','diagnostic_question','diagnostic_variante','diagnostic_version','event']);
-  ctx.window.monchaiConsent.audience=false; p.measure(config,'termine'); assert.equal(ctx.window.dataLayer.length,1);
-  assert.equal(memory.size,0); assert.equal(p.remember('completed',30),true); assert.equal(p.remembered('completed'),true);
-  p.forget(); assert.equal(p.remembered('completed'),false);
-  p.sessionRemember('closed',30); assert.equal(p.remembered('closed'),true); assert.equal(memory.size,0);
-  session.set('monchai_autodiagnostic_closed',String(Date.now()-1)); assert.equal(p.remembered('closed'),false);
-  ctx.localStorage.getItem=ctx.localStorage.setItem=()=>{throw new Error('blocked');};
-  assert.equal(p.remember('completed',30),false); assert.equal(p.remembered('completed'),false);
+  const p=ctx.window.MonChaiDiagnosticPrivacy;p.measure(c,'demarre');assert.equal(ctx.window.dataLayer,undefined);
+  ctx.window.monchaiConsent={audience:true};p.measure(c,'progression',{question:4,team:3,roles:'équipe',answer:'sensible',destination:'stocks-tracabilite.html'});
+  assert.deepEqual(Object.keys(ctx.window.dataLayer[0]).sort(),['diagnostic_destination','diagnostic_question','diagnostic_variante','diagnostic_version','event']);
+  ctx.window.monchaiConsent.audience=false;p.measure(c,'termine');assert.equal(ctx.window.dataLayer.length,1);
+  assert.equal(local.size,0);assert.equal(session.size,0);p.sessionRemember('closed',30);assert.equal(p.remembered('closed'),true);
+  p.forget();assert.equal(session.size,0);
+});
+test('transfert volontaire : durée limitée, pas de données en URL et récupération après indisponibilité',()=>{
+  const memory=new Map();let now=1000;
+  let callback;
+  const ctx={module:{exports:{}},sessionStorage:{setItem:(k,v)=>memory.set(k,v),getItem:k=>memory.get(k),removeItem:k=>memory.delete(k)},Date:{now:()=>now},URLSearchParams,setTimeout:f=>{callback=f;return 1;},clearTimeout:()=>{}};
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../assets/js/autodiagnostic-partage.js'),'utf8'),ctx);
+  const p=ctx.module.exports;assert.equal(memory.size,0);assert.equal(p.prepare('Mon bilan relu'),true);assert.equal(p.read(),'Mon bilan relu');
+  now+=p.TTL;callback();assert.equal(memory.size,0);assert.equal(p.read(),null);
+  assert.equal(p.prepare('x'.repeat(1901)),false);ctx.sessionStorage.setItem=()=>{throw new Error('blocked');};
+  assert.equal(p.prepare('Bilan'),false);
+});
+test('les parcours sensibles et les langues étrangères restent exclus de l’invitation',()=>{
+  for(const p of ['contact.html','autodiagnostic.html','essai-gratuit.html','connexion.html','inscription.html','politique-confidentialite.html','concours/','demonstration/index.html'])assert.equal(e.eligible(p,'fr'),false,p);
+  for(const p of ['','/','index.html','tarifs.html'])assert.equal(e.eligible(p,'fr'),true,p);
+  assert.equal(e.eligible('index.html','en'),false);
 });

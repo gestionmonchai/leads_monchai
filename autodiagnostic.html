@@ -1,17 +1,18 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Votre autodiagnostic viticole gratuit | Mon Chai</title>
-<meta name="description" content="Faites le point sur votre organisation en huit questions. Un bilan gratuit, sans inscription et sans transmission de vos réponses.">
+<title>Votre domaine, au quotidien : autodiagnostic | Mon Chai</title>
+<meta name="description" content="Votre équipe, vos outils, vos habitudes : huit questions et un bilan d’organisation personnalisé, gratuit et sans inscription.">
 <meta name="robots" content="noindex,follow">
 <link rel="stylesheet" href="assets/css/polices.css"><link rel="stylesheet" href="assets/css/header.css">
 <link rel="stylesheet" href="assets/css/actus.css"><link rel="stylesheet" href="assets/css/pied.css">
 <link rel="stylesheet" href="assets/css/footer-commun.css?v=20261028-footer">
-<link rel="stylesheet" href="assets/css/autodiagnostic.css">
+<link rel="stylesheet" href="assets/css/autodiagnostic.css?v=20261208-organisation-v2">
 <script src="assets/js/analytics.js?v=20261124-gtm" defer></script>
 <script src="consent.js?v=20261124-gtm" defer></script>
-<script src="assets/js/autodiagnostic-engine.js?v=20261208-interface-diagnostic" defer></script>
-<script src="assets/js/autodiagnostic-shared.js?v=20261208-interface-diagnostic" defer></script>
-<script src="assets/js/autodiagnostic.js" defer></script>
+<script src="assets/js/autodiagnostic-engine.js?v=20261208-organisation-v2" defer></script>
+<script src="assets/js/autodiagnostic-shared.js?v=20261208-organisation-v2" defer></script>
+<script src="assets/js/autodiagnostic-partage.js?v=20261208-organisation-v2" defer></script>
+<script src="assets/js/autodiagnostic.js?v=20261208-organisation-v2" defer></script>
 </head><body class="corps-actus"><a class="mc-diagnostic-skip" href="#diagnostic">Aller à l’autodiagnostic</a>
 <div class="site-header site-header--page">
 <header class="hd">
@@ -117,12 +118,11 @@
 </div>
 <div class="header-reserve header-reserve--page" aria-hidden="true"></div>
 <main id="diagnostic" class="mc-diagnostic-shell">
- <div class="mc-diagnostic-masthead"><p class="mc-diagnostic-eyebrow">Votre exploitation, vos repères</p>
- <h1>Faites le point sur votre quotidien.</h1>
- <p>Huit questions pour reconnaître ce qui fonctionne et choisir ce que vous souhaitez simplifier.</p></div>
- <div id="mc-diagnostic-app" class="mc-diagnostic-panel" aria-busy="false"><p>Ce questionnaire calcule le bilan dans votre navigateur et nécessite JavaScript. Vos réponses ne sont pas envoyées. Vous pouvez aussi consulter nos <a href="ressources.html">guides pratiques</a> ou <a href="contact.html">nous contacter</a>.</p><p role="status">Si JavaScript est activé, votre autodiagnostic se prépare ici…</p></div>
- <p class="mc-diagnostic-privacy">Vos réponses restent dans cet onglet et sont effacées au rechargement. Elles ne sont ni transmises à Mon Chai ni associées à un contact. Les étapes du parcours peuvent être mesurées si vous acceptez la mesure d’audience. <a href="politique-confidentialite.html">Confidentialité</a> · <button type="button" data-cookies>Gérer mes cookies</button>.</p>
- <p class="mc-diagnostic-memory"><button type="button" id="mc-diagnostic-forget">Effacer la mémorisation de l’invitation</button> <span id="mc-diagnostic-memory-status" role="status"></span></p>
+<div id="mc-diagnostic-app" class="mc-diagnostic-app" aria-busy="false">
+<h1>Votre domaine, au quotidien.</h1><p>Ce parcours prépare votre bilan dans votre navigateur et nécessite JavaScript. Vos réponses ne sont pas envoyées automatiquement. Vous pouvez aussi consulter nos <a href="ressources.html">guides pratiques</a> ou <a href="contact.html">nous contacter</a>.</p>
+</div>
+<p class="mc-diagnostic-privacy">Sans partage, vos réponses restent dans cet onglet et ne sont pas transmises à Mon Chai. Vous pourrez choisir de préparer un message après avoir lu votre bilan. Les étapes du parcours peuvent être mesurées si vous acceptez la mesure d’audience. <a href="politique-confidentialite.html">Confidentialité</a> · <button type="button" data-cookies>Gérer mes cookies</button>.</p>
+<p class="mc-diagnostic-memory"><button type="button" id="mc-diagnostic-forget">Effacer la mémorisation de l’invitation</button> <span id="mc-diagnostic-memory-status" role="status"></span></p>
 </main>
 <footer class="mc-site-footer" aria-label="Informations légales">
   <div class="mc-site-footer__inner">

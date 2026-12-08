@@ -1,382 +1,670 @@
 {
   "enabled": true,
-  "version": "2026-12-07-v1",
+  "version": "2026-12-08-organisation-v2",
   "popup": {
     "enabled": true,
     "delayMs": 25000,
     "minScrollMs": 8000,
     "scrollRatio": 0.5,
     "rememberDays": 30,
-    "variant": "connaissance-exploitation-v1",
-    "title": "Connaissez-vous vraiment votre exploitation ?",
-    "subtitle": "Prenez deux minutes pour faire le point sur votre gestion, vos données et vos outils du quotidien.",
-    "cta": "Faire mon autodiagnostic"
-  },
-  "dimensions": {
-    "economy": "Visibilité économique",
-    "access": "Accessibilité des données",
-    "production": "Suivi de la production",
-    "regulatory": "Organisation réglementaire",
-    "commercial": "Pilotage commercial",
-    "circulation": "Circulation des informations"
+    "variant": "organisation-quotidien-v2",
+    "title": "Et si on regardait comment tourne votre domaine ?",
+    "subtitle": "Votre équipe, vos habitudes, vos outils : faites le point sur ce qui fonctionne et ce qui pourrait devenir plus simple.",
+    "cta": "Faire le point sur mon domaine",
+    "kicker": "Un moment pour votre domaine",
+    "meta": "8 questions · Gratuit · Sans inscription"
   },
   "questions": [
     {
-      "id": "costs",
-      "kind": "dimension",
-      "dimension": "economy",
-      "title": "Connaissez-vous le coût de revient réel de vos bouteilles ou de votre production ?",
-      "answers": [
-        {
-          "id": "precise",
-          "label": "Oui, précisément et régulièrement.",
-          "level": "strength",
-          "finding": "Vous indiquez suivre vos coûts de revient précisément et régulièrement."
-        },
-        {
-          "id": "estimate",
-          "label": "J’en ai une estimation.",
-          "level": "watch",
-          "finding": "Vous disposez d’une estimation, dont vous pouvez préciser les charges couvertes."
-        },
-        {
-          "id": "partial",
-          "label": "Je connais certaines charges, mais pas le coût complet.",
-          "level": "simplify",
-          "finding": "Vous connaissez certaines charges, sans disposer du coût complet."
-        },
-        {
-          "id": "unknown",
-          "label": "Non.",
-          "level": "simplify",
-          "finding": "Vous indiquez ne pas connaître le coût de revient de votre production."
-        },
-        {
-          "id": "na",
-          "label": "Non concerné.",
-          "level": "na",
-          "finding": "Ce sujet ne concerne pas votre activité."
-        }
-      ]
+      "id": "team",
+      "kind": "number",
+      "title": "Combien de personnes participent régulièrement à la gestion du domaine ?",
+      "help": "Comptez-vous, ainsi que les personnes qui notent, saisissent ou utilisent les informations au quotidien. Les prestataires ponctuels ne sont pas à compter ici.",
+      "unit": "personne(s)",
+      "min": 1,
+      "max": 2000
     },
     {
-      "id": "plots",
-      "kind": "dimension",
-      "dimension": "access",
-      "title": "Combien de temps vous faut-il pour retrouver l’ensemble des interventions réalisées sur une parcelle ?",
+      "id": "activities",
+      "kind": "multi",
+      "title": "Quelles activités faites-vous vivre au quotidien ?",
+      "help": "Choisissez les activités dont vous souhaitez parler. Les autres ne seront pas évaluées.",
       "answers": [
         {
-          "id": "quick",
-          "label": "Moins d’une minute.",
-          "level": "strength",
-          "finding": "Vous retrouvez les interventions d’une parcelle en moins d’une minute."
+          "id": "vines",
+          "label": "Vignes et interventions"
         },
         {
-          "id": "minutes",
-          "label": "Quelques minutes.",
-          "level": "watch",
-          "finding": "Vous retrouvez les interventions après quelques minutes de recherche."
+          "id": "commercial",
+          "label": "Ventes et relation client"
         },
         {
-          "id": "multiple",
-          "label": "Je dois rechercher dans plusieurs documents ou outils.",
-          "level": "simplify",
-          "finding": "Retrouver les interventions vous demande de consulter plusieurs sources."
+          "id": "cave",
+          "label": "Cave et vinification"
         },
         {
-          "id": "difficult",
-          "label": "Certaines informations sont difficiles à retrouver.",
-          "level": "simplify",
-          "finding": "Certaines interventions sont difficiles à retrouver dans vos supports."
+          "id": "stocks",
+          "label": "Stocks, mises et expéditions"
         },
         {
-          "id": "na",
-          "label": "Non concerné.",
-          "level": "na",
-          "finding": "Ce sujet ne concerne pas votre activité."
-        }
-      ]
-    },
-    {
-      "id": "stocks",
-      "kind": "dimension",
-      "dimension": "production",
-      "title": "Si vous recevez une commande importante aujourd’hui, connaissez-vous précisément vos stocks disponibles ?",
-      "answers": [
-        {
-          "id": "live",
-          "label": "Oui, en temps réel ou presque.",
-          "level": "strength",
-          "finding": "Vous connaissez vos stocks disponibles en temps réel ou presque."
-        },
-        {
-          "id": "checks",
-          "label": "Oui, après quelques vérifications.",
-          "level": "watch",
-          "finding": "Quelques vérifications vous permettent de confirmer vos stocks disponibles."
-        },
-        {
-          "id": "manual",
-          "label": "Je dois effectuer un rapprochement manuel.",
-          "level": "simplify",
-          "finding": "Une confirmation des stocks vous demande un rapprochement manuel."
-        },
-        {
-          "id": "uncertain",
-          "label": "Pas toujours.",
-          "level": "simplify",
-          "finding": "Vous ne disposez pas toujours d’une vision précise des stocks disponibles."
-        },
-        {
-          "id": "na",
-          "label": "Non concerné.",
-          "level": "na",
-          "finding": "Ce sujet ne concerne pas votre activité."
-        }
-      ]
-    },
-    {
-      "id": "declarations",
-      "kind": "dimension",
-      "dimension": "regulatory",
-      "title": "Comment gérez-vous vos obligations déclaratives et réglementaires ?",
-      "answers": [
-        {
-          "id": "central",
-          "label": "Mes données sont centralisées et facilement accessibles.",
-          "level": "strength",
-          "finding": "Vous indiquez disposer de données centralisées et accessibles pour vos déclarations."
-        },
-        {
-          "id": "several",
-          "label": "J’utilise plusieurs fichiers ou logiciels.",
-          "level": "neutral",
-          "finding": "Vous utilisez plusieurs supports déclaratifs ; cette réponse seule ne permet pas de déduire une difficulté."
-        },
-        {
-          "id": "rebuild",
-          "label": "Je reconstitue certaines informations au moment des déclarations.",
-          "level": "simplify",
-          "finding": "Vous reconstituez certaines informations au moment de préparer les déclarations."
-        },
-        {
-          "id": "delegate",
-          "label": "Je délègue cette gestion.",
-          "level": "neutral",
-          "finding": "Vous déléguez cette gestion ; cette réponse ne permet pas d’évaluer son organisation."
-        },
-        {
-          "id": "na",
-          "label": "Non concerné.",
-          "level": "na",
-          "finding": "Ce sujet ne concerne pas votre activité."
-        }
-      ]
-    },
-    {
-      "id": "clients",
-      "kind": "dimension",
-      "dimension": "commercial",
-      "title": "Pouvez-vous identifier facilement les clients qui n’ont pas recommandé depuis plusieurs mois ?",
-      "answers": [
-        {
-          "id": "clicks",
-          "label": "Oui, en quelques clics.",
-          "level": "strength",
-          "finding": "Vous identifiez facilement les clients sans commande récente."
-        },
-        {
-          "id": "research",
-          "label": "Oui, après quelques recherches.",
-          "level": "watch",
-          "finding": "Vous identifiez les clients sans commande récente après quelques recherches."
-        },
-        {
-          "id": "unused",
-          "label": "J’ai les informations, mais je ne les exploite pas régulièrement.",
-          "level": "watch",
-          "finding": "Vous disposez des informations sans les consulter régulièrement ; leur intérêt dépend de vos objectifs commerciaux."
-        },
-        {
-          "id": "no",
-          "label": "Non.",
-          "level": "simplify",
-          "finding": "Vous indiquez ne pas identifier facilement les clients sans commande récente."
-        },
-        {
-          "id": "na",
-          "label": "Non concerné.",
-          "level": "na",
-          "finding": "Ce sujet ne concerne pas votre activité."
-        }
-      ]
-    },
-    {
-      "id": "reentry",
-      "kind": "dimension",
-      "dimension": "circulation",
-      "title": "À quelle fréquence devez-vous ressaisir une information déjà enregistrée ailleurs ?",
-      "answers": [
-        {
-          "id": "never",
-          "label": "Jamais ou presque.",
-          "level": "strength",
-          "finding": "Vous ressaisissez rarement les informations déjà enregistrées."
-        },
-        {
-          "id": "sometimes",
-          "label": "Occasionnellement.",
-          "level": "watch",
-          "finding": "Vous ressaisissez occasionnellement une information déjà disponible ailleurs."
-        },
-        {
-          "id": "often",
-          "label": "Régulièrement.",
-          "level": "simplify",
-          "finding": "Vous ressaisissez régulièrement des informations déjà enregistrées."
-        },
-        {
-          "id": "very-often",
-          "label": "Très fréquemment.",
-          "level": "simplify",
-          "finding": "Les ressaisies sont très fréquentes dans votre organisation actuelle."
-        }
-      ]
-    },
-    {
-      "id": "tools",
-      "kind": "context",
-      "title": "Sur combien de supports repose actuellement la gestion de votre exploitation ?",
-      "help": "Plusieurs outils peuvent très bien convenir : leur adéquation à vos usages et la circulation des informations comptent aussi.",
-      "answers": [
-        {
-          "id": "one",
-          "label": "Un outil principal."
-        },
-        {
-          "id": "few",
-          "label": "Deux ou trois outils."
-        },
-        {
-          "id": "many",
-          "label": "Quatre outils ou davantage."
-        },
-        {
-          "id": "mixed",
-          "label": "Une combinaison de papier, fichiers et logiciels."
+          "id": "management",
+          "label": "Coordination et pilotage du domaine"
         }
       ]
     },
     {
       "id": "priority",
       "kind": "priority",
-      "title": "Si vous pouviez simplifier un aspect de votre quotidien, lequel choisiriez-vous ?",
-      "help": "Votre priorité vous appartient, indépendamment des constats du bilan.",
+      "title": "Sur quel sujet aimeriez-vous faire le point ?",
+      "help": "Choisissez votre priorité personnelle. Elle ne sera pas déduite à votre place.",
       "answers": [
         {
           "id": "vines",
-          "label": "La gestion de mes vignes."
-        },
-        {
-          "id": "production",
-          "label": "Le suivi de ma production."
-        },
-        {
-          "id": "regulatory",
-          "label": "Mes obligations administratives."
+          "label": "Le suivi de mes vignes",
+          "requires": "vines"
         },
         {
           "id": "commercial",
-          "label": "Mes ventes et ma relation client."
+          "label": "Mes ventes et mes clients",
+          "requires": "commercial"
+        },
+        {
+          "id": "production",
+          "label": "Le suivi de ma cave",
+          "requires": "cave"
+        },
+        {
+          "id": "stocks",
+          "label": "Mes stocks et mes disponibilités",
+          "requires": "stocks"
         },
         {
           "id": "economy",
-          "label": "Le suivi de mes coûts et de ma rentabilité."
+          "label": "Mes coûts et mes marges"
+        },
+        {
+          "id": "regulatory",
+          "label": "Mes échéances administratives"
+        },
+        {
+          "id": "organisation",
+          "label": "La circulation des informations"
         },
         {
           "id": "none",
-          "label": "Rien en particulier, mon organisation me convient."
+          "label": "Rien en particulier, faire le point me suffit"
+        }
+      ]
+    },
+    {
+      "id": "flow",
+      "kind": "single",
+      "title": "Qui note les informations, puis qui les reprend ?",
+      "help": "Pensez surtout au sujet que vous venez de choisir. Il n’y a pas de circuit idéal imposé.",
+      "answers": [
+        {
+          "id": "relay",
+          "label": "L’équipe note sur le terrain, puis je reprends les informations.",
+          "source": "L’équipe, sur le terrain",
+          "target": "Vous, pour le suivi",
+          "context": "les notes de l’équipe passent ensuite par vous",
+          "proposal": "Dans votre circuit, un premier essai serait de faire renseigner cette information dans le suivi concerné par les personnes autorisées, puis de repartir de ce dossier lors de votre reprise. Les rôles et les accès se définissent avec l’équipe."
+        },
+        {
+          "id": "self",
+          "label": "Je saisis moi-même et j’utilise directement les données.",
+          "source": "Vous",
+          "target": "Vous",
+          "context": "vous saisissez et utilisez directement vos données",
+          "proposal": "Vous continueriez à saisir vous-même ; la différence à vérifier serait de pouvoir repartir du même dossier lors de l’étape suivante, avec son contexte."
+        },
+        {
+          "id": "external",
+          "label": "Un prestataire ou un conseiller suit ce sujet avec nous.",
+          "source": "Le domaine et son intervenant",
+          "target": "Le domaine et son intervenant",
+          "context": "un intervenant extérieur participe au suivi",
+          "proposal": "Votre intervenant garde sa place dans l’organisation. Le point à définir ensemble serait quelles données retrouver dans le suivi et lesquelles lui transmettre, sans promettre une connexion automatique à ses outils."
+        },
+        {
+          "id": "distributed",
+          "label": "Chaque personne saisit les informations de son activité.",
+          "source": "Chaque personne dans son activité",
+          "target": "Les personnes concernées",
+          "context": "la saisie est répartie entre les activités",
+          "proposal": "La saisie pourrait rester répartie par activité. Le point à tester serait que les personnes autorisées reprennent les informations depuis les dossiers concernés, avec des règles communes de mise à jour."
+        },
+        {
+          "id": "delegate",
+          "label": "Je transmets mes notes à une personne qui les centralise.",
+          "source": "Vous",
+          "target": "La personne qui centralise",
+          "context": "vous transmettez vos notes à une personne qui les reprend",
+          "proposal": "Avec la personne qui centralise vos notes, vous pourriez tester un suivi précis et décider ce qui reste à noter à la source, ce qui doit être repris et ce qui peut être directement consulté."
+        },
+        {
+          "id": "mixed",
+          "label": "Le circuit varie selon les tâches et les personnes.",
+          "source": "Selon la tâche",
+          "target": "Selon la tâche",
+          "context": "le circuit de saisie varie selon les tâches",
+          "proposal": "Pour votre fonctionnement variable, commencez par un type d’information et un circuit réel. Vous pourrez comparer le suivi obtenu avant de l’étendre à d’autres tâches."
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "kind": "multi",
+      "title": "Sur quels supports ces informations circulent-elles ?",
+      "help": "Vous pouvez en choisir plusieurs. Un papier, un tableur ou un logiciel peut tout à fait convenir : ce qui compte, c’est votre usage.",
+      "answers": [
+        {
+          "id": "paper",
+          "label": "Carnets, feuilles ou documents papier"
+        },
+        {
+          "id": "software",
+          "label": "Un ou plusieurs logiciels métier"
+        },
+        {
+          "id": "messages",
+          "label": "Messages, e-mails ou échanges oraux"
+        },
+        {
+          "id": "spreadsheet",
+          "label": "Tableurs et fichiers partagés"
+        }
+      ]
+    },
+    {
+      "id": "rhythm",
+      "kind": "single",
+      "title": "Quand l’information devient-elle accessible à la personne qui en a besoin ?",
+      "help": "Décrivez le rythme habituel, pas celui d’une journée exceptionnelle.",
+      "answers": [
+        {
+          "id": "request",
+          "label": "Au moment où quelqu’un la demande."
+        },
+        {
+          "id": "daily",
+          "label": "Après un point en fin de journée."
+        },
+        {
+          "id": "live",
+          "label": "Dès qu’elle est saisie."
+        },
+        {
+          "id": "varies",
+          "label": "Le rythme dépend de l’activité."
+        },
+        {
+          "id": "periodic",
+          "label": "Lors d’un regroupement hebdomadaire ou à une échéance."
+        },
+        {
+          "id": "unknown",
+          "label": "Je ne sais pas toujours quand elle est à jour."
+        }
+      ]
+    },
+    {
+      "id": "pains",
+      "kind": "multi",
+      "title": "Récemment, qu’est-ce qui vous a demandé un travail supplémentaire ?",
+      "help": "Choisissez uniquement les situations que vous avez réellement rencontrées.",
+      "exclusive": "none",
+      "answers": [
+        {
+          "id": "lookup",
+          "label": "Rechercher une information dans plusieurs endroits."
+        },
+        {
+          "id": "waiting",
+          "label": "Attendre la personne qui connaît la réponse."
+        },
+        {
+          "id": "reentry",
+          "label": "Recopier une information déjà notée ailleurs."
+        },
+        {
+          "id": "ownership",
+          "label": "Comprendre qui devait noter, saisir ou vérifier."
+        },
+        {
+          "id": "versions",
+          "label": "Rapprocher des chiffres ou des versions qui diffèrent."
+        },
+        {
+          "id": "stale",
+          "label": "Vérifier si une information est encore à jour."
+        },
+        {
+          "id": "none",
+          "label": "Rien de particulier : notre organisation nous convient."
+        }
+      ]
+    },
+    {
+      "id": "case",
+      "kind": "case",
+      "title": "Un exemple de votre quotidien",
+      "answers": []
+    }
+  ],
+  "focus": {
+    "vines": {
+      "label": "Le suivi de mes vignes",
+      "requires": "vines",
+      "title": "Vignes et interventions",
+      "href": "vigne-vendanges.html",
+      "link": "Voir le suivi des parcelles",
+      "product": "Dans Mon Chai, une intervention est rattachée à sa parcelle et à sa date. Le journal cultural rassemble ces opérations ; les traitements renseignés alimentent le registre phytosanitaire.",
+      "example": "Une intervention de l’équipe est enregistrée avec la parcelle, la date et les informations utiles. Pour préparer le prochain passage, vous retrouvez l’historique de cette parcelle dans le journal.",
+      "benefits": [
+        "Retrouver les opérations d’une parcelle dans un même historique.",
+        "Réutiliser les traitements saisis dans le suivi phytosanitaire.",
+        "Conserver le contexte d’une intervention au moment de la noter."
+      ],
+      "boundary": "Les interventions doivent être renseignées ; l’outil ne reconstitue pas les travaux qui n’ont pas été notés.",
+      "starter": "Prenez une parcelle et la dernière intervention. Vérifiez que date, nature du travail et informations utiles sont retrouvables ensemble."
+    },
+    "commercial": {
+      "label": "Mes ventes et mes clients",
+      "requires": "commercial",
+      "title": "Ventes et relation client",
+      "href": "ventes-clients.html",
+      "link": "Voir les ventes et les fiches clients",
+      "product": "Mon Chai relie les fiches clients, devis, commandes, livraisons, factures et règlements. Les achats restent dans l’historique du client ; une commande réserve le stock concerné.",
+      "example": "Un client rappelle pour commander. Vous repartez de sa fiche et de ses achats, préparez la commande et retrouvez ensuite livraison, facture et règlement dans le même suivi.",
+      "benefits": [
+        "Repartir de l’historique réel du client.",
+        "Suivre la suite commande, livraison, facture et règlement.",
+        "Relier les commandes aux réservations de stock."
+      ],
+      "boundary": "Le choix d’un client à recontacter reste une décision commerciale. Aucune relance automatique ou hausse de ventes n’est déduite de ce bilan.",
+      "starter": "Choisissez un client récent et rassemblez dernière commande, livraison, facture et règlement. Voyez à quelle étape une recherche est nécessaire."
+    },
+    "production": {
+      "label": "Le suivi de ma cave",
+      "requires": "cave",
+      "title": "Cave et parcours des lots",
+      "href": "cave-vinification.html",
+      "link": "Voir le suivi de cave",
+      "product": "Mon Chai suit les lots, les contenants et les opérations de cave. Les mouvements relient les étapes du vin et permettent de conserver le parcours des volumes.",
+      "example": "Pour reprendre le suivi d’un lot, vous consultez ses opérations et mouvements plutôt que de reconstruire son parcours à partir de plusieurs notes.",
+      "benefits": [
+        "Rattacher une opération au lot ou au contenant concerné.",
+        "Conserver le lien entre les étapes du vin.",
+        "Reprendre le suivi à partir des mouvements renseignés."
+      ],
+      "boundary": "La qualité du suivi dépend des opérations saisies ; une information absente reste à compléter.",
+      "starter": "Reprenez un lot ayant changé de contenant. Vérifiez que vous retrouvez son origine, le mouvement et sa situation actuelle."
+    },
+    "stocks": {
+      "label": "Mes stocks et mes disponibilités",
+      "requires": "stocks",
+      "title": "Stocks et disponibilités",
+      "href": "stocks-tracabilite.html",
+      "link": "Voir les stocks et la traçabilité",
+      "product": "Mon Chai distingue les stocks physiques, les quantités réservées par les commandes et les disponibilités à la vente. Les opérations enregistrées alimentent le stock et les entrepôts permettent de le lire par site.",
+      "example": "Lorsqu’une commande arrive, vous consultez le disponible du lot en tenant compte des réservations. Une livraison ou une vente au caveau enregistre la sortie correspondante.",
+      "benefits": [
+        "Distinguer ce qui est présent de ce qui reste vendable.",
+        "Retrouver les mouvements à l’origine du stock.",
+        "Lire le stock par lot et par lieu de stockage renseigné."
+      ],
+      "boundary": "Un inventaire reste utile pour confronter le suivi au réel ; un mouvement non saisi ne peut pas être pris en compte.",
+      "starter": "Choisissez un lot et comparez quantité physique, réservations en cours et disponibilité annoncée. Notez la source de chaque chiffre."
+    },
+    "economy": {
+      "label": "Mes coûts et mes marges",
+      "title": "Coûts et repères économiques",
+      "href": "cout-de-revient-bouteille-vin.html",
+      "link": "Voir comment suivre les coûts",
+      "product": "Mon Chai dispose d’un suivi des lots et d’une comptabilité analytique par centres de coût. Ces vues rapprochent les données renseignées ; elles doivent être lues avec la couverture des charges et les coûts encore manquants.",
+      "example": "Vous choisissez une cuvée ou une production. Vous rapprochez ses quantités et les charges suivies, puis distinguez ce qui est inclus, à répartir ou encore absent avant d’interpréter un coût.",
+      "benefits": [
+        "Rapprocher les charges renseignées et la production suivie.",
+        "Savoir ce qui entre dans le chiffre consulté.",
+        "Garder visibles les informations qui restent à compléter."
+      ],
+      "boundary": "Un coût complet n’apparaît pas automatiquement : les charges absentes ne deviennent pas des coûts nuls. Aucun montant de gain n’est estimé ici.",
+      "starter": "Prenez une cuvée ou une production et une période. Listez les charges incluses, les quantités et les charges manquantes avant de refaire un calcul."
+    },
+    "regulatory": {
+      "label": "Mes échéances administratives",
+      "title": "Préparation des déclarations",
+      "href": "drm-conformite.html",
+      "link": "Voir la préparation des DRM",
+      "product": "Mon Chai présente un suivi des mouvements et des données utiles à la préparation de la DRM. Le but est de repartir d’informations suivies au fil de l’activité, puis de les contrôler avant déclaration.",
+      "example": "À la prochaine échéance, vous partez des mouvements et des informations renseignées, puis vous vérifiez avec la personne qui prépare la déclaration les éléments encore à compléter.",
+      "benefits": [
+        "Identifier les données déjà disponibles pour la préparation.",
+        "Relier les chiffres aux mouvements renseignés.",
+        "Concentrer le contrôle sur les éléments à compléter."
+      ],
+      "boundary": "Ce bilan ne conclut jamais à une conformité ou à une non-conformité. La préparation et la vérification des déclarations restent nécessaires.",
+      "starter": "Pour la prochaine échéance, listez les informations nécessaires, leur source et la personne qui peut les vérifier."
+    },
+    "organisation": {
+      "label": "La circulation des informations",
+      "title": "Saisie et circulation des informations",
+      "href": "fonctionnalites.html",
+      "link": "Voir le fonctionnement de Mon Chai",
+      "product": "Mon Chai rassemble plusieurs suivis du domaine : parcelles, cave, stocks, ventes et clients. Les collaborateurs autorisés travaillent dans les dossiers du domaine ; leurs accès et le rôle de chacun restent à définir.",
+      "example": "Vous choisissez une information souvent reprise. Elle est renseignée dans le suivi concerné, puis consultée depuis ce dossier par les personnes autorisées, au lieu de créer une nouvelle version pour chaque reprise.",
+      "benefits": [
+        "Retrouver plusieurs suivis dans les dossiers du domaine.",
+        "Donner un point de référence aux personnes concernées.",
+        "Choisir les échanges à conserver avec les outils déjà utiles."
+      ],
+      "boundary": "Aucun outil ne remplace la définition des rôles. Les interconnexions avec vos autres logiciels sont à vérifier au cas par cas.",
+      "starter": "Prenez une information récente. Notez qui la produit, où elle est conservée, qui la reprend et à quel moment."
+    },
+    "none": {
+      "label": "Rien en particulier, faire le point me suffit",
+      "title": "Les habitudes à préserver",
+      "href": "ressources.html",
+      "link": "Consulter les guides pratiques",
+      "product": "Si votre organisation vous convient, il n’y a pas de changement à imposer. Vos supports et vos habitudes restent les bons repères pour comparer une éventuelle évolution.",
+      "example": "Gardez un exemple concret d’un suivi qui fonctionne et ce qui le rend utile : qui le renseigne, où il se trouve et comment une autre personne le reprend.",
+      "benefits": [
+        "Préserver les repères compris par l’équipe.",
+        "Repérer les changements d’activité qui mériteraient un nouveau point."
+      ],
+      "boundary": "Le questionnaire ne suffit pas à évaluer l’ensemble de la gestion d’un domaine.",
+      "starter": "Choisissez un suivi qui fonctionne bien. Écrivez en trois lignes comment une autre personne peut le reprendre en votre absence."
+    }
+  },
+  "cases": {
+    "vines": {
+      "title": "Pour préparer un nouveau passage sur une parcelle, quel est votre premier réflexe ?",
+      "answers": [
+        {
+          "id": "person",
+          "label": "J’échange avec la personne qui y est intervenue."
+        },
+        {
+          "id": "journal",
+          "label": "Je consulte un historique parcellaire déjà rassemblé.",
+          "strength": "Vous indiquez disposer d’un historique rassemblé pour la parcelle."
+        },
+        {
+          "id": "notes",
+          "label": "Je repars des notes conservées pour ce travail."
+        },
+        {
+          "id": "missing",
+          "label": "Certaines interventions sont difficiles à retrouver.",
+          "issue": "lookup",
+          "finding": "Sur les parcelles, certaines interventions sont difficiles à retrouver."
+        },
+        {
+          "id": "na",
+          "label": "Ce sujet ne me concerne pas actuellement."
+        }
+      ]
+    },
+    "commercial": {
+      "title": "Quand un client rappelle, sur quoi repartez-vous ?",
+      "answers": [
+        {
+          "id": "memory",
+          "label": "Ma connaissance du client et nos échanges récents."
+        },
+        {
+          "id": "history",
+          "label": "Une fiche avec son historique d’achats.",
+          "strength": "Vous repartez de l’historique d’achats du client."
+        },
+        {
+          "id": "team",
+          "label": "Un point avec la personne qui suit ce client."
+        },
+        {
+          "id": "missing",
+          "label": "Des recherches, car une partie de l’historique me manque.",
+          "issue": "lookup",
+          "finding": "Il vous manque parfois une partie de l’historique du client."
+        },
+        {
+          "id": "na",
+          "label": "Ce sujet ne me concerne pas actuellement."
+        }
+      ]
+    },
+    "production": {
+      "title": "Pour reprendre le suivi d’un lot, par quoi commencez-vous ?",
+      "answers": [
+        {
+          "id": "notebook",
+          "label": "Le cahier de cave ou les notes de l’opération."
+        },
+        {
+          "id": "path",
+          "label": "Le parcours déjà rassemblé du lot et de ses mouvements.",
+          "strength": "Vous indiquez retrouver le parcours du lot et ses mouvements ensemble."
+        },
+        {
+          "id": "person",
+          "label": "Un échange avec la personne qui suit ce vin."
+        },
+        {
+          "id": "missing",
+          "label": "La reconstruction de certaines étapes qui me manquent.",
+          "issue": "lookup",
+          "finding": "Reprendre un lot vous demande de reconstruire certaines étapes."
+        },
+        {
+          "id": "na",
+          "label": "Ce sujet ne me concerne pas actuellement."
+        }
+      ]
+    },
+    "stocks": {
+      "title": "Une commande arrive. Comment confirmez-vous ce qui reste disponible ?",
+      "answers": [
+        {
+          "id": "person",
+          "label": "Je fais le point avec la personne qui suit le stock."
+        },
+        {
+          "id": "available",
+          "label": "Je consulte un disponible qui tient compte des réservations.",
+          "strength": "Votre lecture des disponibilités tient compte des réservations."
+        },
+        {
+          "id": "inventory",
+          "label": "Je m’appuie sur mon dernier inventaire et les mouvements suivants."
+        },
+        {
+          "id": "uncertain",
+          "label": "Je ne peux pas toujours confirmer le disponible.",
+          "issue": "availability",
+          "finding": "Vous ne pouvez pas toujours confirmer ce qui est réellement disponible."
+        },
+        {
+          "id": "na",
+          "label": "Ce sujet ne me concerne pas actuellement."
+        }
+      ]
+    },
+    "economy": {
+      "title": "Pour préparer un prochain prix, sur quoi vous appuyez-vous ?",
+      "answers": [
+        {
+          "id": "market",
+          "label": "Mes prix précédents et ma connaissance du marché."
+        },
+        {
+          "id": "cost",
+          "label": "Un coût dont je connais les charges incluses.",
+          "strength": "Vous savez quelles charges sont incluses dans le coût que vous utilisez."
+        },
+        {
+          "id": "advisor",
+          "label": "Un échange avec mon comptable ou mon conseil."
+        },
+        {
+          "id": "partial",
+          "label": "Certaines charges connues, sans savoir toujours ce qui manque.",
+          "issue": "costs",
+          "finding": "Vous connaissez certaines charges, sans toujours identifier celles qui manquent au calcul."
+        },
+        {
+          "id": "na",
+          "label": "Ce sujet ne me concerne pas actuellement."
+        }
+      ]
+    },
+    "regulatory": {
+      "title": "Avant une échéance déclarative, comment commencez-vous la préparation ?",
+      "answers": [
+        {
+          "id": "advisor",
+          "label": "La personne à qui je délègue centralise la préparation."
+        },
+        {
+          "id": "sources",
+          "label": "Je repars de sources identifiées et suivies en amont.",
+          "strength": "Vous avez identifié les sources utiles avant l’échéance."
+        },
+        {
+          "id": "files",
+          "label": "Je rassemble les fichiers utiles à cette déclaration."
+        },
+        {
+          "id": "rebuild",
+          "label": "Je reconstitue certaines informations à la dernière minute.",
+          "issue": "preparation",
+          "finding": "Certaines informations sont reconstituées au moment de l’échéance."
+        },
+        {
+          "id": "na",
+          "label": "Ce sujet ne me concerne pas actuellement."
+        }
+      ]
+    },
+    "organisation": {
+      "title": "Quand une information change, comment retrouvez-vous la bonne version ?",
+      "answers": [
+        {
+          "id": "team",
+          "label": "Nous faisons le point entre les personnes concernées."
+        },
+        {
+          "id": "reference",
+          "label": "Nous avons un endroit ou un document de référence.",
+          "strength": "Vous avez identifié un endroit ou un document de référence."
+        },
+        {
+          "id": "person",
+          "label": "Nous nous rapprochons de la personne qui la suit."
+        },
+        {
+          "id": "uncertain",
+          "label": "Nous hésitons parfois entre plusieurs versions.",
+          "issue": "versions",
+          "finding": "Vous hésitez parfois entre plusieurs versions d’une même information."
+        },
+        {
+          "id": "na",
+          "label": "Je n’ai pas de cas en tête actuellement."
+        }
+      ]
+    },
+    "none": {
+      "title": "Qu’aimeriez-vous préserver dans votre organisation actuelle ?",
+      "answers": [
+        {
+          "id": "flexible",
+          "label": "La souplesse de nos habitudes et de nos supports."
+        },
+        {
+          "id": "roles",
+          "label": "Le fait que chacun sache ce qu’il doit renseigner.",
+          "strength": "Vous indiquez que chacun sait ce qu’il doit renseigner."
+        },
+        {
+          "id": "talk",
+          "label": "Les échanges directs entre les personnes."
+        },
+        {
+          "id": "reference",
+          "label": "Les repères qui permettent de retrouver les informations.",
+          "strength": "Vous avez des repères pour retrouver les informations."
+        },
+        {
+          "id": "observe",
+          "label": "Je préfère observer encore avant de me prononcer."
         }
       ]
     }
-  ],
-  "recommendations": {
-    "economy": {
-      "action": "Choisissez une cuvée ou une production et une période. Listez les charges connues, les quantités et les charges manquantes ; définissez une répartition explicite des charges communes avant de comparer les coûts.",
-      "product": "Mon Chai présente un suivi des lots et une comptabilité analytique. La lecture dépend des charges renseignées : une charge absente ne vaut pas zéro.",
-      "label": "Lire le guide des coûts de revient",
-      "href": "cout-de-revient-bouteille-vin.html"
-    },
-    "access": {
-      "action": "Pour une parcelle, rassemblez date, intervention et support source dans un répertoire commun. Vérifiez avec un cas récent que vous retrouvez l’historique complet, sur papier ou dans vos outils actuels.",
-      "product": "La page Vigne et vendanges présente le suivi des parcelles et de leurs interventions dans Mon Chai.",
-      "label": "Découvrir le suivi des parcelles",
-      "href": "vigne-vendanges.html"
-    },
-    "production": {
-      "action": "Choisissez un lot et rapprochez l’inventaire physique, les mouvements enregistrés et les quantités déjà réservées. Convenez d’une date de mise à jour et d’un responsable.",
-      "product": "Mon Chai présente le suivi des stocks et des mouvements par lot. Cette réponse ne permet pas de tirer de conclusion sur votre vinification.",
-      "label": "Explorer les stocks et la traçabilité",
-      "href": "stocks-tracabilite.html"
-    },
-    "regulatory": {
-      "action": "Pour une prochaine échéance, faites la liste des données et de leur source, puis vérifiez qui les tient à jour et qui peut y accéder. Gardez cette liste avec la personne qui prépare la déclaration.",
-      "product": "Mon Chai présente la préparation des données de DRM. Ce bilan n’évalue ni la conformité ni l’exhaustivité de vos déclarations.",
-      "label": "Découvrir la préparation des DRM",
-      "href": "drm-conformite.html"
-    },
-    "commercial": {
-      "action": "Si cela correspond à votre démarche commerciale, choisissez une période pertinente pour votre activité et consultez les dernières commandes. Distinguez saisonnalité habituelle et client à recontacter avant toute action.",
-      "product": "Mon Chai présente le suivi des ventes et des fiches clients. La prise de contact reste une décision commerciale, sans relance automatique promise.",
-      "label": "Découvrir les ventes et les clients",
-      "href": "ventes-clients.html"
-    },
-    "circulation": {
-      "action": "Prenez une information fréquemment recopiée et identifiez sa source de référence, ses destinataires et les possibilités d’export déjà disponibles. Vérifiez d’abord si vos outils actuels peuvent éviter une ressaisie.",
-      "product": "Mon Chai présente une centralisation de plusieurs suivis du domaine ; vérifiez les échanges réellement disponibles avec vos outils avant de changer d’organisation.",
-      "label": "Explorer les fonctionnalités",
-      "href": "fonctionnalites.html"
-    }
   },
-  "priorities": {
-    "vines": {
-      "dimension": "access",
-      "title": "Votre priorité : les vignes",
-      "copy": "Vous avez choisi ce sujet. Vous pouvez l’explorer à votre rythme, même s’il ne ressort pas parmi les pistes de ce bilan.",
-      "label": "Découvrir le suivi des parcelles",
-      "href": "vigne-vendanges.html"
+  "issues": {
+    "lookup": {
+      "title": "Retrouver une information sans refaire la recherche",
+      "finding": "Vous avez dû rechercher une information dans plusieurs endroits.",
+      "action": "Choisissez un dossier ou un document de référence pour une information récente. Indiquez où le retrouver et ce qu’il contient.",
+      "gain": "Un point de départ identifié, au lieu de recommencer la recherche à chaque demande.",
+      "test": "Une autre personne retrouve-t-elle l’information sans vous demander où chercher ?"
     },
-    "production": {
-      "dimension": "production",
-      "title": "Votre priorité : la production",
-      "copy": "Vous avez choisi ce sujet. Vous pouvez l’explorer à votre rythme, même s’il ne ressort pas parmi les pistes de ce bilan.",
-      "label": "Explorer les stocks et la traçabilité",
-      "href": "stocks-tracabilite.html"
+    "waiting": {
+      "title": "Retrouver les repères sans attendre une réponse",
+      "finding": "Vous avez attendu la personne qui connaissait la réponse.",
+      "action": "Prenez une information que vous avez dû demander à quelqu’un. Choisissez le contexte ou le repère qui pourrait être laissé pour la reprendre lorsque cette personne n’est pas disponible.",
+      "gain": "La possibilité de reprendre un suivi avec les repères utiles, même lorsque la personne habituelle est occupée.",
+      "test": "La personne qui reprend dispose-t-elle des éléments utiles et de leur contexte ?"
     },
-    "regulatory": {
-      "dimension": "regulatory",
-      "title": "Votre priorité : l’administratif",
-      "copy": "Vous avez choisi ce sujet. Vous pouvez l’explorer à votre rythme, même s’il ne ressort pas parmi les pistes de ce bilan.",
-      "label": "Découvrir la préparation des DRM",
-      "href": "drm-conformite.html"
+    "reentry": {
+      "title": "Traiter une information à sa source",
+      "finding": "Vous avez recopié une information déjà notée ailleurs.",
+      "action": "Prenez une donnée récemment recopiée. Gardez une source de référence, puis regardez si une consultation ou un export peut remplacer une copie.",
+      "gain": "Moins d’occasions de créer une nouvelle version en reprenant la même donnée.",
+      "test": "Pouvez-vous suivre cette donnée jusqu’à son utilisation sans en perdre la source ?"
     },
-    "commercial": {
-      "dimension": "commercial",
-      "title": "Votre priorité : les ventes",
-      "copy": "Vous avez choisi ce sujet. Vous pouvez l’explorer à votre rythme, même s’il ne ressort pas parmi les pistes de ce bilan.",
-      "label": "Découvrir les ventes et les clients",
-      "href": "ventes-clients.html"
+    "ownership": {
+      "title": "Rendre la répartition des saisies explicite",
+      "finding": "Il a fallu clarifier qui devait noter, saisir ou vérifier.",
+      "action": "Sur une tâche réelle, nommez le rôle qui note, celui qui reprend et le moment de vérification. Partagez cette règle avec les personnes concernées.",
+      "gain": "Des attentes communes sur qui renseigne quoi et à quel moment.",
+      "test": "Deux personnes décrivent-elles le même circuit sans devoir se mettre d’accord après coup ?"
     },
-    "economy": {
-      "dimension": "economy",
-      "title": "Votre priorité : les coûts",
-      "copy": "Vous avez choisi ce sujet. Vous pouvez l’explorer à votre rythme, même s’il ne ressort pas parmi les pistes de ce bilan.",
-      "label": "Lire le guide des coûts de revient",
-      "href": "cout-de-revient-bouteille-vin.html"
+    "versions": {
+      "title": "Retrouver un chiffre et sa version de référence",
+      "finding": "Vous avez rapproché des chiffres ou des versions qui différaient.",
+      "action": "Choisissez un chiffre récent. Notez sa source, sa date et ce qu’il inclut, puis désignez la version utilisée pour la prochaine décision.",
+      "gain": "Un chiffre interprétable avec sa provenance, plutôt qu’une valeur reprise hors contexte.",
+      "test": "Les personnes concernées lisent-elles le même périmètre et la même date ?"
     },
-    "none": {
-      "title": "Votre organisation vous convient",
-      "copy": "Vous n’avez pas exprimé de priorité de changement. Conservez les pratiques qui vous conviennent et revenez sur ce bilan si votre activité évolue."
+    "stale": {
+      "title": "Savoir quand l’information est à jour",
+      "finding": "Vous avez dû vérifier si une information était encore à jour.",
+      "action": "Choisissez une information utile à une décision. Convenez du moment où elle est mise à jour et de la façon de le reconnaître.",
+      "gain": "Une information utilisable au moment de décider, avec un rythme de mise à jour compris.",
+      "test": "Avant de répondre à une demande, savez-vous de quand date l’information consultée ?"
+    },
+    "costs": {
+      "title": "Distinguer les charges suivies de celles qui manquent",
+      "finding": "La couverture des charges utilisées dans le coût reste à préciser.",
+      "action": "Pour une production et une période, distinguez les charges incluses, celles à répartir et celles qui ne sont pas encore disponibles.",
+      "gain": "Un coût dont on comprend le périmètre, avant de s’appuyer dessus pour une décision.",
+      "test": "Pouvez-vous dire ce qui entre dans le chiffre, et ce qui reste à compléter ?"
+    },
+    "preparation": {
+      "title": "Préparer les informations avant l’échéance",
+      "finding": "Certaines informations sont reconstituées au moment de l’échéance.",
+      "action": "Pour une prochaine échéance, listez les données à réunir, leur source et le moment où elles existent déjà. Choisissez un premier élément à suivre avant la préparation finale.",
+      "gain": "Une préparation dont les éléments se rassemblent progressivement, avec les informations encore manquantes identifiées.",
+      "test": "Pouvez-vous retrouver les données du prochain point déclaratif avant de commencer sa préparation ?"
+    },
+    "availability": {
+      "title": "Confirmer le stock réellement disponible",
+      "finding": "Vous ne pouvez pas toujours confirmer ce qui est disponible.",
+      "action": "Sur un lot, distinguez quantité physique, réservations en cours et disponibilité annoncée. Retrouvez la source de chaque chiffre avant de répondre à une commande.",
+      "gain": "Une réponse dont le périmètre est compris : ce qui est présent, déjà engagé et encore vendable.",
+      "test": "La disponibilité que vous annoncez tient-elle compte des commandes déjà réservées ?"
     }
   }
 }

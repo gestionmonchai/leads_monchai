@@ -6,7 +6,7 @@
     let timer, card, previous, shown = false, dismissed = false, scrollReached = false, stopped = false;
     const started = Date.now();
     const css = document.createElement('link'); css.rel = 'stylesheet';
-    css.href = new URL('assets/css/autodiagnostic-popup.css?v=20261208-interface-diagnostic', root).href; document.head.append(css);
+    css.href = new URL('assets/css/autodiagnostic-popup.css?v=20261208-organisation-v2', root).href; document.head.append(css);
     function visible(el) { return el && !el.hidden && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden'; }
     function busy() {
       return document.visibilityState === 'hidden' ||
@@ -51,8 +51,11 @@
         if (!ok) check.checked = false;
       });
       const content = el('div', null, 'mc-diagnostic-popup__content');
-      content.append(el('p', 'Un moment pour votre domaine', 'mc-diagnostic-popup__eyebrow'), title,
-        el('p', p.subtitle), link, el('p', 'Gratuit · Sans inscription · 2 minutes', 'mc-diagnostic-popup__meta'), label, feedback);
+      const picture = el('figure', null, 'mc-diagnostic-popup__visual');
+      const image = el('img'); image.src = new URL('assets/img/vignes_2.webp', root).href;
+      image.alt = ''; image.width = 380; image.height = 100; picture.append(image);
+      content.append(picture, el('p', p.kicker || 'Un moment pour votre domaine', 'mc-diagnostic-popup__eyebrow'), title,
+        el('p', p.subtitle), link, el('p', p.meta || 'Gratuit · Sans inscription', 'mc-diagnostic-popup__meta'), label, feedback);
       card.append(closeButton, content);
       document.body.append(card); privacy.measure(config, 'popup_affiche');
     }

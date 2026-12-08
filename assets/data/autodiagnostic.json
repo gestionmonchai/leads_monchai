@@ -1,0 +1,382 @@
+{
+  "enabled": true,
+  "version": "2026-12-07-v1",
+  "popup": {
+    "enabled": true,
+    "delayMs": 25000,
+    "minScrollMs": 8000,
+    "scrollRatio": 0.5,
+    "rememberDays": 30,
+    "variant": "connaissance-exploitation-v1",
+    "title": "Connaissez-vous vraiment votre exploitation ?",
+    "subtitle": "Prenez deux minutes pour faire le point sur votre gestion, vos données et vos outils du quotidien.",
+    "cta": "Faire mon autodiagnostic"
+  },
+  "dimensions": {
+    "economy": "Visibilité économique",
+    "access": "Accessibilité des données",
+    "production": "Suivi de la production",
+    "regulatory": "Organisation réglementaire",
+    "commercial": "Pilotage commercial",
+    "circulation": "Circulation des informations"
+  },
+  "questions": [
+    {
+      "id": "costs",
+      "kind": "dimension",
+      "dimension": "economy",
+      "title": "Connaissez-vous le coût de revient réel de vos bouteilles ou de votre production ?",
+      "answers": [
+        {
+          "id": "precise",
+          "label": "Oui, précisément et régulièrement.",
+          "level": "strength",
+          "finding": "Vous indiquez suivre vos coûts de revient précisément et régulièrement."
+        },
+        {
+          "id": "estimate",
+          "label": "J’en ai une estimation.",
+          "level": "watch",
+          "finding": "Vous disposez d’une estimation, dont vous pouvez préciser les charges couvertes."
+        },
+        {
+          "id": "partial",
+          "label": "Je connais certaines charges, mais pas le coût complet.",
+          "level": "simplify",
+          "finding": "Vous connaissez certaines charges, sans disposer du coût complet."
+        },
+        {
+          "id": "unknown",
+          "label": "Non.",
+          "level": "simplify",
+          "finding": "Vous indiquez ne pas connaître le coût de revient de votre production."
+        },
+        {
+          "id": "na",
+          "label": "Non concerné.",
+          "level": "na",
+          "finding": "Ce sujet ne concerne pas votre activité."
+        }
+      ]
+    },
+    {
+      "id": "plots",
+      "kind": "dimension",
+      "dimension": "access",
+      "title": "Combien de temps vous faut-il pour retrouver l’ensemble des interventions réalisées sur une parcelle ?",
+      "answers": [
+        {
+          "id": "quick",
+          "label": "Moins d’une minute.",
+          "level": "strength",
+          "finding": "Vous retrouvez les interventions d’une parcelle en moins d’une minute."
+        },
+        {
+          "id": "minutes",
+          "label": "Quelques minutes.",
+          "level": "watch",
+          "finding": "Vous retrouvez les interventions après quelques minutes de recherche."
+        },
+        {
+          "id": "multiple",
+          "label": "Je dois rechercher dans plusieurs documents ou outils.",
+          "level": "simplify",
+          "finding": "Retrouver les interventions vous demande de consulter plusieurs sources."
+        },
+        {
+          "id": "difficult",
+          "label": "Certaines informations sont difficiles à retrouver.",
+          "level": "simplify",
+          "finding": "Certaines interventions sont difficiles à retrouver dans vos supports."
+        },
+        {
+          "id": "na",
+          "label": "Non concerné.",
+          "level": "na",
+          "finding": "Ce sujet ne concerne pas votre activité."
+        }
+      ]
+    },
+    {
+      "id": "stocks",
+      "kind": "dimension",
+      "dimension": "production",
+      "title": "Si vous recevez une commande importante aujourd’hui, connaissez-vous précisément vos stocks disponibles ?",
+      "answers": [
+        {
+          "id": "live",
+          "label": "Oui, en temps réel ou presque.",
+          "level": "strength",
+          "finding": "Vous connaissez vos stocks disponibles en temps réel ou presque."
+        },
+        {
+          "id": "checks",
+          "label": "Oui, après quelques vérifications.",
+          "level": "watch",
+          "finding": "Quelques vérifications vous permettent de confirmer vos stocks disponibles."
+        },
+        {
+          "id": "manual",
+          "label": "Je dois effectuer un rapprochement manuel.",
+          "level": "simplify",
+          "finding": "Une confirmation des stocks vous demande un rapprochement manuel."
+        },
+        {
+          "id": "uncertain",
+          "label": "Pas toujours.",
+          "level": "simplify",
+          "finding": "Vous ne disposez pas toujours d’une vision précise des stocks disponibles."
+        },
+        {
+          "id": "na",
+          "label": "Non concerné.",
+          "level": "na",
+          "finding": "Ce sujet ne concerne pas votre activité."
+        }
+      ]
+    },
+    {
+      "id": "declarations",
+      "kind": "dimension",
+      "dimension": "regulatory",
+      "title": "Comment gérez-vous vos obligations déclaratives et réglementaires ?",
+      "answers": [
+        {
+          "id": "central",
+          "label": "Mes données sont centralisées et facilement accessibles.",
+          "level": "strength",
+          "finding": "Vous indiquez disposer de données centralisées et accessibles pour vos déclarations."
+        },
+        {
+          "id": "several",
+          "label": "J’utilise plusieurs fichiers ou logiciels.",
+          "level": "neutral",
+          "finding": "Vous utilisez plusieurs supports déclaratifs ; cette réponse seule ne permet pas de déduire une difficulté."
+        },
+        {
+          "id": "rebuild",
+          "label": "Je reconstitue certaines informations au moment des déclarations.",
+          "level": "simplify",
+          "finding": "Vous reconstituez certaines informations au moment de préparer les déclarations."
+        },
+        {
+          "id": "delegate",
+          "label": "Je délègue cette gestion.",
+          "level": "neutral",
+          "finding": "Vous déléguez cette gestion ; cette réponse ne permet pas d’évaluer son organisation."
+        },
+        {
+          "id": "na",
+          "label": "Non concerné.",
+          "level": "na",
+          "finding": "Ce sujet ne concerne pas votre activité."
+        }
+      ]
+    },
+    {
+      "id": "clients",
+      "kind": "dimension",
+      "dimension": "commercial",
+      "title": "Pouvez-vous identifier facilement les clients qui n’ont pas recommandé depuis plusieurs mois ?",
+      "answers": [
+        {
+          "id": "clicks",
+          "label": "Oui, en quelques clics.",
+          "level": "strength",
+          "finding": "Vous identifiez facilement les clients sans commande récente."
+        },
+        {
+          "id": "research",
+          "label": "Oui, après quelques recherches.",
+          "level": "watch",
+          "finding": "Vous identifiez les clients sans commande récente après quelques recherches."
+        },
+        {
+          "id": "unused",
+          "label": "J’ai les informations, mais je ne les exploite pas régulièrement.",
+          "level": "watch",
+          "finding": "Vous disposez des informations sans les consulter régulièrement ; leur intérêt dépend de vos objectifs commerciaux."
+        },
+        {
+          "id": "no",
+          "label": "Non.",
+          "level": "simplify",
+          "finding": "Vous indiquez ne pas identifier facilement les clients sans commande récente."
+        },
+        {
+          "id": "na",
+          "label": "Non concerné.",
+          "level": "na",
+          "finding": "Ce sujet ne concerne pas votre activité."
+        }
+      ]
+    },
+    {
+      "id": "reentry",
+      "kind": "dimension",
+      "dimension": "circulation",
+      "title": "À quelle fréquence devez-vous ressaisir une information déjà enregistrée ailleurs ?",
+      "answers": [
+        {
+          "id": "never",
+          "label": "Jamais ou presque.",
+          "level": "strength",
+          "finding": "Vous ressaisissez rarement les informations déjà enregistrées."
+        },
+        {
+          "id": "sometimes",
+          "label": "Occasionnellement.",
+          "level": "watch",
+          "finding": "Vous ressaisissez occasionnellement une information déjà disponible ailleurs."
+        },
+        {
+          "id": "often",
+          "label": "Régulièrement.",
+          "level": "simplify",
+          "finding": "Vous ressaisissez régulièrement des informations déjà enregistrées."
+        },
+        {
+          "id": "very-often",
+          "label": "Très fréquemment.",
+          "level": "simplify",
+          "finding": "Les ressaisies sont très fréquentes dans votre organisation actuelle."
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "kind": "context",
+      "title": "Sur combien de supports repose actuellement la gestion de votre exploitation ?",
+      "help": "Plusieurs outils peuvent très bien convenir : leur adéquation à vos usages et la circulation des informations comptent aussi.",
+      "answers": [
+        {
+          "id": "one",
+          "label": "Un outil principal."
+        },
+        {
+          "id": "few",
+          "label": "Deux ou trois outils."
+        },
+        {
+          "id": "many",
+          "label": "Quatre outils ou davantage."
+        },
+        {
+          "id": "mixed",
+          "label": "Une combinaison de papier, fichiers et logiciels."
+        }
+      ]
+    },
+    {
+      "id": "priority",
+      "kind": "priority",
+      "title": "Si vous pouviez simplifier un aspect de votre quotidien, lequel choisiriez-vous ?",
+      "help": "Votre priorité vous appartient, indépendamment des constats du bilan.",
+      "answers": [
+        {
+          "id": "vines",
+          "label": "La gestion de mes vignes."
+        },
+        {
+          "id": "production",
+          "label": "Le suivi de ma production."
+        },
+        {
+          "id": "regulatory",
+          "label": "Mes obligations administratives."
+        },
+        {
+          "id": "commercial",
+          "label": "Mes ventes et ma relation client."
+        },
+        {
+          "id": "economy",
+          "label": "Le suivi de mes coûts et de ma rentabilité."
+        },
+        {
+          "id": "none",
+          "label": "Rien en particulier, mon organisation me convient."
+        }
+      ]
+    }
+  ],
+  "recommendations": {
+    "economy": {
+      "action": "Choisissez une cuvée ou une production et une période. Listez les charges connues, les quantités et les charges manquantes ; définissez une répartition explicite des charges communes avant de comparer les coûts.",
+      "product": "Mon Chai présente un suivi des lots et une comptabilité analytique. La lecture dépend des charges renseignées : une charge absente ne vaut pas zéro.",
+      "label": "Lire le guide des coûts de revient",
+      "href": "cout-de-revient-bouteille-vin.html"
+    },
+    "access": {
+      "action": "Pour une parcelle, rassemblez date, intervention et support source dans un répertoire commun. Vérifiez avec un cas récent que vous retrouvez l’historique complet, sur papier ou dans vos outils actuels.",
+      "product": "La page Vigne et vendanges présente le suivi des parcelles et de leurs interventions dans Mon Chai.",
+      "label": "Découvrir le suivi des parcelles",
+      "href": "vigne-vendanges.html"
+    },
+    "production": {
+      "action": "Choisissez un lot et rapprochez l’inventaire physique, les mouvements enregistrés et les quantités déjà réservées. Convenez d’une date de mise à jour et d’un responsable.",
+      "product": "Mon Chai présente le suivi des stocks et des mouvements par lot. Cette réponse ne permet pas de tirer de conclusion sur votre vinification.",
+      "label": "Explorer les stocks et la traçabilité",
+      "href": "stocks-tracabilite.html"
+    },
+    "regulatory": {
+      "action": "Pour une prochaine échéance, faites la liste des données et de leur source, puis vérifiez qui les tient à jour et qui peut y accéder. Gardez cette liste avec la personne qui prépare la déclaration.",
+      "product": "Mon Chai présente la préparation des données de DRM. Ce bilan n’évalue ni la conformité ni l’exhaustivité de vos déclarations.",
+      "label": "Découvrir la préparation des DRM",
+      "href": "drm-conformite.html"
+    },
+    "commercial": {
+      "action": "Si cela correspond à votre démarche commerciale, choisissez une période pertinente pour votre activité et consultez les dernières commandes. Distinguez saisonnalité habituelle et client à recontacter avant toute action.",
+      "product": "Mon Chai présente le suivi des ventes et des fiches clients. La prise de contact reste une décision commerciale, sans relance automatique promise.",
+      "label": "Découvrir les ventes et les clients",
+      "href": "ventes-clients.html"
+    },
+    "circulation": {
+      "action": "Prenez une information fréquemment recopiée et identifiez sa source de référence, ses destinataires et les possibilités d’export déjà disponibles. Vérifiez d’abord si vos outils actuels peuvent éviter une ressaisie.",
+      "product": "Mon Chai présente une centralisation de plusieurs suivis du domaine ; vérifiez les échanges réellement disponibles avec vos outils avant de changer d’organisation.",
+      "label": "Explorer les fonctionnalités",
+      "href": "fonctionnalites.html"
+    }
+  },
+  "priorities": {
+    "vines": {
+      "dimension": "access",
+      "title": "Votre priorité : les vignes",
+      "copy": "Vous avez choisi ce sujet. Vous pouvez l’explorer à votre rythme, même s’il ne ressort pas parmi les pistes de ce bilan.",
+      "label": "Découvrir le suivi des parcelles",
+      "href": "vigne-vendanges.html"
+    },
+    "production": {
+      "dimension": "production",
+      "title": "Votre priorité : la production",
+      "copy": "Vous avez choisi ce sujet. Vous pouvez l’explorer à votre rythme, même s’il ne ressort pas parmi les pistes de ce bilan.",
+      "label": "Explorer les stocks et la traçabilité",
+      "href": "stocks-tracabilite.html"
+    },
+    "regulatory": {
+      "dimension": "regulatory",
+      "title": "Votre priorité : l’administratif",
+      "copy": "Vous avez choisi ce sujet. Vous pouvez l’explorer à votre rythme, même s’il ne ressort pas parmi les pistes de ce bilan.",
+      "label": "Découvrir la préparation des DRM",
+      "href": "drm-conformite.html"
+    },
+    "commercial": {
+      "dimension": "commercial",
+      "title": "Votre priorité : les ventes",
+      "copy": "Vous avez choisi ce sujet. Vous pouvez l’explorer à votre rythme, même s’il ne ressort pas parmi les pistes de ce bilan.",
+      "label": "Découvrir les ventes et les clients",
+      "href": "ventes-clients.html"
+    },
+    "economy": {
+      "dimension": "economy",
+      "title": "Votre priorité : les coûts",
+      "copy": "Vous avez choisi ce sujet. Vous pouvez l’explorer à votre rythme, même s’il ne ressort pas parmi les pistes de ce bilan.",
+      "label": "Lire le guide des coûts de revient",
+      "href": "cout-de-revient-bouteille-vin.html"
+    },
+    "none": {
+      "title": "Votre organisation vous convient",
+      "copy": "Vous n’avez pas exprimé de priorité de changement. Conservez les pratiques qui vous conviennent et revenez sur ce bilan si votre activité évolue."
+    }
+  }
+}

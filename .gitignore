@@ -57,6 +57,7 @@ assets/png/
 # cela n'a sa place sur un site vitrine.
 *.py
 !outils/verifier-coherence.py
+!outils/autodiagnostic/recette.py
 !outils/header/generer.py
 !outils/cta/verifier_navigateur.py
 !outils/cadeau-vinitech/verifier_navigateur.py

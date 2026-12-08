@@ -10,8 +10,39 @@
   var root = new URL('../../', script.src);
   var path = decodeURIComponent(location.pathname).slice(root.pathname.length)
     .replace(/^(en|de|it|zh)\//, '').replace(/\/$/, '/index.html');
-  if (/^(contact|essai-gratuit|cgu|mentions-legales|politique-confidentialite|monchainotes)\.html$/.test(path) ||
+  if (/^(autodiagnostic|connexion|inscription|login|register|contact|essai-gratuit|cgu|mentions-legales|politique-confidentialite|monchainotes)\.html$/.test(path) ||
       /^(demonstration(?:-2)?|visite-interactive|developpeurs|concours)\//.test(path)) return;
+  // Sélection indépendante : aucune modification des pages ni de leur navigation.
+  // Le démarrage SIVAL historique reste le repli si l'expérience est désactivée.
+  function loadScript(name) {
+    return new Promise(function (resolve, reject) {
+      var el = document.createElement('script');
+      el.src = new URL('assets/js/' + name, root).href;
+      el.onload = resolve; el.onerror = reject; document.head.appendChild(el);
+    });
+  }
+  async function choose() {
+    var lang = (document.documentElement.lang || 'fr').slice(0, 2);
+    if (lang === 'fr' && (path === '' || /^[a-z0-9-]+\.html$/.test(path))) {
+      try {
+        var response = await fetch(new URL('assets/data/autodiagnostic.json', root), {cache:'no-store', credentials:'omit'});
+        if (!response.ok) throw new Error('Configuration indisponible');
+        var config = await response.json();
+        if (config.enabled === true) {
+          await loadScript('autodiagnostic-engine.js');
+          window.MonChaiDiagnostic.validate(config);
+          if (!config.popup.enabled || !window.MonChaiDiagnostic.eligible(path, lang)) return;
+          await loadScript('autodiagnostic-shared.js');
+          await loadScript('autodiagnostic-popup.js');
+          window.monchaiStartDiagnosticPopup(config, root);
+          return;
+        }
+      } catch (_) { /* La campagne historique reste disponible. */ }
+    }
+    sival();
+  }
+  choose();
+  function sival() {
   var END = Date.parse('2027-01-15T00:00:00+01:00');
   if (Date.now() >= END) return;
   var KEY = 'monchai_popup_sival_20261204';
@@ -148,4 +179,5 @@
   window.addEventListener('pageshow',function (event) { if (event.persisted && !seen()) start(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',start,{once:true});
   else start();
+  }
 })();

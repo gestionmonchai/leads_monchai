@@ -29,11 +29,11 @@
         if (!response.ok) throw new Error('Configuration indisponible');
         var config = await response.json();
         if (config.enabled === true) {
-          await loadScript('autodiagnostic-engine.js');
+          await loadScript('autodiagnostic-engine.js?v=20261208-interface-diagnostic');
           window.MonChaiDiagnostic.validate(config);
           if (!config.popup.enabled || !window.MonChaiDiagnostic.eligible(path, lang)) return;
-          await loadScript('autodiagnostic-shared.js');
-          await loadScript('autodiagnostic-popup.js');
+          await loadScript('autodiagnostic-shared.js?v=20261208-interface-diagnostic');
+          await loadScript('autodiagnostic-popup.js?v=20261208-interface-diagnostic');
           window.monchaiStartDiagnosticPopup(config, root);
           return;
         }

@@ -1,0 +1,4 @@
+/* Régression : deux sélecteurs génériques EasyList au 08/12/2026.
+   https://raw.githubusercontent.com/easylist/easylist/master/easylist/easylist_general_hide.txt
+   Le questionnaire métier et son invitation ne doivent pas utiliser ces noms. */
+.ad-panel, .ad-popup { display: none !important; }

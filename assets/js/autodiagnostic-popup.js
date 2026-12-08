@@ -6,7 +6,7 @@
     let timer, card, previous, shown = false, dismissed = false, scrollReached = false, stopped = false;
     const started = Date.now();
     const css = document.createElement('link'); css.rel = 'stylesheet';
-    css.href = new URL('assets/css/autodiagnostic-popup.css', root).href; document.head.append(css);
+    css.href = new URL('assets/css/autodiagnostic-popup.css?v=20261208-interface-diagnostic', root).href; document.head.append(css);
     function visible(el) { return el && !el.hidden && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden'; }
     function busy() {
       return document.visibilityState === 'hidden' ||
@@ -36,23 +36,23 @@
       if (stopped || shown || dismissed || privacy.remembered('closed') || privacy.remembered('completed')) return;
       if (!css.sheet || busy()) { timer = setTimeout(show, 1000); return; }
       shown = true; previous = document.activeElement;
-      card = el('aside', null, 'mc-cta ad-popup'); card.setAttribute('aria-labelledby', 'ad-popup-title');
-      const closeButton = el('button', '×', 'ad-popup__close'); closeButton.type = 'button'; closeButton.setAttribute('aria-label', 'Fermer cette invitation');
+      card = el('aside', null, 'mc-cta mc-diagnostic-popup'); card.setAttribute('aria-labelledby', 'mc-diagnostic-popup-title');
+      const closeButton = el('button', '×', 'mc-diagnostic-popup__close'); closeButton.type = 'button'; closeButton.setAttribute('aria-label', 'Fermer cette invitation');
       closeButton.addEventListener('click', () => close());
-      const title = el('h2', p.title); title.id = 'ad-popup-title';
-      const link = el('a', p.cta, 'ad-popup__cta'); link.href = new URL('autodiagnostic.html', root).href;
+      const title = el('h2', p.title); title.id = 'mc-diagnostic-popup-title';
+      const link = el('a', p.cta, 'mc-diagnostic-popup__cta'); link.href = new URL('autodiagnostic.html', root).href;
       link.addEventListener('click', () => close(true));
-      const label = el('label', null, 'ad-popup__remember'); const check = el('input'); check.type = 'checkbox';
+      const label = el('label', null, 'mc-diagnostic-popup__remember'); const check = el('input'); check.type = 'checkbox';
       label.append(check, el('span', 'Ne plus proposer pendant ' + p.rememberDays + ' jours sur cet appareil.'));
-      const feedback = el('span', 'La fermeture est retenue pour cette session.', 'ad-popup__feedback'); feedback.setAttribute('role', 'status');
+      const feedback = el('span', 'La fermeture est retenue pour cette session.', 'mc-diagnostic-popup__feedback'); feedback.setAttribute('role', 'status');
       check.addEventListener('change', () => {
         const ok = check.checked ? privacy.remember('closed', p.rememberDays) : privacy.forget('closed');
         feedback.textContent = ok ? (check.checked ? 'Choix mémorisé.' : 'Mémorisation effacée.') : 'Ce navigateur ne permet pas de mémoriser ce choix.';
         if (!ok) check.checked = false;
       });
-      const content = el('div', null, 'ad-popup__content');
-      content.append(el('p', 'Un moment pour votre domaine', 'ad-popup__eyebrow'), title,
-        el('p', p.subtitle), link, el('p', 'Gratuit · Sans inscription · 2 minutes', 'ad-popup__meta'), label, feedback);
+      const content = el('div', null, 'mc-diagnostic-popup__content');
+      content.append(el('p', 'Un moment pour votre domaine', 'mc-diagnostic-popup__eyebrow'), title,
+        el('p', p.subtitle), link, el('p', 'Gratuit · Sans inscription · 2 minutes', 'mc-diagnostic-popup__meta'), label, feedback);
       card.append(closeButton, content);
       document.body.append(card); privacy.measure(config, 'popup_affiche');
     }

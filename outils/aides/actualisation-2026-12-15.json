@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-15",
+  "objectif": "Revoir les 64 fiches existantes, corriger les calendriers et compléter les dispositifs réellement distincts trouvés dans les sources primaires. Le catalogue reste un panorama de financements et de portes d’entrée, sans garantie d’exhaustivité départementale ou d’éligibilité individuelle.",
+  "source_de_travail": "Worktree isolé du dépôt vitrine gestionmonchai/leads_monchai, branche content/aides-20261215 depuis origin/main 249f2eb. Aucun travail basé sur l’ancien dépôt applicatif Desktop/Mon Chai.",
+  "publication": "Préparation locale uniquement. Aucun push, fusion ou déploiement sans accord explicite de Denis.",
+  "ux_ui": {
+    "point_entree": "Pages Subventions viticoles et Moteur de subventions, cartes, fiches et liens existants.",
+    "hierarchie": "Situation du guichet, échéance avec heure lorsqu’elle est connue, bénéficiaire direct et territoire avant la description du soutien. Encadré de veille daté avec les échéances proches.",
+    "etats": "Ouvert, à venir, clos, paiement réservé, dispositif sous conditions et calendrier local restent distincts. Un recontrôle incomplet ou une source inaccessible est affiché comme tel ; aucune nouvelle date de vérification réglementaire sans lecture suffisante. Zéro résultat, réinitialisation et contenu sans JavaScript conservés.",
+    "feedback": "Compteur de fiches et annonces accessibles conservés ; date de revue et limites visibles sur la carte et la fiche. Une indisponibilité temporaire de téléservice n’est pas assimilée à une suppression du dispositif.",
+    "donnees": "Dates en français, heures de Paris, montants et assiettes distingués, source primaire par dispositif. Aucun taux moyen, aucune aide supposée ouverte en 2027, aucun droit individuel calculé.",
+    "responsive": "Réutilisation des cartes et filtres actuels ; contrôler 320, 390, 768 et 1440 px, sources longues et absence de débordement.",
+    "accessibilite": "HTML indexable, vrais liens, titres structurés, focus et clavier, compteur live, pas de nouvelle animation.",
+    "coherence": "Générateurs existants, catalogue éditorial et fiches synchronisés, liens internes réciproques. Aucune nouvelle fonction dans l’ERP ni nouveau bouton métier ; moteur de recherche existant inchangé.",
+    "observabilite": "Inventaire des 64 revues avec conclusion et sources, liste des ajouts et exclusions, contrôles du catalogue, des dates, du maillage et des parcours de recherche. Les journaux d’accès aux sources ne valent pas validation réglementaire."
+  },
+  "acceptation": [
+    "Chaque fiche historique a une conclusion de revue ; toute limite reste explicitement visible.",
+    "Une aide close ou future ne figure pas dans le filtre Dépôt ouvert ; les paiements sont distincts des nouvelles candidatures.",
+    "Chaque ajout a un bénéficiaire, un territoire, une situation et une source primaire identifiés, sans dupliquer une autre fiche sous un nouveau titre.",
+    "Catalogue, fiches, présentation et sitemap concordent ; URLs historiques conservées.",
+    "Recherche, filtres, zéro résultat et retour des fiches utilisables au clavier, sur mobile et sans JavaScript pour la lecture.",
+    "Livraison locale par commit figé ; qualification sur ce commit, aucune migration, aucun accès VM ni donnée réelle, retour arrière par retrait du commit avant publication."
+  ]
+}

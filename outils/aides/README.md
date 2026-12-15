@@ -1,5 +1,42 @@
 # Panorama des aides viticoles
 
+## Actualisation du 15 décembre 2026
+
+83 fiches : 64 revues et 19 ajouts, comprenant aussi des prêts, primes,
+dispositifs collectifs et appels clos. Les fiches ne constituent pas toutes
+une subvention directement accessible à un domaine. Sept revues partielles
+conservent leur ancienne date de vérification ; leur limite est visible.
+
+Les corrections et sources prioritaires sont dans
+`veille-2026-12-15.json`. Le contrat et les critères UX/UI figurent dans
+`actualisation-2026-12-15.json`. Le statut `avenir` distingue une ouverture
+annoncée d'un dépôt déjà ouvert. Les délais structurés servent aux contrôles,
+le calendrier visible précise l'heure lorsqu'elle est connue. Refaire la
+lecture des sources avant une publication différée, notamment après les
+16, 18, 21 et 31 décembre. Le panorama reste sans garantie d'exhaustivité locale.
+
+Pour régénérer ce lot complet, lancer les trois générateurs ci-dessous sans
+sélection de fiche, puis les contrôles :
+
+```sh
+python outils/aides/generer.py .
+python outils/aides/generer-presentation.py .
+python outils/header/generer.py .
+python -m unittest discover -s outils/aides -p test_actualisation.py
+python outils/aides/verifier_navigateur.py --catalogue-seul --sortie CHEMIN_TEMPORAIRE
+python outils/aides/verifier-presentation.py --catalogue-seul --sortie CHEMIN_TEMPORAIRE
+```
+
+Les recettes navigateur réutilisent Chromium de Playwright. `--catalogue-seul`
+conserve les contrôles du catalogue et exclut les assertions de l'ancienne
+invitation visite, remplacée sur main par autodiagnostic/SIVAL. Les tests de
+cette ancienne campagne restent disponibles sans l'option ; ils ne décrivent
+plus la production actuelle. Aucune migration,
+écriture applicative ni modification de l'assistant Django dans ce lot statique.
+Publication soumise au GO explicite de Denis ; retour arrière par retrait du
+commit et republication de l'état précédent. Les anciens worktrees non fusionnés
+doivent être conservés.
+
 ## Présentation autonome du 21 novembre 2026
 
 `subventions-viticulture.html` explique notre démarche, le moteur, les projets,

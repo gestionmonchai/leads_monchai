@@ -1,6 +1,6 @@
 {
   "date": "2026-10-28",
-  "derniere_veille": "2026-11-05",
+  "derniere_veille": "2026-12-15",
   "perimetre": "France, principaux dispositifs et exemples territoriaux ; pas une garantie d’exhaustivité locale ni de droit",
   "fiches": [
     {
@@ -12,7 +12,7 @@
         "fr"
       ],
       "statut": "local",
-      "calendrier": "Dépôt et conditions fixés par la Région ; vérifier la campagne avant l’installation.",
+      "calendrier": "Calendrier régional. Exemple BFC : campagne 2026 close le 3 décembre ; prochaine campagne à confirmer auprès de la Région.",
       "financeur": "Régions + Union européenne / FEADER",
       "resume": "Une dotation de démarrage, dont les critères et modulations dépendent de la région d’installation.",
       "beneficiaires": "Première installation comme chef d’exploitation ; âge, capacité professionnelle, plan d’entreprise et conditions d’activité sont appréciés selon le règlement régional. Un projet viticole n’est pas exclu du seul fait de sa production.",
@@ -36,9 +36,11 @@
       ],
       "mots": "jeune agriculteur installation reprise",
       "article": "dja-installation-vigneron.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "Les Régions restent compétentes pour les dotations. Les exemples Grand Est et Nouvelle-Aquitaine ont été relus ; aucun montant national ni ouverture de toutes les campagnes 2027 n’en découle.",
+      "revue": "2026-12-15"
     },
     {
       "id": "nouveaux-agriculteurs",
@@ -75,7 +77,10 @@
       "article": "aide-nouveaux-agriculteurs-viticulture.html",
       "verifie": "2026-10-28",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "La DNJA de Nouvelle-Aquitaine distingue toujours les 18–40 ans et les 41–54 ans. La référence bretonne n’a pas pu être reconsultée ; aucun droit à la vigne ni calendrier n’est confirmé pour cet exemple.",
+      "controle_partiel": true,
+      "revue": "2026-12-15"
     },
     {
       "id": "aita",
@@ -86,13 +91,13 @@
         "fr"
       ],
       "statut": "local",
-      "calendrier": "Actions et prestataires habilités selon la région en 2026 ; accueil à recontrôler en 2027.",
+      "calendrier": "AITA 2026 : échéances locales, dont l’appel conseils de la Sarthe clos le 16 octobre. Transition vers France Services Agriculture annoncée au 1er janvier 2027.",
       "financeur": "État ; cofinancements territoriaux selon l’action",
       "resume": "Accueil, professionnalisation, conseil, suivi et parfois stage parrainage : une aide peut financer une prestation plutôt qu’un versement au porteur de projet.",
       "beneficiaires": "Les porteurs de projet et les exploitants récemment installés accèdent à des actions différentes. L’entrée dans un parcours ne rend pas toutes ses prestations gratuites. Les DRAAF publient les appels, opérateurs et conditions des actions financées dans leur région.",
       "soutien": "L’accompagnement à l’installation-transmission en agriculture peut soutenir le conseil et le suivi. En Pays de la Loire, les actions 2026 comprennent notamment le suivi du nouvel exploitant, des diagnostics de transmission et des stages parrainage. Les bénéficiaires, le reste à charge et les modalités passent par le cadre local. Dans cet exemple, les dépôts en ligne SNE, DEC et CST se terminaient le 16 octobre 2026 ; les autres actions ont leurs modalités propres.",
       "demarche": "Exposez votre besoin concret : vérifier un prix de reprise, construire le plan d’entreprise, tester le métier ou suivre la première année. Demandez qui facture, qui reçoit l’aide et quelle validation doit précéder la prestation. Faites préciser si le prestataire est habilité pour l’action demandée.",
-      "vigilance": "Une prestation déjà commandée ne devient pas rétroactivement financée parce qu’un appel existe. Distinguez l’accueil, la formation, l’étude économique et la demande de dotation. Le déploiement de France Services Agriculture annoncé pour le 1er janvier 2027 ne doit pas être présenté comme déjà généralisé en octobre 2026.",
+      "vigilance": "L’appel de la Sarthe pour les conseils 2026 est clos. La transition vers France Services Agriculture au 1er janvier 2027 est annoncée par la DRAAF Occitanie ; elle ne prouve pas l’ouverture de tous les services et financements locaux. Faites confirmer le point d’accueil et la prise en charge avant de commander une prestation.",
       "exemple": "Avant une reprise, apportez un premier inventaire des vignes, baux, stocks et outils de production. Le conseiller pourra identifier les éléments manquants au lieu de reconstruire l’ensemble du projet au premier rendez-vous.",
       "sources": [
         [
@@ -106,9 +111,11 @@
       ],
       "mots": "pai pait formation stage parrainage conseil",
       "article": "aide-aita-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "La DRAAF Occitanie annonce le passage d’AITA à France Services Agriculture au 1er janvier 2027. L’appel aux conseils 2026 cité en Sarthe est clos depuis le 16 octobre.",
+      "revue": "2026-12-15"
     },
     {
       "id": "msa-jeunes",
@@ -122,7 +129,7 @@
       "calendrier": "Exonération partielle sur cinq ans, à vérifier lors de l’affiliation.",
       "financeur": "Sécurité sociale agricole / MSA",
       "resume": "Un allègement dégressif de certaines cotisations des jeunes chefs d’exploitation, sans suppression de tous les prélèvements.",
-      "beneficiaires": "La MSA indique notamment un âge de 18 à 40 ans lors de l’affiliation, une activité de chef d’exploitation à titre principal ou exclusif et l’assujettissement à l’AMEXA. Des situations particulières peuvent modifier l’appréciation de l’âge ; elles sont à examiner avec la caisse.",
+      "beneficiaires": "Le cadre courant vise notamment les chefs d’exploitation à titre principal ou exclusif de 18 à 40 ans à l’affiliation. La MSA annonce à compter du 1er janvier 2027 une exception pour certains conjoints collaborateurs devenant chefs d’exploitation après au moins cinq ans d’affiliation dans ce statut, avec engagement d’activité principale ou exclusive pendant cinq ans. Faites vérifier cette situation particulière par la caisse.",
       "soutien": "L’exonération est partielle, dégressive et plafonnée annuellement. Elle ne porte pas sur toutes les lignes : IJ AMEXA, ATEXA, retraite complémentaire obligatoire, CSG-CRDS et certaines contributions restent notamment hors du champ présenté par la MSA. Le montant réellement économisé dépend donc de l’assiette et des cotisations concernées.",
       "demarche": "Lors de l’affiliation, demandez une confirmation de l’ouverture des droits et de l’année de départ. Faites détailler les lignes exonérées dans l’échéancier prévisionnel. Comparez ensuite les appels réels à cette prévision et signalez tout écart à votre interlocuteur MSA.",
       "vigilance": "La DJA n’est pas une preuve suffisante pour appliquer vous-même un taux à la totalité des prélèvements sociaux. L’ACRE est un autre dispositif : faites vérifier le cumul et l’ordre d’application par la MSA, sans additionner des pourcentages trouvés dans des fiches différentes.",
@@ -139,9 +146,11 @@
       ],
       "mots": "charges sociales cotisations amexa",
       "article": "aide-msa-jeunes-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "La page MSA confirme l’exonération partielle sur cinq ans et précise un cas particulier à compter du 1er janvier 2027 pour certains anciens conjoints collaborateurs.",
+      "revue": "2026-12-15"
     },
     {
       "id": "acre",
@@ -172,9 +181,11 @@
       ],
       "mots": "acre accre creation reprise cotisations",
       "article": "aide-acre-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "Les conditions agricoles de la MSA ont été relues : exonération de certaines cotisations pendant un an, conditions de contrôle de la société et de revenus. Ne pas transposer les règles d’un autre régime social.",
+      "revue": "2026-12-15"
     },
     {
       "id": "arce-are",
@@ -205,9 +216,11 @@
       ],
       "mots": "chomage pole emploi capital revenu",
       "article": "aide-arce-are-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "France Travail confirme le choix entre capital ARCE et maintien partiel de l’ARE, avec conditions propres aux droits et à la date d’ouverture. Le capital ne remplace pas une instruction individuelle.",
+      "revue": "2026-12-15"
     },
     {
       "id": "abattement-jeunes",
@@ -238,9 +251,11 @@
       ],
       "mots": "impot revenu benefice agricole reel",
       "article": "aide-abattement-jeunes-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "Le BOFiP courant confirme un abattement réservé aux exploitants au réel attributaires de la dotation d’installation. Aucun nouveau barème fiscal 2027 n’est annoncé dans cette fiche.",
+      "revue": "2026-12-15"
     },
     {
       "id": "tfnb-jeunes",
@@ -271,9 +286,11 @@
       ],
       "mots": "foncier fermage bailleur 6711",
       "article": "aide-tfnb-jeunes-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "Bercy confirme le dégrèvement jeune agriculteur et le formulaire 6711-SD. La date de dépôt dépend de l’année d’installation et de la situation des parcelles.",
+      "revue": "2026-12-15"
     },
     {
       "id": "installation-locale",
@@ -304,9 +321,11 @@
       ],
       "mots": "departement collectivite cuma bretagne finistere",
       "article": "aide-installation-locale-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "La fiche du Finistère conserve les aides forfaitaires et le complément JA-CUMA sous conditions. Ces exemples départementaux n’établissent pas de droit dans les autres départements.",
+      "revue": "2026-12-15"
     },
     {
       "id": "acja",
@@ -331,20 +350,22 @@
           "https://info.agriculture.gouv.fr/boagri/instruction-2026-331"
         ],
         [
-          "Telepac — notice des aides découplées 2026",
-          "https://www.telepac.agriculture.gouv.fr/telepac/pdf/tas/2026/Dossier-PAC-2026_notice_aides-decouplees.pdf"
+          "Telepac — formulaires et notices de la campagne 2026",
+          "https://www1.telepac.agriculture.gouv.fr/telepac/aide/formulaires2026.action"
         ]
       ],
       "mots": "acja jeune agriculteur complement revenu pac",
       "article": "aide-acja-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29",
+      "modifie": "2026-12-15",
       "seo": {
         "titre": "ACJA PAC : complément pour les jeunes agriculteurs",
         "description": "ACJA dans la PAC : complément pour les jeunes agriculteurs, distinct de la DJA. Retrouvez les conditions et références avant de préparer votre demande.",
         "date": "2026-11-07"
-      }
+      },
+      "revue_note": "La notice officielle 2026 et l’instruction ACJA restent les références de la campagne close. Les paramètres et la période de dépôt 2027 ne sont pas déduits de ceux de 2026.",
+      "revue": "2026-12-15"
     },
     {
       "id": "outremer",
@@ -359,7 +380,7 @@
         "reu"
       ],
       "statut": "local",
-      "calendrier": "Programmes propres à chaque territoire ; liste de produits et campagne 2026 à vérifier.",
+      "calendrier": "Programmes propres au territoire ; dates et admissibilité du raisin ou du vin à faire confirmer par la DAAF ou l’autorité de gestion.",
       "financeur": "Union européenne / FEADER et POSEI ; État et collectivités selon mesure",
       "resume": "Une porte d’entrée dédiée aux DOM, sans transposer les aides métropolitaines ni garantir que le raisin ou le vin relève du POSEI.",
       "beneficiaires": "Les programmes agricoles ultramarins répondent à des cadres spécifiques. La DAAF et l’autorité de gestion compétente doivent examiner le projet, sa production, sa localisation et son statut. La présence d’un soutien à la diversification végétale ne prouve pas que toutes les cultures et transformations sont admissibles.",
@@ -389,7 +410,10 @@
       "article": "aide-outremer-viticulture.html",
       "verifie": "2026-10-28",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "Les services ODEADOM et FEADER territoriaux sont identifiés, mais l’admissibilité du raisin ou du vin dans les listes de produits et les campagnes de chaque DOM n’a pas pu être confirmée. Cette fiche reste une porte d’entrée.",
+      "controle_partiel": true,
+      "revue": "2026-12-15"
     },
     {
       "id": "restructuration",
@@ -420,14 +444,17 @@
       ],
       "mots": "plantation replantation ce page palissage reconversion vitirestructuration",
       "article": "aide-restructuration-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29",
+      "modifie": "2026-12-15",
       "seo": {
         "titre": "Subvention de restructuration du vignoble : les repères",
         "description": "Restructuration et reconversion du vignoble : comprendre le financement, préparer les démarches et vérifier les conditions de la campagne auprès de FranceAgriMer.",
         "date": "2026-11-18"
-      }
+      },
+      "revue_note": "FranceAgriMer maintient la clôture 2025/2026. La suppression annoncée du palissage seul à partir de 2026/2027 ne constitue pas un calendrier d’ouverture de la prochaine campagne.",
+      "depot_limite": "2026-05-19",
+      "revue": "2026-12-15"
     },
     {
       "id": "investissement-chai",
@@ -438,7 +465,7 @@
         "fr"
       ],
       "statut": "clos",
-      "calendrier": "AAP 2026 clos le 3 avril 2026 à midi après réouverture exceptionnelle ; paiement des dossiers retenus selon notification.",
+      "calendrier": "AAP 2026 clos le 3 avril 2026 à midi après réouverture exceptionnelle. Pour les dossiers concernés, paiement annoncé avant le 15 mai 2028, selon notification et prorogation éventuelle.",
       "financeur": "Union européenne / FEAGA — FranceAgriMer",
       "resume": "Investissements de production, transformation, stockage, conditionnement et commercialisation. L’appel 2026 est clos aux nouvelles demandes.",
       "beneficiaires": "Les entreprises vitivinicoles doivent entrer dans les catégories et opérations prévues par la décision. L’éligibilité de la structure, sa taille, son activité et la nature précise de chaque dépense sont examinées. Un devis portant le mot chai ne rend pas éligibles toutes ses lignes.",
@@ -458,14 +485,17 @@
       ],
       "mots": "cuverie pressoir cave vinification materiel batiment stockage conditionnement",
       "article": "aide-investissement-chai-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29",
+      "modifie": "2026-12-15",
       "seo": {
         "titre": "Subvention pour le chai : investissements FranceAgriMer",
         "description": "Financer un investissement au chai : repères sur la subvention FranceAgriMer, dépenses, calendrier et conditions à vérifier dans les sources officielles.",
         "date": "2026-11-18"
-      }
+      },
+      "revue_note": "L’appel 2026 reste clos aux candidatures. FranceAgriMer précise une échéance de paiement au 15 mai 2028 pour les dossiers concernés ; la notification et une éventuelle prorogation restent déterminantes.",
+      "depot_limite": "2026-04-03",
+      "revue": "2026-12-15"
     },
     {
       "id": "secheresse",
@@ -482,7 +512,7 @@
       "beneficiaires": "Les exploitations et certains collectifs répondant à la décision peuvent demander une aide pour les équipements inscrits dans les listes. Le dossier doit comprendre au moins un équipement d’irrigation et un outil d’aide à la décision. L’investissement doit aussi respecter les conditions liées à la ressource et aux prélèvements.",
       "soutien": "Le taux de base annoncé est de 30 % des dépenses admissibles hors taxes, avec majorations conditionnelles et règles particulières outre-mer. La base de dépenses n’est pas le montant de la subvention : les planchers, plafonds et catégories de bénéficiaires doivent être lus dans la décision consolidée en vigueur.",
       "demarche": "Faites identifier l’équipement exact par le fournisseur, sans le commander immédiatement. Demandez à la DDT(M) et au service instructeur les validations nécessaires sur l’eau, puis préparez les pièces techniques et les devis. Vérifiez la version actuelle de la décision : des modifications sont intervenues en 2026.",
-      "vigilance": "L’octroi de la subvention n’autorise pas à prélever de l’eau. Une restriction sécheresse, une autorisation administrative et la recevabilité d’une facture relèvent de vérifications différentes. L’aide ne doit pas être présentée comme un financement général de tout matériel contre les aléas climatiques.",
+      "vigilance": "Vérifiez la disponibilité du guichet et des crédits avant de vous engager. La décision modificative INTV-SIIF-2026-28 permet plusieurs demandes par demandeur, à condition qu’un même matériel ne fasse pas l’objet de plusieurs demandes. Les exigences relatives à la ressource en eau et à l’outil d’aide à la décision restent à respecter.",
       "exemple": "Pour un vignoble projetant une irrigation pilotée, comparez d’abord la disponibilité légale de l’eau, le besoin agronomique et les économies attendues. Préparez ensuite le couple matériel/OAD, les coûts d’entretien et la trésorerie restant à financer après l’aide éventuelle.",
       "sources": [
         [
@@ -496,9 +526,12 @@
       ],
       "mots": "irrigation eau oad goutte a goutte climat",
       "article": "aide-secheresse-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "Le guichet FranceAgriMer reste annoncé jusqu’au 31 décembre 2026. La décision modificative autorise plusieurs demandes, sans présenter deux fois le même matériel.",
+      "depot_limite": "2026-12-31",
+      "revue": "2026-12-15"
     },
     {
       "id": "pcae-regions",
@@ -533,14 +566,16 @@
       ],
       "mots": "pcae pve feader cuma materiel modernisation innovation robot desherbage mecanique",
       "article": "aide-pcae-regions-viticulture.html",
-      "verifie": "2026-10-29",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29",
+      "modifie": "2026-12-15",
       "seo": {
         "titre": "PCAE : subventions régionales au matériel viticole",
         "description": "Subventions PCAE et FEADER pour les investissements viticoles : matériel, appels régionaux et conditions de financement à vérifier avant tout engagement.",
         "date": "2026-11-18"
-      }
+      },
+      "revue_note": "Le partage FEADER État/Régions est confirmé. Les appels végétaux, de diversification et de CUMA sont désormais détaillés séparément quand leurs règles et bénéficiaires diffèrent.",
+      "revue": "2026-12-15"
     },
     {
       "id": "plantations-occitanie",
@@ -573,7 +608,10 @@
       "article": "aide-plantations-occitanie-viticulture.html",
       "verifie": "2026-10-28",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "La page officielle décrit le cadre mais conserve la mention d’un accès Euro-PAC prochainement. Aucune fenêtre de dépôt actuelle n’est confirmée ; demander le calendrier à la Région avant engagement.",
+      "controle_partiel": true,
+      "revue": "2026-12-15"
     },
     {
       "id": "pcae-pays-loire",
@@ -608,9 +646,12 @@
       ],
       "mots": "pays de la loire pcae intercep desherbage",
       "article": "aide-pcae-pays-loire-viticulture.html",
-      "verifie": "2026-10-29",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "Le portail régional confirme l’appel végétal du 15 juin au 15 septembre 2026. Aucune reconduction ou réouverture 2027 n’est présumée.",
+      "depot_limite": "2026-09-15",
+      "revue": "2026-12-15"
     },
     {
       "id": "petits-equipements-bfc",
@@ -641,9 +682,12 @@
       ],
       "mots": "bourgogne franche comte petit materiel investissement",
       "article": "aide-petits-equipements-bfc-viticulture.html",
-      "verifie": "2026-10-29",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "La Région confirme le dépôt jusqu’au 30 juin 2027, avec assiette de 2 000 à 10 000 € HT et taux de 20 %, majoration conditionnelle à 25 %. Les exclusions du règlement restent à lire.",
+      "depot_limite": "2027-06-30",
+      "revue": "2026-12-15"
     },
     {
       "id": "modernisation-idf",
@@ -653,13 +697,13 @@
       "territoire": [
         "idf"
       ],
-      "statut": "ouvert",
-      "calendrier": "Dépôt jusqu’au 15 novembre 2026, selon règlement et crédits.",
+      "statut": "clos",
+      "calendrier": "Dépôt des demandes fermé depuis le 15 novembre 2026. Aucun nouvel appel 2027 confirmé dans la source consultée.",
       "financeur": "Région Île-de-France + Union européenne / FEADER",
       "resume": "Un appel régional ouvert à certains investissements de production agricole. La liste de matériels reste déterminante pour un projet viticole.",
       "beneficiaires": "La fiche vise notamment les agriculteurs actifs et les structures admissibles dont le siège est situé en Île-de-France. L’activité, la situation juridique et les dépenses doivent respecter le règlement de modernisation ; une implantation dans la région ne donne pas accès à toutes ses aides économiques.",
       "soutien": "Le taux annoncé est de 40 % de l’assiette retenue, avec majorations conditionnelles pour l’agriculture biologique et les jeunes agriculteurs. Le taux maximal éventuel ne s’applique pas automatiquement au montant total du devis. La sélection et les limites de dépenses demeurent celles de l’appel.",
-      "demarche": "Avant le 15 novembre, vérifiez la liste des équipements, les critères de sélection et l’état complet du dossier demandé. Faites distinguer production agricole primaire, transformation et accueil du public si votre projet réunit plusieurs fonctions. Posez par écrit la question du début d’engagement des dépenses.",
+      "demarche": "L’appel 2026 est clos. Pour un dossier déposé, suivre les demandes de l’instructeur et les délais de la notification. Pour un nouveau projet, demander le calendrier du prochain appel et ses règles avant de signer un devis ou de commencer les travaux.",
       "vigilance": "Une majoration JA peut utiliser une définition propre au programme. Un certificat biologique, une DJA ou une qualité d’associé ne remplacent pas l’ensemble des justificatifs. Gardez les devis non engagés tant que le cadre applicable ne vous permet pas de commander.",
       "exemple": "Pour un domaine francilien en développement, préparez une ventilation du projet : implantation des vignes, outils de culture, chai et espace d’accueil. Ce découpage aide l’instructeur à orienter chaque dépense sans supposer que le même appel finance tout le domaine.",
       "sources": [
@@ -674,9 +718,12 @@
       ],
       "mots": "ile de france paris modernisation materiel",
       "article": "aide-modernisation-idf-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "La Région affiche explicitement la fermeture depuis le 15 novembre. La carte ne doit plus être classée dans les dépôts ouverts.",
+      "depot_limite": "2026-11-15",
+      "revue": "2026-12-15"
     },
     {
       "id": "pve-nouvelle-aquitaine",
@@ -707,14 +754,17 @@
       ],
       "mots": "nouvelle aquitaine pve pesticides eau intercep",
       "article": "aide-pve-nouvelle-aquitaine-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29",
+      "modifie": "2026-12-15",
       "seo": {
         "titre": "PVE Nouvelle-Aquitaine : subventions viticoles 2026-2027",
         "description": "Subventions PVE en Nouvelle-Aquitaine : investissements viticoles, périmètre et sources de l’appel 2026-2027. Vérifiez les conditions du financement.",
         "date": "2026-11-18"
-      }
+      },
+      "revue_note": "Le portail FEADER confirme l’appel PVE+ du 12 octobre 2026 au 29 janvier 2027. Les listes de matériels et la compatibilité avec la production viticole restent propres à l’appel.",
+      "depot_limite": "2027-01-29",
+      "revue": "2026-12-15"
     },
     {
       "id": "hydraulique-ara",
@@ -724,13 +774,13 @@
       "territoire": [
         "ara"
       ],
-      "statut": "ouvert",
-      "calendrier": "Appel affiché jusqu’au 30 novembre 2026 ; porteurs collectifs admissibles uniquement.",
+      "statut": "clos",
+      "calendrier": "Appel 206 clos le 30 novembre 2026 inclus. La présence d’un cadre FEADER 2023–2027 ne rouvre pas les candidatures.",
       "financeur": "Région + FEADER ; collectivités et agence de l’eau selon le projet",
       "resume": "Un financement de réseaux ou d’infrastructures collectives : ce n’est pas un guichet d’achat individuel de goutte-à-goutte.",
       "beneficiaires": "La Région vise notamment des associations syndicales autorisées ou libres et des acteurs publics répondant au règlement. Les projets doivent concerner un collectif respectant les conditions, dont le nombre d’exploitations desservies. Un vigneron peut être utilisateur du réseau sans être personnellement le bénéficiaire de l’aide.",
       "soutien": "L’assiette et le taux sont déterminés selon la nature des travaux et les cofinancements. Le règlement prévoit des conditions techniques, environnementales et de calendrier, notamment pour l’achèvement et le paiement. Le financement d’une infrastructure ne dispense d’aucune autorisation relative à l’eau.",
-      "demarche": "Identifiez d’abord le porteur collectif, les exploitations desservies et le périmètre des travaux. Préparez les études, les droits d’eau, le coût d’exploitation du réseau et les modalités de répartition entre membres. Demandez au service régional la recevabilité du montage avant les engagements de travaux.",
+      "demarche": "L’échéance publiée du dispositif 206 est passée. Les porteurs d’un dossier déposé suivent leur notification. Pour un nouveau projet collectif, obtenir de la Région le calendrier du prochain appel, son périmètre et les autorisations relatives à l’eau avant tout commencement.",
       "vigilance": "Une subvention d’investissement peut laisser aux utilisateurs des charges annuelles importantes : énergie, entretien, renouvellement et redevances. Faites préciser qui conserve les ouvrages, qui reçoit les factures et qui porte les obligations après paiement. Les financements individuels d’irrigation relèvent d’autres règles.",
       "exemple": "Un petit groupe de domaines doit d’abord vérifier si son organisation remplit les conditions du programme. La préparation d’un dossier hydraulique ne se limite pas au coût des tuyaux : sa pérennité dépend de la ressource, de la gouvernance et du modèle de charges.",
       "sources": [
@@ -747,7 +797,11 @@
       "article": "aide-hydraulique-ara-viticulture.html",
       "verifie": "2026-10-28",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "La page officielle indexée donne le 30 novembre 2026 comme clôture. L’accès direct présente une protection technique ; aucun nouveau guichet n’est confirmé.",
+      "controle_partiel": true,
+      "depot_limite": "2026-11-30",
+      "revue": "2026-12-15"
     },
     {
       "id": "pepinieres-sud",
@@ -778,9 +832,11 @@
       ],
       "mots": "paca provence alpes cote azur pepinieriste plants",
       "article": "aide-pepinieres-sud-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "La Région Sud confirme une aide spécifique aux pépinières viticoles. Une demande doit être anticipée selon le règlement ; la fiche ne vaut pas ouverture d’une enveloppe 2027.",
+      "revue": "2026-12-15"
     },
     {
       "id": "garantie-siagi",
@@ -811,9 +867,327 @@
       ],
       "mots": "siagi garantie banque reprise investissement tresorerie",
       "article": "aide-garantie-siagi-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "La garantie Région–SIAGI reste distincte d’une subvention d’équipement et passe par la banque. Le portail Grand Est annonce une indisponibilité du dépôt régional du 7 décembre 2026 au 10 janvier 2027 ; faire confirmer le circuit applicable.",
+      "revue": "2026-12-15"
+    },
+    {
+      "id": "pass-occitanie",
+      "titre": "Occitanie : PASS petits investissements agricoles",
+      "etape": "investissement",
+      "type": "subvention",
+      "territoire": [
+        "occ"
+      ],
+      "statut": "local",
+      "calendrier": "Règlement 2026 disponible ; vérifier l’ouverture, les crédits et le volet dans Mes Aides en Ligne avant tout engagement.",
+      "financeur": "Région Occitanie",
+      "resume": "Des investissements limités et ciblés pour la transition du domaine, distincts du Dispositif Unique FEADER.",
+      "beneficiaires": "Agriculteurs et exploitations dont le siège est en Occitanie, selon le règlement. L’éligibilité de la production et du matériel doit être confirmée pour le projet.",
+      "soutien": "La présentation distingue un volet hors agroéquipements et un volet agroéquipements ; une seule demande est possible sur l’un des deux. Les dépenses présentées doivent rester strictement sous 20 000 € HT et le plancher de subvention est de 1 000 €.",
+      "demarche": "Identifier le volet puis consulter le règlement 2026 et le portail de dépôt. Vérifier les devis, les autorisations et le début d’admissibilité des dépenses avec la Région.",
+      "vigilance": "La page exclut les broyeurs, gyrobroyeurs et épareuses depuis le 31 mai 2024. Un matériel courant au vignoble n’est donc pas nécessairement finançable ; le calendrier n’est pas déduit de la présence du formulaire.",
+      "exemple": "Décrire l’usage attendu, le matériel existant et l’effet du nouvel investissement. Cette préparation permet de discuter le besoin réel et le reste à financer.",
+      "sources": [
+        [
+          "Région Occitanie — présentation et documents officiels",
+          "https://www.laregion.fr/Pass-Petits-investissements-dans-les-exploitations-agricoles"
+        ]
+      ],
+      "mots": "pass occitanie petit materiel agroequipement transition",
+      "article": "aide-pass-occitanie-viticulture.html",
+      "revue_note": "Nouvelle fiche issue de la revue du 15 décembre 2026 ; bénéficiaire, territoire et situation du dispositif distingués des conditions individuelles du projet.",
+      "publie": "2026-12-15",
+      "modifie": "2026-12-15",
+      "verifie": "2026-12-15",
+      "revue": "2026-12-15"
+    },
+    {
+      "id": "du-occitanie",
+      "titre": "Occitanie : Dispositif Unique d’investissements agricoles",
+      "etape": "investissement",
+      "type": "subvention",
+      "territoire": [
+        "occ"
+      ],
+      "statut": "clos",
+      "calendrier": "Fenêtre complète citée : du 3 septembre au 30 octobre 2026, désormais close. Prochaine période à confirmer.",
+      "financeur": "Région Occitanie / FEADER",
+      "resume": "Un projet global d’exploitation articulant plusieurs investissements et la transition agroécologique, distinct du PASS petits investissements.",
+      "beneficiaires": "Les exploitants, GAEC, EARL et autres formes prévues au règlement peuvent être concernés, ainsi que certaines personnes en parcours d’installation. Le statut du demandeur et le siège déterminent le circuit d’instruction.",
+      "soutien": "Le dispositif examine le projet global, sa performance et sa résilience. La liste de dépenses et les taux relèvent de l’appel et ne se déduisent pas du montant accordé à un autre domaine.",
+      "demarche": "Pour les demandes minimales déposées dans la fenêtre citée, la Région exigeait un dossier complet avant le 30 octobre. Pour un nouveau dossier, attendre ou faire confirmer une période ultérieure et son règlement.",
+      "vigilance": "La page conserve aussi une mention technique d’accès Euro-PAC prochainement. Elle ne prouve pas une réouverture et ne prolonge pas l’échéance publiée.",
+      "exemple": "Distinguer les investissements urgents des transformations du domaine et les ordonner dans un plan. Demander quels postes peuvent être présentés ensemble avant de signer.",
+      "sources": [
+        [
+          "Région Occitanie / FEADER — présentation et documents officiels",
+          "https://www.europe-en-occitanie.eu/Investissements-exploitations-agricoles-FEADER23-27"
+        ]
+      ],
+      "mots": "dispositif unique du occitanie investissement global feader",
+      "article": "aide-du-occitanie-viticulture.html",
+      "revue_note": "Nouvelle fiche issue de la revue du 15 décembre 2026 ; bénéficiaire, territoire et situation du dispositif distingués des conditions individuelles du projet.",
+      "depot_limite": "2026-10-30",
+      "publie": "2026-12-15",
+      "modifie": "2026-12-15",
+      "verifie": "2026-12-15",
+      "revue": "2026-12-15"
+    },
+    {
+      "id": "foster-occitanie",
+      "titre": "Occitanie : garantie d’emprunt FOSTER pour les exploitations",
+      "etape": "investissement",
+      "type": "credit",
+      "territoire": [
+        "occ"
+      ],
+      "statut": "permanent",
+      "calendrier": "Parcours auprès des opérateurs financiers partenaires ; conditions de la garantie et disponibilité à vérifier avec la banque.",
+      "financeur": "Région Occitanie / fonds européens et opérateurs financiers",
+      "resume": "Faciliter un emprunt pour l’installation, l’investissement ou le besoin de trésorerie ; le prêt reste remboursable.",
+      "beneficiaires": "Le volet agricole peut concerner les exploitations et entreprises agricoles, forestières et agroalimentaires d’Occitanie, selon les conditions de l’opérateur financier.",
+      "soutien": "La Région présente une garantie gratuite d’emprunt bancaire. D’autres outils FOSTER visent les entreprises innovantes et ne doivent pas être appliqués automatiquement à un domaine viticole.",
+      "demarche": "Contacter une banque ou un opérateur partenaire, préciser les investissements et le besoin en fonds de roulement, puis faire examiner le prêt et sa garantie dans le même plan de financement.",
+      "vigilance": "Une garantie sécurise une partie du risque bancaire ; elle ne dispense pas de rembourser l’emprunt ni de présenter une capacité de remboursement. Ne pas additionner sa quotité au taux d’une subvention.",
+      "exemple": "Présenter séparément les dépenses d’équipement et les besoins liés au stockage d’un millésime. Comparer les échéanciers avant de retenir un financement.",
+      "sources": [
+        [
+          "Région Occitanie / fonds européens et opérateurs financiers — présentation et documents officiels",
+          "https://www.europe-en-occitanie.eu/FOSTER-Region-Occitanie"
+        ]
+      ],
+      "mots": "foster banque garantie emprunt tresorerie installation occitanie",
+      "article": "aide-foster-occitanie-viticulture.html",
+      "revue_note": "Nouvelle fiche issue de la revue du 15 décembre 2026 ; bénéficiaire, territoire et situation du dispositif distingués des conditions individuelles du projet.",
+      "publie": "2026-12-15",
+      "modifie": "2026-12-15",
+      "verifie": "2026-12-15",
+      "revue": "2026-12-15"
+    },
+    {
+      "id": "diversification-bfc",
+      "titre": "Bourgogne-Franche-Comté : diversification à la ferme 2026",
+      "etape": "investissement",
+      "type": "subvention",
+      "territoire": [
+        "bfc"
+      ],
+      "statut": "ouvert",
+      "calendrier": "Appel du 16 novembre au 16 décembre 2026 à minuit, selon la source régionale. Distinguer dépôt validé et délai éventuel de complétude.",
+      "financeur": "Région Bourgogne-Franche-Comté / FEADER",
+      "resume": "Un appel pour les productions émergentes, la transformation et la commercialisation à la ferme ; la liste des opérations admissibles fait foi.",
+      "beneficiaires": "Le dispositif vise les exploitations de Bourgogne-Franche-Comté. Un projet viticole doit être examiné au regard des productions et opérations admises, notamment pour éviter un recouvrement avec les aides vitivinicoles.",
+      "soutien": "Les investissements soutiennent la diversification et la valeur ajoutée à la ferme. L’existence d’une rubrique transformation ne suffit pas à rendre toute dépense de chai admissible.",
+      "demarche": "Utiliser sur EURO-PAC le dispositif 2026 AAP2 diversification des activités et des productions agricoles. Valider la demande avant l’échéance ; une complétude ultérieure éventuelle n’autorise pas un dépôt initial tardif.",
+      "vigilance": "L’échéance est très proche au jour de la revue. Confirmer l’heure exacte et l’admissibilité de votre opération avec le service FEADER, sans commencer les dépenses sur la seule foi de la fiche.",
+      "exemple": "Pour un nouveau mode de vente à la ferme, séparer aménagements, matériels et produits concernés. Expliquer ce qui relève de la diversification et ce qui relève de la production habituelle.",
+      "sources": [
+        [
+          "Région Bourgogne-Franche-Comté / FEADER — présentation et documents officiels",
+          "https://www.europe-bfc.eu/nos-aides/investissements-pour-la-diversification-des-activites-et-des-productions-agricoles"
+        ]
+      ],
+      "mots": "bfc diversification ferme vente directe transformation euro pac",
+      "article": "aide-diversification-bfc-viticulture.html",
+      "revue_note": "Nouvelle fiche issue de la revue du 15 décembre 2026 ; bénéficiaire, territoire et situation du dispositif distingués des conditions individuelles du projet.",
+      "depot_limite": "2026-12-16",
+      "publie": "2026-12-15",
+      "modifie": "2026-12-15",
+      "verifie": "2026-12-15",
+      "revue": "2026-12-15"
+    },
+    {
+      "id": "vegetal-bfc",
+      "titre": "Bourgogne-Franche-Comté : transition des productions végétales",
+      "etape": "investissement",
+      "type": "subvention",
+      "territoire": [
+        "bfc"
+      ],
+      "statut": "clos",
+      "calendrier": "Aucun appel ouvert sur la page régionale au 15 décembre 2026. Une nouvelle campagne doit être confirmée.",
+      "financeur": "Région Bourgogne-Franche-Comté / FEADER",
+      "resume": "Un dispositif pour les matériels réduisant les intrants ou améliorant l’usage des ressources, à suivre lors d’un prochain appel.",
+      "beneficiaires": "Agriculteurs, groupements et autres structures à activité agricole prévus par le dispositif. La production, les matériels et le statut du bénéficiaire sont appréciés dans chaque appel.",
+      "soutien": "La présentation cite les alternatives aux phytosanitaires, l’efficience de l’irrigation et certains investissements spécifiques aux groupements. Aucun taux unique n’est repris hors du règlement de l’appel concerné.",
+      "demarche": "L’appel est clos : préparer le besoin et solliciter le service FEADER pour le calendrier suivant. Les anciens bénéficiaires suivent les justificatifs et délais de leur décision.",
+      "vigilance": "Ne pas confondre cette fiche avec le volet EAU, les petits équipements ou un appel de diversification ; un matériel peut relever d’une liste et être exclu d’une autre.",
+      "exemple": "Inventorier les interventions et consommations que l’investissement doit améliorer, puis documenter les caractéristiques du matériel envisagé avec le fournisseur.",
+      "sources": [
+        [
+          "Région Bourgogne-Franche-Comté / FEADER — présentation et documents officiels",
+          "https://www.europe-bfc.eu/nos-aides/accompagnement-des-transitions-agroecologiques-des-productions-vegetales"
+        ]
+      ],
+      "mots": "bfc vegetal agroecologie intrants phyto materiel irrigation",
+      "article": "aide-vegetal-bfc-viticulture.html",
+      "revue_note": "Nouvelle fiche issue de la revue du 15 décembre 2026 ; bénéficiaire, territoire et situation du dispositif distingués des conditions individuelles du projet.",
+      "publie": "2026-12-15",
+      "modifie": "2026-12-15",
+      "verifie": "2026-12-15",
+      "revue": "2026-12-15"
+    },
+    {
+      "id": "iaa-bfc",
+      "titre": "Bourgogne-Franche-Comté : investissements agroalimentaires 2026–2027",
+      "etape": "investissement",
+      "type": "subvention",
+      "territoire": [
+        "bfc"
+      ],
+      "statut": "ouvert",
+      "calendrier": "Appel du 15 décembre 2026 au 16 février 2027 ; complétude du 17 février au 16 avril 2027.",
+      "financeur": "Région Bourgogne-Franche-Comté / FEADER",
+      "resume": "Un soutien aux entreprises agroalimentaires principalement tournées vers la vente à des professionnels ; pas une aide présumée à tout domaine.",
+      "beneficiaires": "La page vise les entreprises dont l’activité principale est agroalimentaire et dont la majorité du chiffre d’affaires est réalisée en BtoB. La qualification d’une entreprise vitivinicole doit être confirmée selon le règlement et les exclusions.",
+      "soutien": "Matériels neufs, aménagements spécifiques et ateliers collectifs peuvent être concernés. L’opération doit être achevée au 31 juillet 2028 sauf dérogation, selon la présentation régionale.",
+      "demarche": "Consulter le règlement 2026 et le service IAA avant de retenir ce guichet. Déposer pendant la période de candidature ; le délai de complétude ne prolonge pas la fenêtre de premier dépôt.",
+      "vigilance": "Ne pas transposer les conditions de diversification à la ferme à une entreprise principalement BtoB. Vérifier les matières premières, le produit final et le risque de double financement avec FranceAgriMer.",
+      "exemple": "Présenter l’activité réelle, la part des ventes professionnelles et les investissements. Cette description permet à l’instructeur d’orienter le projet vers le guichet adéquat.",
+      "sources": [
+        [
+          "Région Bourgogne-Franche-Comté / FEADER — présentation et documents officiels",
+          "https://www.europe-bfc.eu/nos-aides/soutien-aux-industries-agro-alimentaires"
+        ]
+      ],
+      "mots": "iaa bfc agroalimentaire collectif b2b transformation conditionnement",
+      "article": "aide-iaa-bfc-viticulture.html",
+      "revue_note": "Nouvelle fiche issue de la revue du 15 décembre 2026 ; bénéficiaire, territoire et situation du dispositif distingués des conditions individuelles du projet.",
+      "depot_limite": "2027-02-16",
+      "depot_ouverture": "2026-12-15",
+      "publie": "2026-12-15",
+      "modifie": "2026-12-15",
+      "verifie": "2026-12-15",
+      "revue": "2026-12-15"
+    },
+    {
+      "id": "contrat-transition-sud",
+      "titre": "Région Sud : Contrat de Transition agricole 2025–2026",
+      "etape": "investissement",
+      "type": "subvention",
+      "territoire": [
+        "sud"
+      ],
+      "statut": "clos",
+      "calendrier": "Appel du 18 décembre 2025 au 18 mars 2026, désormais clos. Aucune nouvelle fenêtre n’est déduite du programme 2023–2027.",
+      "financeur": "Région Sud / FEADER",
+      "resume": "Un cadre d’investissement pour la performance et la transition des exploitations et collectifs ; la campagne publiée est terminée.",
+      "beneficiaires": "Les exploitations, certaines structures à activité agricole et des collectifs relèvent des catégories de l’appel. Le projet viticole doit respecter les listes et exclusions du règlement régional.",
+      "soutien": "Les investissements peuvent viser compétitivité, adaptation climatique et diversification. La transformation et les matériels collectifs doivent être rattachés au bon volet et à la bonne assiette.",
+      "demarche": "Pour un dossier accepté, suivre les délais et pièces de la notification. Pour un nouveau projet, demander le calendrier suivant. La Région signale le passage d’Euro-PAC à Aiden pour le dépôt.",
+      "vigilance": "La présence du lien Aiden ou d’une fiche programme ne signifie pas que les candidatures de cette campagne sont encore ouvertes. Une nouvelle campagne exige sa propre notice.",
+      "exemple": "Séparer le projet individuel de celui porté par la CUMA et relever les investissements déjà engagés. Vérifier avec l’instructeur ceux qui peuvent entrer dans un futur dossier.",
+      "sources": [
+        [
+          "Région Sud / FEADER — présentation et documents officiels",
+          "https://europe.maregionsud.fr/aides-et-appels-a-projets/projets/detail/contrat-de-transition-2025-26-intervention-regionale-7301-et-7317"
+        ]
+      ],
+      "mots": "sud paca contrat transition aiden feader materiel",
+      "article": "aide-contrat-transition-sud-viticulture.html",
+      "revue_note": "Nouvelle fiche issue de la revue du 15 décembre 2026 ; bénéficiaire, territoire et situation du dispositif distingués des conditions individuelles du projet.",
+      "depot_limite": "2026-03-18",
+      "publie": "2026-12-15",
+      "modifie": "2026-12-15",
+      "verifie": "2026-12-15",
+      "revue": "2026-12-15"
+    },
+    {
+      "id": "cuma-nouvelle-aquitaine",
+      "titre": "Nouvelle-Aquitaine : investissements collectifs des CUMA",
+      "etape": "investissement",
+      "type": "subvention",
+      "territoire": [
+        "naq"
+      ],
+      "statut": "local",
+      "calendrier": "La fiche détaillée consultée indique le 7 mars 2027 ; une liste régionale affiche aussi le 31 mars 2027. Faire confirmer l’appel et sa date dans le règlement avant dépôt.",
+      "financeur": "Région Nouvelle-Aquitaine / FEADER",
+      "resume": "Un soutien au matériel utilisé collectivement par une CUMA, distinct du crédit d’impôt personnel de ses adhérents.",
+      "beneficiaires": "La CUMA dont le siège est en Nouvelle-Aquitaine porte le dossier. Les adhérents et l’usage collectif du matériel doivent satisfaire les conditions de l’appel.",
+      "soutien": "Le programme vise les charges, les pratiques et la transition des exploitations via des investissements collectifs. Les conditions RSE/RSO ou de certification des adhérents sont prévues dans la notice.",
+      "demarche": "Identifier l’appel courant avec le service instructeur, consulter ses annexes et faire confirmer l’échéance en raison de la divergence constatée entre la liste et la fiche détaillée.",
+      "vigilance": "Le calendrier est classé à vérifier et non ouvert sans réserve. Le domaine ne peut pas reprendre pour son matériel individuel le taux destiné à la CUMA ; cumuls et autres aides doivent être déclarés.",
+      "exemple": "À partir des besoins des adhérents, préciser les surfaces et périodes d’usage, l’organisation et les charges. Le projet collectif se justifie par des usages réels.",
+      "sources": [
+        [
+          "Région Nouvelle-Aquitaine / FEADER — présentation et documents officiels",
+          "https://les-aides.nouvelle-aquitaine.fr/economie-et-emploi/pcae-investissements-collectifs-cuma"
+        ]
+      ],
+      "mots": "cuma collectif materiel nouvelle aquitaine rso",
+      "article": "aide-cuma-nouvelle-aquitaine-viticulture.html",
+      "revue_note": "Nouvelle fiche issue de la revue du 15 décembre 2026 ; bénéficiaire, territoire et situation du dispositif distingués des conditions individuelles du projet.",
+      "publie": "2026-12-15",
+      "modifie": "2026-12-15",
+      "verifie": "2026-12-15",
+      "revue": "2026-12-15"
+    },
+    {
+      "id": "hydraulique-nouvelle-aquitaine",
+      "titre": "Nouvelle-Aquitaine : développement des infrastructures d’irrigation",
+      "etape": "investissement",
+      "type": "subvention",
+      "territoire": [
+        "naq"
+      ],
+      "statut": "ouvert",
+      "calendrier": "Date limite annoncée : 31 janvier 2027. Projets individuels et collectifs selon les conditions propres de l’appel.",
+      "financeur": "Région Nouvelle-Aquitaine / FEADER",
+      "resume": "Développer une infrastructure hydraulique dans les conditions relatives à la ressource, aux surfaces et au porteur ; distinct de la simple acquisition de matériel d’irrigation.",
+      "beneficiaires": "Les projets individuels relèvent des agriculteurs actifs et formes admises. Pour le volet collectif, le maître d’ouvrage porte le dossier ; une exploitation n’est pas assimilée à un bénéficiaire collectif.",
+      "soutien": "L’appel concerne une augmentation de surface irrigable ou de prélèvement dans les situations autorisées. Les études et travaux n’ont pas les mêmes assiettes ni taux ; les autorisations sur l’eau restent indispensables.",
+      "demarche": "Vérifier la masse d’eau, les droits de prélèvement et le volet, puis consulter le règlement et le portail Europe en Nouvelle-Aquitaine. Préparer études, devis et situation du porteur avant dépôt.",
+      "vigilance": "Cette fiche ne couvre pas automatiquement tous les projets de réserve ou d’irrigation viticole. Une aide financière ne vaut pas autorisation environnementale, ni dérogation à une restriction de prélèvement.",
+      "exemple": "Documenter la ressource, les besoins saisonniers et les économies possibles avant de dimensionner les travaux. Distinguer stockage, réseau et équipement de la parcelle.",
+      "sources": [
+        [
+          "Région Nouvelle-Aquitaine / FEADER — présentation et documents officiels",
+          "https://les-aides.nouvelle-aquitaine.fr/economie-et-emploi/irrigation-agricole-developpement-des-infrastructures-hydrauliques-individuelles-ou-collectives"
+        ]
+      ],
+      "mots": "hydraulique irrigation infrastructure stockage eau nouvelle aquitaine",
+      "article": "aide-hydraulique-nouvelle-aquitaine-viticulture.html",
+      "revue_note": "Nouvelle fiche issue de la revue du 15 décembre 2026 ; bénéficiaire, territoire et situation du dispositif distingués des conditions individuelles du projet.",
+      "depot_limite": "2027-01-31",
+      "publie": "2026-12-15",
+      "modifie": "2026-12-15",
+      "verifie": "2026-12-15",
+      "revue": "2026-12-15"
+    },
+    {
+      "id": "axeo-grand-est",
+      "titre": "Grand Est : AXEO, accès et économies d’eau en agriculture",
+      "etape": "investissement",
+      "type": "subvention",
+      "territoire": [
+        "ges"
+      ],
+      "statut": "local",
+      "calendrier": "Dépôt régional en ligne annoncé indisponible du 7 décembre 2026 au 10 janvier 2027 inclus ; contacter les financeurs pour le circuit du projet.",
+      "financeur": "Région Grand Est / Agence de l’eau Rhin-Meuse selon le projet",
+      "resume": "Des études et investissements d’accès et d’économie d’eau, avec examen préalable du projet par les financeurs.",
+      "beneficiaires": "Exploitants, collectifs et certaines structures à activité agricole. Le volet végétal spécialisé doit être examiné pour un projet viticole, selon l’emplacement et le financeur.",
+      "soutien": "Les études, diagnostics et matériels suivent des taux et plafonds différents. Les conditions plus favorables du bassin Rhin-Meuse ne s’étendent pas à toute la région.",
+      "demarche": "Prendre contact pour l’entretien préalable, préparer le dossier de candidature, puis suivre l’orientation du comité des financeurs avant le dépôt complet auprès de l’organisme retenu.",
+      "vigilance": "L’indisponibilité temporaire du portail ne supprime pas le dispositif et ne garantit pas une prolongation des délais. Faire confirmer comment traiter un projet pendant cette interruption ; ne pas commencer les dépenses sans validation du calendrier.",
+      "exemple": "Présenter le bilan des usages de l’eau et l’objectif de l’étude. Comparer l’économie de ressource et le besoin de stockage avant de choisir l’équipement.",
+      "sources": [
+        [
+          "Région Grand Est / Agence de l’eau Rhin-Meuse selon le projet — présentation et documents officiels",
+          "https://www.grandest.fr/vos-aides-regionales/economie-eau-agriculture/"
+        ]
+      ],
+      "mots": "axeo grand est eau irrigation rhin meuse etude",
+      "article": "aide-axeo-grand-est-viticulture.html",
+      "revue_note": "Nouvelle fiche issue de la revue du 15 décembre 2026 ; bénéficiaire, territoire et situation du dispositif distingués des conditions individuelles du projet.",
+      "publie": "2026-12-15",
+      "modifie": "2026-12-15",
+      "verifie": "2026-12-15",
+      "revue": "2026-12-15"
     },
     {
       "id": "dpb-reserve",
@@ -838,8 +1212,8 @@
           "https://www1.telepac.agriculture.gouv.fr/telepac/aide/formulaires2026.action"
         ],
         [
-          "Telepac — notice aides découplées 2026",
-          "https://www.telepac.agriculture.gouv.fr/telepac/pdf/tas/2026/Dossier-PAC-2026_notice_aides-decouplees.pdf"
+          "Telepac — formulaires et notices de la campagne 2026",
+          "https://www1.telepac.agriculture.gouv.fr/telepac/aide/formulaires2026.action"
         ],
         [
           "Ministère — paiements directs découplés",
@@ -848,9 +1222,11 @@
       ],
       "mots": "pac dpb reserve paiement base redistributive telepac",
       "article": "aide-dpb-reserve-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "Les formulaires et notices Telepac 2026 ont été retrouvés ; liens PDF corrigés vers le serveur officiel disponible. Aucune date de campagne surfacique 2027 n’est inventée.",
+      "revue": "2026-12-15"
     },
     {
       "id": "tode",
@@ -881,9 +1257,11 @@
       ],
       "mots": "to de tode saisonniers vendanges embauche cotisations employeur",
       "article": "aide-tode-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "La MSA confirme la pérennisation du TO-DE et ses conditions de contrat, durée et rémunération. Il s’agit d’une exonération de paie, pas d’une prime automatique aux vendanges.",
+      "revue": "2026-12-15"
     },
     {
       "id": "vivea",
@@ -894,12 +1272,12 @@
         "fr"
       ],
       "statut": "permanent",
-      "calendrier": "Formations et fonds disponibles en 2026 ; plafond personnel annuel actuel de 2 000 €.",
+      "calendrier": "Fin 2026 : plafond personnel indiqué de 2 000 €. Pour une formation en 2027, consulter les nouvelles règles et l’organisme avant réservation.",
       "financeur": "Fonds mutualisé VIVEA ; cofinancements publics selon les actions",
       "resume": "Une prise en charge de formations pour les contributeurs admissibles, généralement via l’organisme de formation.",
       "beneficiaires": "VIVEA vérifie le statut de contributeur et la situation au regard de la contribution formation auprès de la MSA ou de la CGSS. Les personnes en parcours d’installation relèvent de conditions particulières ; elles ne disposent pas automatiquement du même financement qu’un chef d’exploitation déjà affilié.",
-      "soutien": "Les critères 2026 affichent un plafond de 2 000 € par personne et par année civile, sous réserve de fonds et de priorités. Le plafond n’est pas un virement libre à dépenser : une formation, son contenu et son financement sont instruits selon les règles VIVEA. Un reste à charge peut subsister.",
-      "demarche": "Avant l’inscription, demandez à l’organisme le financement prévu, le montant restant à payer et les justificatifs. Vérifiez votre contribution et le solde mobilisable. Pour une installation en cours, faites préciser les justificatifs de parcours et la recherche préalable d’autres financements éventuellement exigée.",
+      "soutien": "VIVÉA a fixé un plafond annuel individuel de 2 000 € pour les formations débutant à partir du 9 janvier 2026. Ses critères présentent désormais un socle stratégique et des règles 2027 : financement, enveloppes et certifications doivent être vérifiés pour la date de la formation. Le plafond 2026 n’est ni une somme versée au chef d’exploitation ni une garantie de financement futur.",
+      "demarche": "Avant de réserver, demander à l’organisme de formation la règle VIVÉA applicable à la session et vérifier votre contribution ou échéancier. Pour les demandes à compter du 1er janvier 2027, la FAQ indique un dépôt entre deux mois et huit jours avant le début de la formation. Conserver l’accord de prise en charge et le reste à payer annoncé.",
       "vigilance": "Les anciens documents mentionnant 3 000 € ne correspondent plus au plafond des formations débutant à compter du 9 janvier 2026. Ne confondez pas formation du dirigeant, formation des salariés via OCAPIAT et conseil individuel financé par une autre aide.",
       "exemple": "Choisissez une formation à partir d’un besoin concret : construire un prix de revient, conduire un changement de pratiques ou mieux organiser le chai. Préparez un cas du domaine et prévoyez du temps pour mettre en pratique, afin que la dépense de formation ait un effet observable.",
       "sources": [
@@ -918,9 +1296,11 @@
       ],
       "mots": "formation chef exploitation vivea competence installation",
       "article": "aide-vivea-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "VIVÉA publie ses documents et règles de financement 2027. Le plafond de 2 000 € décrit pour 2026 ne doit pas être présenté comme un droit inchangé en 2027.",
+      "revue": "2026-12-15"
     },
     {
       "id": "apprentissage-ocapiat",
@@ -930,8 +1310,8 @@
       "territoire": [
         "fr"
       ],
-      "statut": "ouvert",
-      "calendrier": "Aides apprentissage selon date du contrat ; dispositif 2026 jusqu’au 31 décembre pour les contrats concernés.",
+      "statut": "permanent",
+      "calendrier": "Contrats concernés par l’aide exceptionnelle 2026 : date de début d’exécution avant le 1er janvier 2027. Faire confirmer le régime applicable au contrat et au diplôme.",
       "financeur": "État / ASP ; OCAPIAT pour les financements formation",
       "resume": "Distinguer la prime d’embauche d’un apprenti, le financement du CFA et la prise en charge de formations des salariés.",
       "beneficiaires": "Le montant de l’aide à l’apprentissage dépend de la date de conclusion, du diplôme, de l’effectif et de situations spécifiques, dont le handicap. Le régime décrit par le ministère pour les contrats conclus à compter du 8 mars 2026 ne doit pas être appliqué à un contrat signé sous une période précédente.",
@@ -955,9 +1335,11 @@
       ],
       "mots": "apprenti alternance formation salarie ocapiat cfa",
       "article": "aide-apprentissage-ocapiat-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "OCAPIAT confirme les conditions 2026 selon diplôme, taille d’entreprise et date d’exécution. Aucune aide exceptionnelle 2027 n’est présumée.",
+      "revue": "2026-12-15"
     },
     {
       "id": "remplacement",
@@ -988,9 +1370,11 @@
       ],
       "mots": "conges remplacement maladie credit impot",
       "article": "aide-remplacement-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "L’article 200 undecies et le formulaire fiscal courant maintiennent le crédit d’impôt pour les dépenses de remplacement admissibles jusqu’au 31 décembre 2027. Les justificatifs et le motif du remplacement restent nécessaires.",
+      "revue": "2026-12-15"
     },
     {
       "id": "leader",
@@ -1025,9 +1409,11 @@
       ],
       "mots": "leader gal oenotourisme accueil caveau tourisme vente directe rural",
       "article": "aide-leader-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "Le réseau européen de la PAC permet d’identifier le GAL compétent. LEADER reste une sélection territoriale ; aucun guichet national permanent ni éligibilité systématique d’un caveau n’est affirmé.",
+      "revue": "2026-12-15"
     },
     {
       "id": "promotion-tiers",
@@ -1058,9 +1444,12 @@
       ],
       "mots": "export promotion salon pays tiers international 2027",
       "article": "aide-promotion-tiers-viticulture.html",
-      "verifie": "2026-11-05",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-11-05"
+      "modifie": "2026-12-15",
+      "revue_note": "FranceAgriMer confirme la clôture le 4 novembre 2026 à midi et les actions 2027 des programmes retenus. Cette période d’exécution ne rouvre pas les candidatures.",
+      "depot_limite": "2026-11-04",
+      "revue": "2026-12-15"
     },
     {
       "id": "agrip",
@@ -1091,9 +1480,12 @@
       ],
       "mots": "agrip enjoy europe collectif promotion interprofession",
       "article": "aide-agrip-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "La campagne AGRIP 2026 est close. La source rappelle que la promotion des vins doit être associée à un autre produit agricole ou alimentaire ; ne pas confondre AGRIP et l’OCM vitivinicole.",
+      "depot_limite": "2026-04-23",
+      "revue": "2026-12-15"
     },
     {
       "id": "assurance-prospection",
@@ -1124,9 +1516,11 @@
       ],
       "mots": "export prospection avance remboursable bpifrance garantie",
       "article": "aide-assurance-prospection-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "Bpifrance distingue toujours l’avance et l’assurance du risque de prospection d’une subvention acquise. La quotité et le remboursement dépendent du profil et du contrat.",
+      "revue": "2026-12-15"
     },
     {
       "id": "credit-cuma",
@@ -1157,9 +1551,11 @@
       ],
       "mots": "cuma credit impot mecanisation collective 7.5 materiel partage",
       "article": "aide-credit-cuma-viticulture.html",
-      "verifie": "2026-10-29",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "Le BOFiP confirme le crédit d’impôt de mécanisation collective : dépenses du 21 février 2026 au 31 décembre 2028, taux de 7,5 % et plafonnement annuel sous conditions. Il ne se confond pas avec une subvention versée à la CUMA.",
+      "revue": "2026-12-15"
     },
     {
       "id": "diversification-35",
@@ -1190,9 +1586,110 @@
       ],
       "mots": "bretagne ille et vilaine 35 vente directe accueil diversification caveau",
       "article": "aide-diversification-35-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "Le Département décrit les investissements de diversification, transformation et vente directe. Le périmètre viticole et les crédits restent à confirmer pour le projet ; aucune date de clôture non publiée n’est ajoutée.",
+      "revue": "2026-12-15"
+    },
+    {
+      "id": "promotion-oenotourisme",
+      "titre": "Promotion de l’œnotourisme : appel FranceAgriMer 2026",
+      "etape": "exploitation",
+      "type": "subvention",
+      "territoire": [
+        "metropole"
+      ],
+      "statut": "ouvert",
+      "calendrier": "Candidatures jusqu’au 31 décembre 2026. Actions du 1er avril 2027 au 31 mars 2028 ; paiement à demander avant le 31 juillet 2028.",
+      "financeur": "FranceAgriMer / FEAGA",
+      "resume": "Un programme de promotion des destinations viticoles porté par les interprofessions, distinct des aides à l’aménagement d’un caveau.",
+      "beneficiaires": "L’appel vise les interprofessions vinicoles et les organisations professionnelles regroupant les interprofessions, établies en France avec un SIRET. Un domaine seul n’est pas le bénéficiaire direct décrit par cet appel.",
+      "soutien": "Le soutien porte sur des actions de communication, de relations presse, des événements et des voyages de découverte des régions de production. Il ne finance pas automatiquement les travaux d’un hébergement ou l’achat d’équipement au domaine.",
+      "demarche": "Le porteur utilise les formulaires de l’appel et transmet son dossier à FranceAgriMer avant la clôture. Un domaine intéressé contacte son interprofession pour connaître le programme et la place éventuelle de son offre de visite.",
+      "vigilance": "La candidature, la réalisation des actions et la demande de paiement ont des périodes différentes. Une participation à une campagne ne vaut pas attribution d’une subvention personnelle au domaine.",
+      "exemple": "Décrivez les visites proposées, leurs publics et les périodes d’accueil. Cela permet d’examiner avec l’interprofession la contribution du domaine à une destination, sans anticiper sa sélection.",
+      "sources": [
+        [
+          "FranceAgriMer / FEAGA — présentation et documents officiels",
+          "https://www.franceagrimer.fr/aides/promotion-oenotourisme-appel-projets-2026"
+        ]
+      ],
+      "mots": "oenotourisme tourisme caveau communication interprofession accueil promotion",
+      "article": "aide-promotion-oenotourisme-viticulture.html",
+      "revue_note": "Nouvelle fiche issue de la revue du 15 décembre 2026 ; bénéficiaire, territoire et situation du dispositif distingués des conditions individuelles du projet.",
+      "depot_limite": "2026-12-31",
+      "publie": "2026-12-15",
+      "modifie": "2026-12-15",
+      "verifie": "2026-12-15",
+      "revue": "2026-12-15"
+    },
+    {
+      "id": "information-marche-interieur",
+      "titre": "Information sur les vins dans l’Union : appel 2026–2027",
+      "etape": "exploitation",
+      "type": "subvention",
+      "territoire": [
+        "fr"
+      ],
+      "statut": "clos",
+      "calendrier": "Candidatures closes le 30 juin 2026. Le millésime 2026–2027 désigne la campagne, pas un dépôt encore ouvert.",
+      "financeur": "FranceAgriMer / FEAGA",
+      "resume": "Des actions collectives d’information sur la consommation responsable et les signes de qualité des vins ; pas une aide individuelle à la publicité commerciale.",
+      "beneficiaires": "Les organisations interprofessionnelles, professionnelles et de producteurs de vin, ainsi que leurs associations, constituent les catégories de bénéficiaires décrites par l’appel.",
+      "soutien": "Les opérations portent sur la consommation responsable et les risques liés à l’alcool, ou sur les AOP et IGP de l’Union. La décision INTV-POP-2026-029 précise les actions admissibles et leur justification.",
+      "demarche": "Les programmes retenus suivent leur décision et les justificatifs attendus. Pour un nouveau projet, le porteur doit rechercher le prochain appel ; le calendrier 2026–2027 ne permet plus un nouveau dépôt.",
+      "vigilance": "Ne pas confondre ce dispositif avec la promotion dans les pays tiers, AGRIP ou la promotion de l’œnotourisme. Leurs objectifs, bénéficiaires et calendriers diffèrent.",
+      "exemple": "Un ODG peut préparer les questions de ses adhérents sur un signe de qualité et en discuter avec un porteur admissible, sans présenter cette préparation comme un programme financé.",
+      "sources": [
+        [
+          "FranceAgriMer / FEAGA — présentation et documents officiels",
+          "https://www.franceagrimer.fr/aides/information-marche-interieur-appel-projets-2026-2027"
+        ]
+      ],
+      "mots": "aop igp information consommation responsable europe interprofession odg",
+      "article": "aide-information-marche-interieur-viticulture.html",
+      "revue_note": "Nouvelle fiche issue de la revue du 15 décembre 2026 ; bénéficiaire, territoire et situation du dispositif distingués des conditions individuelles du projet.",
+      "depot_limite": "2026-06-30",
+      "publie": "2026-12-15",
+      "modifie": "2026-12-15",
+      "verifie": "2026-12-15",
+      "revue": "2026-12-15"
+    },
+    {
+      "id": "msa-prevention",
+      "titre": "MSA : AFSA et accompagnement de la prévention au domaine",
+      "etape": "exploitation",
+      "type": "subvention",
+      "territoire": [
+        "metropole"
+      ],
+      "statut": "local",
+      "calendrier": "Demande préalable auprès du service prévention compétent ; conditions et fonds disponibles propres au dossier et à la caisse.",
+      "financeur": "MSA / service Santé-Sécurité au Travail",
+      "resume": "Un diagnostic et un soutien pour améliorer la sécurité et les conditions de travail des petites entreprises agricoles.",
+      "beneficiaires": "L’AFSA vise les TPE agricoles selon leur effectif et leurs antécédents d’aide. La présentation de MSA Lorraine indique de 0,5 à 10 ETP, une affiliation et des cotisations à jour, ainsi qu’un DUERP actualisé.",
+      "soutien": "L’exemple Lorraine décrit jusqu’à 50 % d’un investissement de prévention, plafonné à 2 000 €. Ce plafond localement présenté doit être confirmé par le service compétent ; les équipements de protection individuelle et sièges d’engins y sont exclus.",
+      "demarche": "Contacter le conseiller prévention avant l’achat, exposer les risques et fournir un devis. Le service examine la solution et les conditions ; conserver l’accord et les preuves demandées.",
+      "vigilance": "Ce soutien ne finance pas tout renouvellement de matériel. Les règles et circuits particuliers, notamment la CAAA en Moselle, doivent être vérifiés ; les exploitants sans salarié peuvent relever d’un autre dispositif local.",
+      "exemple": "À partir du DUERP, choisir une situation précise : manutention, circulation ou risque de chute. Examiner avec le conseiller la solution de prévention avant de consulter les fournisseurs.",
+      "sources": [
+        [
+          "MSA / service Santé-Sécurité au Travail — présentation et documents officiels",
+          "https://lorraine.msa.fr/lfp/afsa"
+        ],
+        [
+          "MSA ? pr?sentation nationale de l?AFSA",
+          "https://ssa.msa.fr/document/aide-financiere-simplifiee-agricole/"
+        ]
+      ],
+      "mots": "msa afsa afse sst prevention securite duerp manutention",
+      "article": "aide-msa-prevention-viticulture.html",
+      "revue_note": "Nouvelle fiche issue de la revue du 15 décembre 2026 ; bénéficiaire, territoire et situation du dispositif distingués des conditions individuelles du projet.",
+      "publie": "2026-12-15",
+      "modifie": "2026-12-15",
+      "verifie": "2026-12-15",
+      "revue": "2026-12-15"
     },
     {
       "id": "ecoregime",
@@ -1223,9 +1720,11 @@
       ],
       "mots": "ecoregime enherbement interrang hve bio certification",
       "article": "aide-ecoregime-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "Le ministère et les notices Telepac confirment les voies d’accès et leur articulation avec les DPB. La campagne surfacique 2026 est terminée ; les paramètres 2027 doivent être vérifiés séparément.",
+      "revue": "2026-12-15"
     },
     {
       "id": "cab",
@@ -1250,8 +1749,8 @@
           "https://draaf.occitanie.agriculture.gouv.fr/les-aides-a-la-conversion-bio-2027-en-occitanie-a10161.html"
         ],
         [
-          "Telepac — présentation MAEC/BIO 2026",
-          "https://www.telepac.agriculture.gouv.fr/telepac/pdf/tas/2026/Dossier-PAC-2026_telepac_presentation-MAEC-BIO.pdf"
+          "Telepac — formulaires et notices de la campagne 2026",
+          "https://www1.telepac.agriculture.gouv.fr/telepac/aide/formulaires2026.action"
         ],
         [
           "Ministère — instruction MAEC et bio 2026",
@@ -1264,14 +1763,16 @@
       ],
       "mots": "cab conversion bio biologique maintien mab",
       "article": "aide-cab-viticulture.html",
-      "verifie": "2026-11-05",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-11-05",
+      "modifie": "2026-12-15",
       "seo": {
         "titre": "Conversion bio en viticulture : subvention CAB et démarches",
         "description": "Aide à la conversion bio du vignoble : repères sur la subvention CAB, engagements et démarches PAC, avec sources et dates de vérification.",
         "date": "2026-11-18"
-      }
+      },
+      "revue_note": "L’arrêté CAB 2027 d’Occitanie est bien publié. Il ne vaut ni dépôt ouvert aujourd’hui dans Telepac ni règle nationale identique de plafonnement. Le lien vers les notices PAC a été réparé.",
+      "revue": "2026-12-15"
     },
     {
       "id": "maec",
@@ -1282,7 +1783,7 @@
         "fr"
       ],
       "statut": "local",
-      "calendrier": "MAEC surfaciques : campagne PAC 2026 terminée. Grand Est, mesure forfaitaire Transition des pratiques : jusqu’au 13 novembre 2026, dispositif distinct.",
+      "calendrier": "Campagne surfacique 2026 terminée. Appel forfaitaire Grand Est Transition des pratiques clos le 13 novembre 2026 ; prochains calendriers à confirmer.",
       "financeur": "FEADER + État, Régions, agences de l’eau et autres cofinanceurs selon mesure",
       "resume": "Une rémunération d’engagements précis, accessibles sur des territoires et selon des cahiers des charges déterminés.",
       "beneficiaires": "L’exploitation doit relever d’une mesure effectivement ouverte sur son territoire ou d’un dispositif approprié. Le cahier des charges définit les pratiques, surfaces, plafonds et contrôles. Le simple choix de réduire les intrants ne crée pas un droit à une MAEC nationale identique partout.",
@@ -1296,8 +1797,8 @@
           "https://beeurope.grandest.fr/wp-content/uploads/2023/03/fiche-dispositif-maec-transition-des-pratiques-1.pdf"
         ],
         [
-          "Telepac — engagements MAEC/BIO 2026 et durées",
-          "https://www.telepac.agriculture.gouv.fr/telepac/pdf/tas/2026/Dossier-PAC-2026_telepac_presentation-MAEC-BIO.pdf"
+          "Telepac — formulaires et notices de la campagne 2026",
+          "https://www1.telepac.agriculture.gouv.fr/telepac/aide/formulaires2026.action"
         ],
         [
           "Ministère — instruction 2026-527",
@@ -1306,9 +1807,11 @@
       ],
       "mots": "maec agroenvironnement biodiversite intrants territoire",
       "article": "aide-maec-viticulture.html",
-      "verifie": "2026-11-05",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-11-05"
+      "modifie": "2026-12-15",
+      "revue_note": "Les MAEC surfaciques et la mesure forfaitaire Grand Est restent distinctes. L’appel Grand Est indiqué jusqu’au 13 novembre 2026 est clos ; aucun dépôt 2027 n’est confirmé.",
+      "revue": "2026-12-15"
     },
     {
       "id": "credit-bio",
@@ -1329,19 +1832,21 @@
       "exemple": "Un domaine mêlant lots bio et non bio doit pouvoir expliquer ses recettes par activité et statut. Construisez ce suivi dès les ventes plutôt qu’à la clôture. Comparez ensuite le crédit demandé au montant des aides conversion/maintien à retenir dans le calcul du cumul.",
       "sources": [
         [
-          "Légifrance — article 244 quater L, loi de finances 2026",
-          "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053561953/2026-06-20"
+          "BOFiP — crédit d’impôt agriculture biologique, version du 3 juin 2026",
+          "https://bofip.impots.gouv.fr/bofip/1585-PGP.html/identifiant%3DBOI-BA-RICI-20-40-20260603"
         ],
         [
-          "BOFiP — crédit agriculture biologique, mise à jour juin 2026",
-          "https://bofip.impots.gouv.fr/bofip/1585-PGP.html/identifiant%3DBOI-BA-RICI-20-40-20260603"
+          "Légifrance — article 244 quater L, loi de finances 2026",
+          "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053561953/2026-06-20"
         ]
       ],
       "mots": "credit impot bio 4500 5000 biologique",
       "article": "aide-credit-bio-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "Le BOFiP courant confirme l’application jusqu’à 2028, la condition de recettes bio et les règles de cumul. La loi de finances 2027 ne peut pas être anticipée.",
+      "revue": "2026-12-15"
     },
     {
       "id": "credit-hve",
@@ -1372,9 +1877,11 @@
       ],
       "mots": "hve haute valeur environnementale certification impot renouvellement",
       "article": "aide-credit-hve-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "Le BOFiP confirme que les certifications obtenues en 2026 sont couvertes, avec un avantage unique. Un renouvellement n’ouvre pas mécaniquement un second crédit d’impôt.",
+      "revue": "2026-12-15"
     },
     {
       "id": "tfnb-bio",
@@ -1395,19 +1902,21 @@
       "exemple": "Pour un domaine réparti sur plusieurs communes, tenez un tableau des délibérations, dates d’entrée et parcelles. Deux îlots conduits de manière identique peuvent avoir un traitement fiscal différent en raison de la décision locale applicable.",
       "sources": [
         [
-          "Légifrance — article 1395 G, conditions et déclaration",
-          "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000028449607"
+          "Service Public — TFPNB, exonérations et démarches",
+          "https://entreprendre.service-public.gouv.fr/vosdroits/F31638"
         ],
         [
-          "Service public — taxe foncière non bâtie",
-          "https://entreprendre.service-public.gouv.fr/vosdroits/F31638"
+          "Légifrance — article 1395 G, conditions et déclaration",
+          "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000028449607"
         ]
       ],
       "mots": "tfnb bio taxe fonciere commune exoneration parcelles",
       "article": "aide-tfnb-bio-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "Service Public confirme l’exonération locale sous délibération. L’échéance de déclaration avant le 1er janvier et les justificatifs sont à examiner avec les impôts pour les parcelles concernées.",
+      "revue": "2026-12-15"
     },
     {
       "id": "avenir-bio",
@@ -1438,9 +1947,12 @@
       ],
       "mots": "avenir bio collectif filiere transformation commercialisation",
       "article": "aide-avenir-bio-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "L’Agence BIO confirme la clôture de l’appel 2026 le 22 juin à midi. Le Fonds reste un dispositif collectif ; aucune réouverture 2027 n’est confirmée.",
+      "depot_limite": "2026-06-22",
+      "revue": "2026-12-15"
     },
     {
       "id": "agences-eau",
@@ -1475,9 +1987,11 @@
       ],
       "mots": "eau captage pollution effluents pesticides bassin sobriete",
       "article": "aide-agences-eau-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "Les programmes 2025–2030 sont confirmés. L’accès aux aides dépend du bassin, du territoire prioritaire et de l’appel ; l’appartenance à une région ne suffit pas à déterminer l’agence compétente.",
+      "revue": "2026-12-15"
     },
     {
       "id": "pse",
@@ -1508,9 +2022,11 @@
       ],
       "mots": "pse services environnementaux haies biodiversite carbone",
       "article": "aide-pse-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "Le ministère décrit la poursuite de l’expérimentation jusqu’en 2027. Les contrats et recrutements restent territoriaux ; aucune rémunération automatique à l’hectare n’est créée.",
+      "revue": "2026-12-15"
     },
     {
       "id": "haies",
@@ -1545,9 +2061,11 @@
       ],
       "mots": "haie pacte ecophyto phytosanitaire pesticide biodiversite robotique",
       "article": "aide-haies-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "La page ministérielle actualisée le 3 décembre présente comme fermés les guichets nationaux de plantation et gestion durable concernés. Les appels locaux et des agences de l’eau doivent être distingués.",
+      "revue": "2026-12-15"
     },
     {
       "id": "ademe-energie",
@@ -1578,9 +2096,11 @@
       ],
       "mots": "ademe chaleur froid energie biomasse solaire decarbonation audit",
       "article": "aide-ademe-energie-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "Le catalogue ADEME 2026 confirme les contrats chaleur et études sous conditions. Une installation au chai doit satisfaire les seuils techniques ; aucun financement automatique de l’électricité photovoltaïque n’est déduit d’une aide à la chaleur.",
+      "revue": "2026-12-15"
     },
     {
       "id": "conseil-rse-grand-est",
@@ -1591,7 +2111,7 @@
         "ges"
       ],
       "statut": "clos",
-      "calendrier": "Appel clos le 2 novembre 2026 ; aucune prolongation confirmée lors de la veille du 5 novembre.",
+      "calendrier": "Appel 2026 clos le 2 novembre. Prochain appel annoncé en 2027 ; dates et modalités non publiées dans la source consultée.",
       "financeur": "Région Grand Est + Union européenne / FEADER",
       "resume": "L’appel 2026 au conseil RSE des entreprises viti-vinicoles du Grand Est est clos. Le financement était demandé par les structures de conseil habilitées.",
       "beneficiaires": "Les entreprises de la filière ayant leur siège en Grand Est peuvent recevoir les conseils prévus dans le cadre de l’appel. Le prestataire doit respecter son habilitation et les conditions de dépôt. L’entreprise bénéficiaire du conseil et l’organisme qui reçoit l’aide n’ont pas le même rôle.",
@@ -1607,9 +2127,12 @@
       ],
       "mots": "grand est rse conseil champagne alsace lorraine",
       "article": "aide-conseil-rse-grand-est-viticulture.html",
-      "verifie": "2026-11-05",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-11-05"
+      "modifie": "2026-12-15",
+      "revue_note": "La Région confirme la clôture au 2 novembre 2026 et annonce un prochain appel en 2027 sans calendrier de dépôt. La fiche reste close.",
+      "depot_limite": "2026-11-02",
+      "revue": "2026-12-15"
     },
     {
       "id": "dephy-ferme",
@@ -1623,7 +2146,7 @@
       "calendrier": "Candidatures des structures au renouvellement DEPHY FERME jusqu’au 31 décembre 2026 ; période du réseau 2027–2031.",
       "financeur": "Écophyto — appel national au renouvellement DEPHY FERME, relais DRAAF",
       "resume": "Un accompagnement collectif et individuel pour réduire l’usage des produits phytopharmaceutiques. Le financement porte sur l’animation du réseau, pas sur une prime automatique au domaine.",
-      "beneficiaires": "Les organismes publics ou privés de développement agricole et rural peuvent porter une candidature. Les domaines rejoignent un groupe accompagné par un ingénieur réseau. La publication de la DRAAF Occitanie du 3 novembre décrit des collectifs de 15 à 20 exploitations et des priorités territoriales. Pour un groupe viticole, rapprochez-vous du porteur et du relais régional avant de considérer votre participation comme acquise.",
+      "beneficiaires": "Les structures de développement portent la candidature du groupe ; le domaine rejoint un collectif accompagné. La DRAAF Occitanie décrit des groupes de 15 à 20 exploitations et des priorités territoriales. Le domaine doit contacter le porteur pour connaître ses conditions de participation ; il ne dépose pas une demande individuelle de subvention à l’achat de matériel.",
       "soutien": "Selon la présentation officielle, l’aide couvre 75 % des dépenses admissibles de l’animation, avec plafonds : temps de l’ingénieur réseau dans la limite de 0,5 ETP, déplacements, démonstration, communication et frais de structure. Ce taux ne finance pas 75 % d’un achat de matériel par chaque exploitation ; lisez la notice de l’appel pour identifier le bénéficiaire et les coûts retenus.",
       "demarche": "L’échéance des candidatures est le 31 décembre 2026. Un domaine intéressé contacte un collectif ou sa DRAAF pour connaître le recrutement des exploitations. La structure porteuse prépare le dossier d’animation selon la notice. Les Pays de la Loire annoncent une publication des résultats en mars 2027 ; cette étape ne garantit pas à l’avance la sélection d’un groupe.",
       "vigilance": "Le programme demande une démarche de changement et de partage de références. Avant de rejoindre un groupe, précisez avec l’animateur les objectifs, les échanges de données et le temps nécessaire. Ne mélangez pas le dossier du porteur d’animation et les éventuelles aides propres au domaine. La participation à DEPHY ne dispense pas des règles applicables aux produits phytopharmaceutiques.",
@@ -1641,8 +2164,207 @@
       "mots": "dephy ferme collectif animation ecophyto phytos phyto ift 2027 2031",
       "article": "aide-dephy-ferme-viticulture.html",
       "publie": "2026-11-05",
-      "modifie": "2026-11-05",
-      "verifie": "2026-11-05"
+      "modifie": "2026-12-15",
+      "verifie": "2026-12-15",
+      "revue_note": "La DRAAF confirme l’échéance des candidatures des structures au 31 décembre 2026 et l’accompagnement en groupes. La date de publication du relais Occitanie est le 13 novembre, à distinguer du lancement national.",
+      "depot_limite": "2026-12-31",
+      "revue": "2026-12-15"
+    },
+    {
+      "id": "pndv-2027",
+      "titre": "Durabilité du vignoble : appel CASDAR PNDV 2027",
+      "etape": "transition",
+      "type": "subvention",
+      "territoire": [
+        "fr"
+      ],
+      "statut": "avenir",
+      "calendrier": "Ouverture annoncée le 21 décembre 2026 ; clôture le 16 avril 2027 à minuit, heure de Paris. Pas encore ouvert au 15 décembre.",
+      "financeur": "FranceAgriMer / CASDAR et CNIV",
+      "resume": "Un appel de recherche et développement sur la durabilité du vignoble, avec partenariat de terrain ; pas une prime générale de modernisation.",
+      "beneficiaires": "Organismes de recherche, instituts, structures de développement et opérateurs économiques peuvent participer selon leur rôle. Un domaine doit vérifier sa qualité de partenaire et les dépenses retenues.",
+      "soutien": "L’appel porte sur les stratégies de performance durable, le carbone et les pratiques viticoles, ainsi que le matériel végétal. Les projets durent de 12 à 42 mois ; l’aide maximale par projet est de 300 000 €, avec taux propres à chaque catégorie de partenaire.",
+      "demarche": "Avant l’ouverture, définir la question, les partenaires, le protocole et le budget. Le chef de projet consulte les annexes, recueille les engagements et dépose la proposition dans la période annoncée.",
+      "vigilance": "Le plafond d’un projet ne constitue pas un montant attribué à chaque exploitation. L’implication dans un essai ne rend pas tous les investissements habituels du domaine admissibles.",
+      "exemple": "Un groupe travaillant sur la réussite des plantations peut inventorier ses observations et les questions à tester avec un institut. Identifier ce que le projet doit mesurer avant d’établir son budget.",
+      "sources": [
+        [
+          "FranceAgriMer / CASDAR et CNIV — présentation et documents officiels",
+          "https://www.franceagrimer.fr/aides/casdar-appel-projet-du-plan-national-durabilite-du-vignoble-2027"
+        ]
+      ],
+      "mots": "pndv recherche innovation durabilite carbone plants casdar 2027",
+      "article": "aide-pndv-2027-viticulture.html",
+      "revue_note": "Nouvelle fiche issue de la revue du 15 décembre 2026 ; bénéficiaire, territoire et situation du dispositif distingués des conditions individuelles du projet.",
+      "depot_limite": "2027-04-16",
+      "depot_ouverture": "2026-12-21",
+      "publie": "2026-12-15",
+      "modifie": "2026-12-15",
+      "verifie": "2026-12-15",
+      "revue": "2026-12-15"
+    },
+    {
+      "id": "casdar-coinnovations",
+      "titre": "CASDAR Co-Innovations 2027 : projets avec les agriculteurs",
+      "etape": "transition",
+      "type": "subvention",
+      "territoire": [
+        "fr"
+      ],
+      "statut": "ouvert",
+      "calendrier": "Dépôt du 21 septembre 2026 au 15 janvier 2027 à minuit, heure de Paris.",
+      "financeur": "FranceAgriMer / CASDAR",
+      "resume": "Co-construire et mettre en pratique des innovations avec des collectifs d’agriculteurs dans un partenariat national ou interrégional.",
+      "beneficiaires": "Plusieurs partenaires complémentaires sont nécessaires, avec au moins un groupement formalisé d’agriculteurs : GIEE, DEPHY, ODG ou autre collectif admissible. Les projets limités à une seule région sont exclus de cet appel.",
+      "soutien": "L’appel finance des projets d’innovation technique, économique, organisationnelle ou sociale. Le budget, les coûts admissibles et les taux dépendent du rôle des partenaires et des règles CASDAR.",
+      "demarche": "Choisir un chef de file, expliciter les usages testés, la contribution du collectif et les tâches de chaque partenaire ; préparer ensuite les pièces de la candidature avant la date limite.",
+      "vigilance": "Le domaine ne demande pas une aide à son seul équipement au titre de cet appel. La portée du projet et l’implication des utilisateurs doivent être démontrées.",
+      "exemple": "Un ODG souhaitant tester une méthode de circulation des données peut préciser les usages communs à plusieurs bassins et les acteurs nécessaires, avant d’envisager un partenariat de recherche.",
+      "sources": [
+        [
+          "FranceAgriMer / CASDAR — présentation et documents officiels",
+          "https://www.franceagrimer.fr/aides/casdar-appel-projets-co-innovations-2027"
+        ]
+      ],
+      "mots": "casdar innovation collectif odg giee recherche interregional",
+      "article": "aide-casdar-coinnovations-viticulture.html",
+      "revue_note": "Nouvelle fiche issue de la revue du 15 décembre 2026 ; bénéficiaire, territoire et situation du dispositif distingués des conditions individuelles du projet.",
+      "depot_limite": "2027-01-15",
+      "publie": "2026-12-15",
+      "modifie": "2026-12-15",
+      "verifie": "2026-12-15",
+      "revue": "2026-12-15"
+    },
+    {
+      "id": "casdar-demultiplication",
+      "titre": "CASDAR Démultiplication 2027 : conseil et transfert de pratiques",
+      "etape": "transition",
+      "type": "subvention",
+      "territoire": [
+        "fr"
+      ],
+      "statut": "ouvert",
+      "calendrier": "Dépôt du 21 septembre 2026 au 15 janvier 2027 à minuit, heure de Paris.",
+      "financeur": "FranceAgriMer / CASDAR",
+      "resume": "Déployer des méthodes de conseil, des démonstrations et des échanges de pratiques par un partenariat de développement agricole.",
+      "beneficiaires": "Les organismes de recherche, instituts, structures de développement, chambres, groupements professionnels et établissements d’enseignement relèvent des catégories décrites. Le domaine peut participer aux actions ; il n’est pas automatiquement porteur financé.",
+      "soutien": "Les projets de 12 à 42 mois visent le transfert de solutions disponibles et l’accompagnement des agriculteurs. L’appel fixe un minimum de dépenses de 50 000 € par projet et un concours maximal de 500 000 € pour l’ensemble du projet.",
+      "demarche": "Décrire la solution à transférer, les publics et le parcours de conseil, puis organiser les tâches et le suivi des résultats avec les partenaires. Le chef de file rassemble le dossier selon la notice.",
+      "vigilance": "Ce dispositif de diffusion se distingue de la production d’innovations de Co-Innovations. Une enveloppe de projet ne représente ni un forfait par domaine ni le financement de tout achat de matériel.",
+      "exemple": "Un réseau viticole peut partir d’une méthode déjà éprouvée de suivi des interventions et définir des démonstrations et une évaluation d’usage avec les exploitations participantes.",
+      "sources": [
+        [
+          "FranceAgriMer / CASDAR — présentation et documents officiels",
+          "https://www.franceagrimer.fr/aides/casdar-appel-projets-demultiplication-2027"
+        ]
+      ],
+      "mots": "casdar transfert conseil formation demonstration collectif",
+      "article": "aide-casdar-demultiplication-viticulture.html",
+      "revue_note": "Nouvelle fiche issue de la revue du 15 décembre 2026 ; bénéficiaire, territoire et situation du dispositif distingués des conditions individuelles du projet.",
+      "depot_limite": "2027-01-15",
+      "publie": "2026-12-15",
+      "modifie": "2026-12-15",
+      "verifie": "2026-12-15",
+      "revue": "2026-12-15"
+    },
+    {
+      "id": "pam-filieres",
+      "titre": "Plan Agriculture Méditerranée : structuration de filières 2026",
+      "etape": "transition",
+      "type": "subvention",
+      "territoire": [
+        "ara",
+        "naq",
+        "occ",
+        "sud",
+        "cor"
+      ],
+      "statut": "ouvert",
+      "calendrier": "Troisième relève annoncée le 18 décembre 2026 à 14 h, heure de Paris. Seulement dans les départements et démarches AARC admissibles.",
+      "financeur": "FranceAgriMer / Plan Agriculture Méditerranée",
+      "resume": "Un soutien à des projets collectifs de transformation et d’organisation des filières dans des territoires labellisés, avec exclusion des exploitations comme bénéficiaires financés.",
+      "beneficiaires": "Le projet s’inscrit dans une aire agricole de résilience climatique labellisée. Les coopératives, entreprises et structures de filière peuvent porter le projet ; les exploitations agricoles sont exclues de l’aide directe mais peuvent être partenaires non financés.",
+      "soutien": "Les dépenses matérielles et immatérielles concernent prioritairement l’aval : transformation, logistique et organisation économique. Le total présenté doit dépasser 100 000 € ; les dépenses de production agricole et d’expérimentation ne sont pas couvertes.",
+      "demarche": "Vérifier la labellisation AARC, le département concerné et le rôle de chaque partenaire. Le chef de file dépose le dossier sur le téléservice avant la relève applicable.",
+      "vigilance": "Les cinq régions ne sont pas éligibles dans leur totalité : seuls 18 départements sont cités. Le bandeau ministériel général de fin décembre ne remplace pas l’échéance précise de FranceAgriMer au 18 décembre à 14 h.",
+      "exemple": "Pour un projet partagé de valorisation des vins, décrire les flux, les débouchés et l’organisation avant de chercher les dépenses admissibles de la structure porteuse.",
+      "sources": [
+        [
+          "FranceAgriMer / Plan Agriculture Méditerranée — présentation et documents officiels",
+          "https://www.franceagrimer.fr/aides/appel-projets-structuration-de-filieres-aap-pam-2026"
+        ]
+      ],
+      "mots": "pam mediterranee aarc collectif adaptation filiere transformation",
+      "article": "aide-pam-filieres-viticulture.html",
+      "revue_note": "Nouvelle fiche issue de la revue du 15 décembre 2026 ; bénéficiaire, territoire et situation du dispositif distingués des conditions individuelles du projet.",
+      "territoire_libelle": "18 d?partements seulement : Alpes-de-Haute-Provence, Alpes-Maritimes, Ard?che, Aude, Bouches-du-Rh?ne, Corse-du-Sud, Dr?me, Gard, Haute-Corse, Haute-Garonne, Gers, H?rault, Lot-et-Garonne, Pyr?n?es-Orientales, Tarn, Tarn-et-Garonne, Var et Vaucluse.",
+      "depot_limite": "2026-12-18",
+      "publie": "2026-12-15",
+      "modifie": "2026-12-15",
+      "verifie": "2026-12-15",
+      "revue": "2026-12-15"
+    },
+    {
+      "id": "cap-viticulture-centre",
+      "titre": "Centre-Val de Loire : CAP filière Viticulture",
+      "etape": "transition",
+      "type": "conseil",
+      "territoire": [
+        "cvl"
+      ],
+      "statut": "local",
+      "calendrier": "CAP quatrième génération adopté pour la période du 16 juin 2023 au 15 juin 2027. Conditions de chaque action et accès à vérifier auprès de la filière.",
+      "financeur": "Région Centre-Val de Loire / CAP filière Viticulture",
+      "resume": "Un programme régional d’actions de filière à consulter pour les projets viticoles ; sa durée ne vaut pas ouverture permanente de toutes les aides.",
+      "beneficiaires": "Les bénéficiaires dépendent des actions du CAP : structures de filière, collectifs ou exploitations selon la mesure. L’appartenance à la viticulture régionale ne rend pas chaque volet accessible individuellement.",
+      "soutien": "Le programme organise des interventions pour la filière. Les documents du CAP et la structure animatrice permettent d’identifier la nature du soutien et son porteur, avant de chercher un taux ou un montant.",
+      "demarche": "Décrire le projet et contacter le relais CAP viticulture. Demander l’action correspondante, les conditions, le financeur et les pièces ; rechercher un autre dispositif pour une dépense hors programme.",
+      "vigilance": "Ne pas présenter l’enveloppe globale du contrat comme une somme disponible pour chaque domaine. La fin du CAP en juin 2027 ne confirme ni reconduction ni délai unique de candidature.",
+      "exemple": "Un collectif peut préparer une question de transition ou de développement de la filière et préciser ce qu’il attend d’un accompagnement, avant d’examiner son inscription dans une action.",
+      "sources": [
+        [
+          "Région Centre-Val de Loire / CAP filière Viticulture — présentation et documents officiels",
+          "https://www.centre-valdeloire.fr/le-guide-des-aides-de-la-region-centre-val-de-loire/viticulture"
+        ]
+      ],
+      "mots": "centre val loire cap viticulture filiere conseil transition",
+      "article": "aide-cap-viticulture-centre-viticulture.html",
+      "revue_note": "Nouvelle fiche issue de la revue du 15 décembre 2026 ; bénéficiaire, territoire et situation du dispositif distingués des conditions individuelles du projet.",
+      "publie": "2026-12-15",
+      "modifie": "2026-12-15",
+      "verifie": "2026-12-15",
+      "revue": "2026-12-15"
+    },
+    {
+      "id": "cee-energie",
+      "titre": "Certificats d’économies d’énergie : travaux au vignoble et au chai",
+      "etape": "transition",
+      "type": "prime",
+      "territoire": [
+        "fr"
+      ],
+      "statut": "permanent",
+      "calendrier": "Vérifier la fiche et sa version à la date d’engagement, ainsi que l’offre de l’opérateur avant de signer les travaux.",
+      "financeur": "Ministère de la Transition écologique / opérateurs CEE",
+      "resume": "Un mécanisme de financement d’économies d’énergie, à distinguer d’une subvention publique à taux fixe.",
+      "beneficiaires": "Le bénéficiaire et l’opération doivent satisfaire la fiche d’opération applicable : agriculture, industrie ou autre secteur pertinent pour l’installation réelle.",
+      "soutien": "Les fiches officielles définissent les exigences et le volume d’économies en kWh cumac. Le montant en euros dépend de l’offre de l’opérateur, des caractéristiques du chantier et des règles de cumul ; il n’est pas fixé par la seule présence de la fiche au catalogue.",
+      "demarche": "Identifier l’opération et vérifier la fiche en vigueur, puis obtenir les conditions écrites de l’opérateur et la chronologie nécessaire avant d’engager les travaux. Archiver les devis, attestations et preuves.",
+      "vigilance": "Le catalogue ministériel a été actualisé le 14 décembre 2026. Une ancienne fiche peut avoir été modifiée ou supprimée ; aucun équipement n’est promis financé sans vérifier les critères techniques et le rôle incitatif préalable.",
+      "exemple": "Pour un projet au chai, inventorier les équipements et consommations, identifier la solution technique puis comparer les offres sur le même périmètre et avec le même reste à charge.",
+      "sources": [
+        [
+          "Ministère de la Transition écologique / opérateurs CEE — présentation et documents officiels",
+          "https://www.ecologie.gouv.fr/politiques-publiques/operations-standardisees-deconomies-denergie"
+        ]
+      ],
+      "mots": "cee energie froid chaleur economies energie chai",
+      "article": "aide-cee-energie-viticulture.html",
+      "revue_note": "Nouvelle fiche issue de la revue du 15 décembre 2026 ; bénéficiaire, territoire et situation du dispositif distingués des conditions individuelles du projet.",
+      "publie": "2026-12-15",
+      "modifie": "2026-12-15",
+      "verifie": "2026-12-15",
+      "revue": "2026-12-15"
     },
     {
       "id": "assurance-recolte",
@@ -1673,9 +2395,11 @@
       ],
       "mots": "mrc assurance recolte gel grele secheresse prime 70",
       "article": "aide-assurance-recolte-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "Le ministère confirme le financement d’une part de la prime sous conditions de couverture. Préparer avec l’assureur les échéances du contrat et la prochaine déclaration PAC ; ne pas confondre prime aidée et indemnité de sinistre.",
+      "revue": "2026-12-15"
     },
     {
       "id": "isn",
@@ -1686,15 +2410,19 @@
         "metropole"
       ],
       "statut": "local",
-      "calendrier": "Deux-Sèvres : dépôt terminé le 20 novembre 2026. Indre : dépôt annoncé du 27 octobre au 27 novembre pour les productions reconnues, à confirmer auprès de la DDT.",
+      "calendrier": "Exemple Deux-Sèvres : dépôt prolongé au 4 décembre 2026 inclus, désormais clos. Autres départements : consulter la reconnaissance, les productions et l’échéance locales.",
       "financeur": "État / solidarité nationale",
       "resume": "Le dernier étage de couverture des pertes climatiques, distinct des anciennes calamités pour les récoltes assurables.",
       "beneficiaires": "Le risque, la culture et le niveau de perte doivent entrer dans les conditions légales. Pour la viticulture, le déclenchement de l’étage de solidarité intervient au-delà du seuil prévu pour cette production. Les démarches diffèrent selon l’assurance et l’interlocuteur de l’exploitation.",
       "soutien": "Le seuil de pertes viticoles de cet étage est de 50 %. Pour les non-assurés, le taux de prise en charge est réduit selon les campagnes : la FAQ ministérielle indique 28 % en 2026. Ce pourcentage s’applique à la part de perte relevant de cet étage, pas à toute la récolte perdue.",
-      "demarche": "Vérifiez le sinistre, les productions et communes reconnus, puis le canal de dépôt indiqué par la DDT. Dans les Deux-Sèvres, la publication du 30 octobre inclut la viticulture dans le dispositif sécheresse et températures élevées, avec dépôt jusqu’au 20 novembre 2026. Dans l’Indre, l’annonce de campagne indiquait un dépôt du 27 octobre au 27 novembre et citait les raisins de cuve Reuilly et Chateaumeillant. Confirmez ces conditions auprès de la DDT avant le dépôt. Utilisez la notice locale adaptée à votre situation d’assurance.",
+      "demarche": "Pour une nouvelle demande, vérifier auprès de la DDT(M) du siège la reconnaissance de l’aléa, les communes, les productions et les dates. Le guichet des Deux-Sèvres cité ici est clos depuis le 4 décembre 2026 inclus. Une reconnaissance dans un autre département n’étend pas automatiquement la demande au vôtre.",
       "vigilance": "Une reconnaissance départementale ne vaut pas indemnisation de toute perte ni extension aux départements voisins. Faites confirmer les seuils, références de rendement, productions, assurance et justificatifs de votre dossier. L’ISN, le fonds de réarmement agricole, l’assurance et le dégrèvement fiscal sont des mécanismes distincts ; les cumuls éventuels se vérifient auprès de l’instructeur.",
       "exemple": "Après un gel important, suivez dans un même dossier constatations, déclarations, volume final et échanges avec l’assureur ou l’administration. Séparez les pertes de récolte des dégâts aux équipements : ils ne relèvent pas nécessairement du même mécanisme.",
       "sources": [
+        [
+          "Préfecture des Deux-Sèvres — prolongation ISN au 4 décembre 2026",
+          "https://www.deux-sevres.gouv.fr/Actions-de-l-Etat/Agriculture-foret-et-developpement-rural/Aides-conjoncturelles-et-calamites-agricoles/ISN-date-prolongee-des-depots-de-vos-demandes"
+        ],
         [
           "Deux-Sèvres — sécheresse/canicules 2026, actualisation du 30 octobre et échéance du 20 novembre",
           "https://www.deux-sevres.gouv.fr/Actions-de-l-Etat/Agriculture-foret-et-developpement-rural/Aides-conjoncturelles-et-calamites-agricoles/ISN-depots-de-vos-demandes-du-12-octobre-au-20-novembre-2026"
@@ -1710,9 +2438,11 @@
       ],
       "mots": "isn fngra calamites gel grele secheresse non assure",
       "article": "aide-isn-viticulture.html",
-      "verifie": "2026-11-05",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-11-05"
+      "modifie": "2026-12-15",
+      "revue_note": "Les Deux-Sèvres ont prolongé leur guichet 2026 jusqu’au 4 décembre inclus ; il est désormais clos. L’ancien exemple de l’Indre ne permet pas de confirmer une fenêtre actuelle. D’autres départements ont leurs propres reconnaissances.",
+      "revue": "2026-12-15"
     },
     {
       "id": "prets-consolidation",
@@ -1743,9 +2473,12 @@
       ],
       "mots": "gretea pret garanti bpi consolidation tresorerie restructuration dette",
       "article": "aide-prets-consolidation-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "FranceAgriMer confirme deux dates distinctes : décaissement des prêts concernés jusqu’au 31 décembre 2026 et dépôt de la prise en charge de commission jusqu’au 26 février 2027. Le capital reste à rembourser.",
+      "depot_limite": "2027-02-26",
+      "revue": "2026-12-15"
     },
     {
       "id": "msa-difficultes",
@@ -1780,9 +2513,11 @@
       ],
       "mots": "msa pec cotisations report echeancier dette sociale",
       "article": "aide-msa-difficultes-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "La MSA conserve les demandes d’échéancier et de prise en charge sous examen individuel. La baisse de cotisations n’est pas assimilée à une exonération générale ou à un droit acquis.",
+      "revue": "2026-12-15"
     },
     {
       "id": "audit-global",
@@ -1817,9 +2552,11 @@
       ],
       "mots": "audit global diagnostic difficulte dettes ddt",
       "article": "aide-audit-global-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "Le formulaire Cerfa 15907*04 et les relais administratifs sont disponibles. La demande et l’accord de l’instructeur précèdent l’audit ; l’aide n’est pas un remboursement de toute prestation commandée librement.",
+      "revue": "2026-12-15"
     },
     {
       "id": "area",
@@ -1854,9 +2591,11 @@
       ],
       "mots": "area relance redressement restructuration difficulte",
       "article": "aide-area-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "Les services de l’État conservent AREA dans l’accompagnement des exploitations en difficulté. Le diagnostic, la viabilité et l’instruction locale restent déterminants ; aucun montant individuel n’est annoncé.",
+      "revue": "2026-12-15"
     },
     {
       "id": "fmse",
@@ -1867,7 +2606,7 @@
         "fr"
       ],
       "statut": "local",
-      "calendrier": "Programmes ciblés et périodes d’indemnisation ; vérifier le programme effectivement ouvert.",
+      "calendrier": "Programme, sinistre et période à confirmer directement auprès du FMSE ; aucune ouverture viticole actuelle confirmée par cette revue.",
       "financeur": "Fonds mutualisé FMSE ; concours publics selon programme agréé",
       "resume": "Un soutien pour certains événements sanitaires admissibles. L’adhésion et le respect des obligations sanitaires restent déterminants.",
       "beneficiaires": "Les exploitations doivent respecter le cahier des charges de la section et les conditions du programme concerné, dont les contributions requises. La flavescence dorée et d’autres situations sanitaires répondent à des règles propres. Un arrachage sanitaire ne crée pas automatiquement un droit à indemnisation.",
@@ -1893,7 +2632,10 @@
       "article": "aide-fmse-viticulture.html",
       "verifie": "2026-10-28",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "Les règles générales du FMSE sont consultables, mais aucun programme viticole actuellement ouvert n’a pu être confirmé dans le tableau dynamique. Contacter le FMSE sur le sinistre précis avant d’envisager une demande.",
+      "controle_partiel": true,
+      "revue": "2026-12-15"
     },
     {
       "id": "tfnb-sinistre",
@@ -1924,9 +2666,11 @@
       ],
       "mots": "tfnb perte recolte gel grele calamite taxe fonciere",
       "article": "aide-tfnb-sinistre-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "Service Public et Bercy rappellent les dégrèvements pour perte de récolte. Le report exceptionnel de paiement 2026 au 15 novembre est passé et ne vaut pas nouvelle exonération.",
+      "revue": "2026-12-15"
     },
     {
       "id": "urgence-jeunes-viti",
@@ -1937,7 +2681,7 @@
         "fr"
       ],
       "statut": "local",
-      "calendrier": "Mesure exceptionnelle 2026 ; fenêtre départementale à vérifier, aucune ouverture nationale continue présumée.",
+      "calendrier": "Fonds exceptionnel 2026 : fenêtre départementale actuelle non confirmée. Demander à la DDT(M) ; aucune reconduction automatique en 2027.",
       "financeur": "État — préfectures et services agricoles",
       "resume": "Une mesure ciblée sur certains jeunes installés et pertes d’activité, dont le calendrier dépend du guichet annoncé localement.",
       "beneficiaires": "La présentation officielle vise notamment des exploitants installés entre 2020 et 2024, âgés de quarante ans au plus à l’installation, à titre principal, et répondant aux critères de pertes prévus. Les conditions exactes et pièces sont celles du guichet départemental.",
@@ -1959,24 +2703,27 @@
       "article": "aide-urgence-jeunes-viti-viticulture.html",
       "verifie": "2026-10-28",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "La page DRAAF de mars décrit un fonds exceptionnel destiné à certains installés 2020–2024. Sans confirmation départementale actuelle, il ne peut pas être présenté comme encore ouvert ni reconduit en 2027.",
+      "controle_partiel": true,
+      "revue": "2026-12-15"
     },
     {
       "id": "distillation-crise",
-      "titre": "Distillation de crise 2026 : dossiers engagés et suivi",
+      "titre": "Distillation de crise : troisième période de dépôt 2026–2027",
       "etape": "risques",
       "type": "subvention",
       "territoire": [
         "fr"
       ],
-      "statut": "clos",
-      "calendrier": "Nouveaux engagements clos le 30 juin 2026 à midi ; suites selon contrats et décision modifiée le 8 octobre.",
+      "statut": "ouvert",
+      "calendrier": "Troisième période : du 1er décembre 2026 à midi au 13 janvier 2027 à midi, heure de Paris ; validation des distillateurs jusqu’au 27 janvier à midi.",
       "financeur": "État — FranceAgriMer",
-      "resume": "Une mesure exceptionnelle sur des vins admissibles et des engagements validés. Aucune nouvelle livraison librement aidée ne doit être promise.",
-      "beneficiaires": "Le dispositif vise les opérateurs et distillateurs répondant aux conditions de la décision, pour les catégories et stocks de vins concernés. Les vins rouges et rosés, les références de stock et les contrats sont encadrés. La décision actuelle et le dossier accepté déterminent le périmètre réel.",
-      "soutien": "Le soutien des opérateurs et celui des distillateurs constituent des composantes distinctes. Le simple dépôt d’un engagement ne remplace pas le contrat admissible ni la preuve d’exécution. Les volumes et paiements sont contrôlés selon la décision et ses modifications.",
-      "demarche": "Si vous êtes engagé, rapprochez contrat, volumes, justificatifs et calendrier actualisé avec le distillateur et FranceAgriMer. Consultez la décision modificative du 8 octobre 2026 avant de reprendre une date de livraison ou de paiement figurant dans un article ancien.",
-      "vigilance": "La date de suivi administratif d’un dossier n’est pas une réouverture des engagements. Ne livrez pas un lot en supposant qu’il sera pris en charge rétroactivement. Distinguez aussi cette mesure exceptionnelle du soutien régulier à la distillation des sous-produits viniques.",
+      "resume": "Une troisième période permet de déposer un engagement de vins rouges ou rosés. La notification du contrat reste conditionnée au cadre européen ; le dépôt seul ne crée pas de droit à l’aide.",
+      "beneficiaires": "Viticulteurs, caves coopératives, organisations de producteurs et négociants peuvent déposer un engagement dans les conditions de la troisième période, même sans participation aux précédentes. Les volumes reposent sur le stock déclaré au 31 juillet 2025, diminué des volumes déjà contractualisés.",
+      "soutien": "La décision INTV-GPASV-2026-077 encadre cette troisième période. Un engagement porte sur au moins 30 hl de vins rouges ou rosés en vrac, d’au moins 11 % vol à l’entrée en distillerie ; un stabilisateur national peut s’appliquer. Le dépôt ne garantit aucun montant.",
+      "demarche": "Contacter d’abord le distillateur puis déposer l’engagement sur le PAD avant le 13 janvier 2027 à midi, heure de Paris. La validation du distillateur est prévue au plus tard le 27 janvier à midi. Conserver le contrat notifié et les justificatifs des volumes.",
+      "vigilance": "FranceAgriMer subordonne la notification des contrats à l’entrée en vigueur du règlement européen modificatif. Aucune livraison ne peut commencer avant cette notification. La troisième période ne doit pas être confondue avec la distillation ordinaire des sous-produits.",
       "exemple": "Dans le suivi du domaine, identifiez les lots concernés, les sorties de stock et le produit attendu. Comparez les encaissements réellement notifiés avec le besoin de financement ; une sortie de volume peut réduire le stock sans combler immédiatement toute la trésorerie manquante.",
       "sources": [
         [
@@ -1990,9 +2737,12 @@
       ],
       "mots": "distillation crise rouge rose stock engagement 2026",
       "article": "aide-distillation-crise-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "FranceAgriMer a annoncé une troisième période : le statut clos et les anciennes seules échéances de juin ont été remplacés. L’incertitude réglementaire est conservée explicitement.",
+      "depot_limite": "2027-01-13",
+      "revue": "2026-12-15"
     },
     {
       "id": "dep",
@@ -2023,9 +2773,11 @@
       ],
       "mots": "dep epargne precaution fiscalite stock lissage revenu",
       "article": "aide-dep-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "Les deux BOFiP d’août 2026 restent les références courantes de constitution et d’utilisation de la DEP. Il s’agit d’une déduction et d’une épargne, pas d’une subvention ; les cas d’utilisation et réintégration restent à examiner avec le comptable.",
+      "revue": "2026-12-15"
     },
     {
       "id": "rearmement-casi",
@@ -2039,12 +2791,12 @@
       ],
       "statut": "local",
       "territoire_libelle": "Exemples vérifiés : Île-de-France, Meurthe-et-Moselle et Gard ; ailleurs, consulter la DDT(M).",
-      "calendrier": "Exemples vérifiés : Île-de-France, 6 novembre 2026 à midi ; Meurthe-et-Moselle et Gard, 10 novembre inclus. Conditions propres à chaque territoire.",
+      "calendrier": "Île-de-France : échéance du 6 novembre 2026 passée. Meurthe-et-Moselle : page actualisée le 2 décembre sans nouvelle date limite explicite ; confirmation DDT nécessaire. Gard : ancien délai du 10 novembre passé.",
       "financeur": "État — fonds de réarmement agricole / plan CASI, instruction territoriale",
       "resume": "Des guichets locaux soutiennent les trésoreries touchées par la sécheresse et les canicules. Les montants, critères et dates diffèrent selon le département.",
-      "beneficiaires": "Les exploitations fragilisées doivent respecter le cadre local, leur statut agricole et les règles de minimis. En Meurthe-et-Moselle, la phase ouverte du 2 au 10 novembre inclut des viticulteurs ayant au moins 30 % de perte de rendement en 2026 par rapport à leur moyenne olympique sur cinq ans. Dans le Gard, le communiqué du 30 octobre élargit les bénéficiaires : la priorité viticole compare notamment la récolte 2026 à celle de 2023, avec justification par un tiers. Ces références ne sont pas interchangeables.",
+      "beneficiaires": "Les conditions sont d?partementales. La page de Meurthe-et-Moselle actualis?e le 2 d?cembre vise notamment les exploitants ? titre principal et certaines soci?t?s, avec crit?res d?installation ou de pertes viticoles. La r?f?rence de rendement y est une moyenne olympique quinquennale ; les anciens crit?res du Gard comparaient d?autres campagnes. Aucune fen?tre actuelle n?est confirm?e par cette seule description.",
       "soutien": "La Meurthe-et-Moselle annonce un forfait de 6 000 €, soumis à sélection et crédits ; il n’est pas doublé si le demandeur relève aussi de la catégorie nouvel installé. En Île-de-France, les exploitations spécialisées en difficulté, dont les viticulteurs répondant aux critères, peuvent relever du forfait de 4 300 €. Une même aide nationale ne signifie donc ni montant commun ni admission automatique.",
-      "demarche": "Consultez la page officielle du territoire et sa notice avant d’ouvrir le formulaire. L’Île-de-France annonce une prolongation au 6 novembre à midi. Le bandeau du téléservice affiche aussi 23 h 59, mais son texte reprend midi : retenez l’échéance de midi par prudence et faites confirmer toute difficulté à la DDT. Meurthe-et-Moselle et Gard annoncent le 10 novembre. Préparez identité de l’exploitation, rendements et justificatifs des difficultés ; envoyez la demande uniquement sur le téléservice officiel.",
+      "demarche": "Contacter la DDT du département pour vérifier l’accès actuel et la notice. En Meurthe-et-Moselle, la page actualisée le 2 décembre décrit le guichet mais n’indique pas de nouvelle clôture explicite. En Île-de-France, l’échéance publiée du 6 novembre à midi est passée ; l’ancienne annonce du Gard au 10 novembre ne vaut pas ouverture actuelle.",
       "vigilance": "Les exemples de cette fiche ne couvrent pas toute la France. Une exploitation située ailleurs doit demander les règles à sa DDT(M), sans utiliser le formulaire d’un autre territoire. Le fonds de réarmement ne remplace pas une demande ISN ni un dossier d’assurance. Faites examiner les cumuls sur les mêmes pertes et les plafonds de minimis ; conservez les réponses et décisions de chaque instructeur.",
       "exemple": "Pour un domaine du Gard, commencez par rassembler les récoltes 2023 et 2026 et demander l’attestation prévue localement. Pour un domaine de Meurthe-et-Moselle, préparez la référence pluriannuelle demandée. Cette préparation évite de monter le dossier avec les critères d’un autre département ; elle ne préjuge pas du résultat.",
       "sources": [
@@ -2068,8 +2820,11 @@
       "mots": "casi canicule secheresse urgence tresorerie rearmement meurthe moselle gard ile de france",
       "article": "aide-rearmement-casi-viticulture.html",
       "publie": "2026-11-05",
-      "modifie": "2026-11-05",
-      "verifie": "2026-11-05"
+      "modifie": "2026-12-15",
+      "verifie": "2026-11-05",
+      "revue_note": "La page de Meurthe-et-Moselle a été actualisée le 2 décembre et ne permet pas de conserver l’ancien 10 novembre comme seule règle. L’absence de nouvelle date ne prouve pas que le guichet reçoit encore les demandes.",
+      "controle_partiel": true,
+      "revue": "2026-12-15"
     },
     {
       "id": "transmission-conseil",
@@ -2080,7 +2835,7 @@
         "fr"
       ],
       "statut": "local",
-      "calendrier": "Anticiper plusieurs années ; actions AITA locales en 2026, accueil renforcé annoncé pour 2027.",
+      "calendrier": "Préparer la transmission avec les relais locaux. Appel conseils 2026 cité en Sarthe clos ; transition vers France Services Agriculture annoncée au 1er janvier 2027.",
       "financeur": "État / AITA ; acteurs territoriaux selon prestation",
       "resume": "Des conseils et diagnostics peuvent aider le cédant à préparer le domaine et sa recherche de repreneur.",
       "beneficiaires": "Les actions de transmission financées varient selon la région et les prestataires habilités. Diagnostic d’exploitation, conseil stratégique et accompagnement ne suivent pas nécessairement le même public ni les mêmes conditions. Les règles liées à l’âge ou au départ doivent être lues dans l’action actuelle.",
@@ -2104,9 +2859,11 @@
       ],
       "mots": "transmission retraite cession cedi diagnostic dic aa",
       "article": "aide-transmission-conseil-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "Les relais MSA et AITA restent identifiés. Le passage annoncé à France Services Agriculture en janvier 2027 ne constitue pas une ouverture générale de tous les financements de transmission.",
+      "revue": "2026-12-15"
     },
     {
       "id": "fiscalite-transmission",
@@ -2141,9 +2898,11 @@
       ],
       "mots": "dutreil donation succession plus value retraite foncier transmission",
       "article": "aide-fiscalite-transmission-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "Les pages de la DGFiP distinguent toujours cession, départ en retraite et transmission à titre gratuit. La structure, les dates et les engagements doivent être examinés avant signature ; aucune réforme budgétaire 2027 non adoptée n’est anticipée.",
+      "revue": "2026-12-15"
     },
     {
       "id": "reorientation-naq",
@@ -2174,9 +2933,12 @@
       ],
       "mots": "nouvelle aquitaine reorientation diversification reconversion arrachage",
       "article": "aide-reorientation-naq-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "La Région maintient la date du 31 décembre 2026 pour les investissements de réorientation. L’aide n’est pas une prime générale à l’arrachage ni une reconduction 2027.",
+      "depot_limite": "2026-12-31",
+      "revue": "2026-12-15"
     },
     {
       "id": "arp",
@@ -2207,9 +2969,11 @@
       ],
       "mots": "arp reinsertion professionnelle cessation reconversion metier difficulte",
       "article": "aide-arp-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "Les relais DDT(M) conservent l’ARP parmi les soutiens à la réinsertion après difficultés. La cessation, les engagements et la situation individuelle sont à instruire, sans montant garanti.",
+      "revue": "2026-12-15"
     },
     {
       "id": "arrachage",
@@ -2220,18 +2984,22 @@
         "metropole"
       ],
       "statut": "paiement",
-      "calendrier": "PARCEL au plus tard le 1er février 2027 ; paiement unique avant le 1er mars 2027 à midi. AMI clos.",
+      "calendrier": "Dossiers déjà admis uniquement : déclaration PARCEL au plus tard le 30 avril 2027 ; demande de paiement unique jusqu’au 30 juin 2027 à midi.",
       "financeur": "État — FranceAgriMer",
       "resume": "4 000 €/ha éligible pour les bénéficiaires déjà acceptés, avec engagements durables. Aucun nouveau dossier libre au guichet de paiement.",
       "beneficiaires": "Seuls les opérateurs ayant participé à l’appel à manifestation d’intérêt et reçu une décision d’octroi peuvent déposer le paiement. Les surfaces, le CVI, le SIRET et l’exécution doivent correspondre au dossier. L’AMI est clos et la demande d’aide ne peut pas être modifiée librement.",
       "soutien": "La décision fixe un forfait de 4 000 € par hectare éligible effectivement arraché, dans la limite des surfaces notifiées. L’arrachage aidé ne génère pas d’autorisation de replantation ; le demandeur ne peut pas demander de plantations nouvelles pendant les dix campagnes suivant celle de l’arrachage. Ce choix engage donc bien au-delà de la trésorerie immédiate.",
-      "demarche": "Rapprochez décision, parcelles CVI et travaux réalisés. Déclarez dans PARCEL avec le code spécifique « arrachage aidé 2026-2027 » au plus tard le 1er février 2027. Après l’ensemble des arrachages et déclarations, validez la demande unique de paiement avant le 1er mars 2027 à midi et conservez l’accusé.",
-      "vigilance": "Les arracheurs totaux et partiels n’ont pas les mêmes seuils de réalisation ; des sanctions existent si les engagements ne sont pas tenus. Une demande seulement initialisée n’est pas déposée. Les modifications CVI après le dépôt peuvent ne pas être prises en compte : vérifiez le rapprochement avant validation.",
+      "demarche": "Pour un dossier ayant reçu une décision d’octroi, déclarer les arrachages dans PARCEL avec le code spécifique au plus tard le 30 avril 2027. Une fois tous les arrachages et déclarations achevés, déposer la demande de paiement unique sur le PAD avant le 30 juin 2027 à midi. Conserver les preuves et vérifier les engagements de la décision.",
+      "vigilance": "La décision INTV-GPASV-2026-85 reporte les anciennes échéances du 1er février et du 1er mars. Ce report concerne uniquement les dossiers déjà admis ; il ne rouvre pas l’appel à manifestation d’intérêt. Les obligations de réalisation et les sanctions restent celles de la décision applicable.",
       "exemple": "Le montant doit être confronté aux coûts des travaux, aux dettes et à la perte de capacité de production. Pour une réorientation, construisez un plan indépendant pour la nouvelle activité et vérifiez ses financements ; la prime ne garantit ni l’accès à une autre aide ni le revenu futur.",
       "sources": [
         [
-          "FranceAgriMer — paiement et échéances 2026–2027",
+          "FranceAgriMer — arrachage 2026, report des échéances",
           "https://www.franceagrimer.fr/aides/aide-nationale-larrachage-definitif-de-vignes-2026"
+        ],
+        [
+          "Bulletin officiel — décision du 9 décembre 2026 INTV-GPASV-2026-85",
+          "https://info.agriculture.gouv.fr/boagri/document_administratif-a7c27339-d5ad-49a6-a946-f1d56796c31d"
         ],
         [
           "FranceAgriMer — décision INTV-GPASV-2026-47, montant, engagements et sanctions",
@@ -2240,9 +3008,11 @@
       ],
       "mots": "arrachage definitif 4000 hectare parcel cvi paiement sortie vigne",
       "article": "aide-arrachage-viticulture.html",
-      "verifie": "2026-10-28",
+      "verifie": "2026-12-15",
       "publie": "2026-10-28",
-      "modifie": "2026-10-29"
+      "modifie": "2026-12-15",
+      "revue_note": "Le report publié le 10 décembre remplace les anciennes échéances PARCEL et de paiement. La fiche reste réservée au paiement des dossiers acceptés.",
+      "revue": "2026-12-15"
     }
   ]
 }

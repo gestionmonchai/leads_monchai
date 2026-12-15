@@ -14,7 +14,9 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
 parser.add_argument('--sortie', type=Path, required=True)
-OUT = parser.parse_args().sortie.resolve()
+parser.add_argument('--catalogue-seul', action='store_true', help='Recette du catalogue ; la campagne promotionnelle historique est hors périmètre.')
+args = parser.parse_args()
+OUT = args.sortie.resolve()
 OUT.mkdir(parents=True, exist_ok=True)
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -32,7 +34,7 @@ try:
     ctx = browser.new_context(viewport={'width':width, 'height':height}, java_script_enabled=js)
     ctx.route('**/*', lambda r: r.continue_() if r.request.url.startswith(BASE) else r.abort())
     if consent:
-      ctx.add_init_script("localStorage.setItem('monchai_cookie_consent',JSON.stringify({audience:false,tiers:false,ts:Date.now(),version:'2026-10-29-ga4'}));")
+      ctx.add_init_script("localStorage.setItem('monchai_cookie_consent',JSON.stringify({audience:false,tiers:false,ts:Date.now(),version:'2026-11-24-gtm'}));")
     if not storage:
       ctx.add_init_script("Object.defineProperty(window,'sessionStorage',{get(){throw new DOMException('Blocked','SecurityError')}});")
     p = ctx.new_page()
@@ -47,7 +49,9 @@ try:
 
   ctx,p = new()
   total = visible(p).count()
-  assert total == 64
+  catalogue = json.loads((ROOT/'outils/aides/catalogue.json').read_text(encoding='utf-8'))['fiches']
+  assert total == len(catalogue)
+  assert set(visible(p).evaluate_all("xs=>xs.map(x=>x.dataset.aide)")) == {a['id'] for a in catalogue}
   assert p.locator('#recherche').bounding_box()['y'] < p.locator('.aides-veille').bounding_box()['y']
   for q in ['subvention chai', 'subventions viticoles chai', 'aides chai', 'financement chai']:
     p.locator('#q-aides').fill(q)
@@ -81,8 +85,17 @@ try:
   p.locator('details.aides-filtres').evaluate('(el)=>el.open=true')
   p.locator('#statut-aides').select_option('paiement')
   assert visible(p).evaluate_all("xs=>xs.every(x=>x.dataset.statut==='paiement')")
+  p.locator('#statut-aides').select_option('ouvert')
+  ouverts = set(visible(p).evaluate_all("xs=>xs.map(x=>x.dataset.aide)"))
+  assert 'distillation-crise' in ouverts and 'iaa-bfc' in ouverts
+  assert not ouverts & {'arrachage','pndv-2027','modernisation-idf','hydraulique-ara','du-occitanie'}
+  p.locator('#statut-aides').select_option('avenir')
+  assert set(visible(p).evaluate_all("xs=>xs.map(x=>x.dataset.aide)")) == {'pndv-2027'}
   reset(p)
-  report['controles'].append('64 fiches, synonymes, nature subvention, exemples, région conservée, critères supprimables, focus résultats, zéro/reset, 5 DOM, étapes, paiement')
+  p.locator('#type-aides').select_option('prime')
+  assert set(visible(p).evaluate_all("xs=>xs.map(x=>x.dataset.aide)")) == {'cee-energie'}
+  reset(p)
+  report['controles'].append(f'{total} fiches conformes au catalogue, synonymes, nature subvention/prime, exemples, région conservée, critères supprimables, focus résultats, zéro/reset, 5 DOM, étapes, paiement, ouvert et à venir')
   ctx.close()
 
   for width,height in [(320,568),(390,844),(768,1024),(1440,900),(844,390)]:
@@ -105,6 +118,25 @@ try:
   assert not p.locator('#recherche').is_visible()
   ctx.close()
   report['controles'].append('5 formats, critères avancés, absence de débordement, repli sans JS')
+
+  for path, attendu in [('aide-pndv-2027-viticulture.html','Ouverture à venir'),('aide-fmse-viticulture.html','Contrôle partiel'),('aide-arrachage-viticulture.html','30 juin 2027')]:
+    ctx,p = new(path,width=390,height=844)
+    situation = p.locator('aside[aria-label="Situation du dispositif"]')
+    assert attendu in situation.inner_text(), path
+    no_overflow(p)
+    situation.scroll_into_view_if_needed()
+    p.screenshot(path=str(OUT/f'fiche-{path[5:-17]}-390.png'), animations='disabled')
+    p.locator('.aide-suite a[href="aides-vignerons.html#recherche"]').click()
+    p.wait_for_url('**/aides-vignerons.html#recherche')
+    assert p.locator('#form-aides').is_visible()
+    ctx.close()
+  report['controles'].append('3 fiches sur mobile : ouverture à venir, contrôle partiel, échéance de paiement et retour recherche')
+
+  if args.catalogue_seul:
+    assert not report['erreurs_js'], report['erreurs_js']
+    report['hors_perimetre'] = 'Invitation à la visite historique, remplacée par la campagne autodiagnostic/SIVAL sur main.'
+    browser.close()
+    raise SystemExit(0)
 
   # Invitation : variantes de pages et langues, lien réel, pas de média préchargé.
   for path,width,height in [('tarifs.html',390,844),('index.html',1440,900),('aide-investissement-chai-viticulture.html',320,568),('de/tarifs.html',768,1024),('en/index.html',844,390),('it/tarifs.html',390,844),('zh/tarifs.html',390,844)]:

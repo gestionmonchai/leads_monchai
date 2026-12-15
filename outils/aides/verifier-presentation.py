@@ -12,7 +12,9 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
 parser.add_argument('--sortie', type=Path, required=True)
-OUT = parser.parse_args().sortie.resolve()
+parser.add_argument('--catalogue-seul', action='store_true', help='Ignore les assertions de campagne promotionnelle historique, remplacée sur main.')
+args = parser.parse_args()
+OUT = args.sortie.resolve()
 OUT.mkdir(parents=True, exist_ok=True)
 SLUG = 'subventions-viticulture.html'
 report = {'controles': [], 'rendus': [], 'erreurs_js': []}
@@ -47,7 +49,7 @@ try:
         def new(width=1440, height=1000, js=True):
             context = browser.new_context(viewport={'width':width, 'height':height}, java_script_enabled=js, reduced_motion='reduce')
             context.route('**/*', lambda r: r.continue_() if r.request.url.startswith(BASE) else r.abort())
-            context.add_init_script("localStorage.setItem('monchai_cookie_consent', JSON.stringify({audience:false,tiers:false,ts:Date.now(),version:'2026-10-29-ga4'}));")
+            context.add_init_script("localStorage.setItem('monchai_cookie_consent', JSON.stringify({audience:false,tiers:false,ts:Date.now(),version:'2026-11-24-gtm'}));")
             page = context.new_page()
             page.on('pageerror', lambda e: report['erreurs_js'].append(str(e)))
             if js: page.clock.install()
@@ -105,8 +107,11 @@ try:
         ctx,page = new()
         page.clock.run_for(21000)
         assert page.url == BASE+'/'+SLUG
-        assert page.locator('[data-mc-cta="visite"]').count() == 1
-        assert page.locator('.mc-cta').get_attribute('data-campagne') == 'aides'
+        if not args.catalogue_seul:
+            assert page.locator('[data-mc-cta="visite"]').count() == 1
+            assert page.locator('.mc-cta').get_attribute('data-campagne') == 'aides'
+        else:
+            report['hors_perimetre'] = 'Assertions de campagne invitation historique, remplacée par autodiagnostic/SIVAL sur main.'
         ctx.close()
         report['controles'].append('contenu propre lisible sans JS, FAQ native, aucune redirection automatique après 21 secondes')
         assert not report['erreurs_js'], report['erreurs_js']

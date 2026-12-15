@@ -14,7 +14,7 @@ from pathlib import Path
 from contenus import AIDES, DATE, ETAPES, REGIONS, STATUTS, TYPES, VEILLE
 
 MODIFIED = '2026-10-29'
-COLLECTION_MODIFIED = '2026-11-18'
+COLLECTION_MODIFIED = '2026-12-15'
 VEILLE_DATE = VEILLE['date']
 PERSONNALISATION = json.loads((Path(__file__).parent / 'personnalisation.json').read_text(encoding='utf-8'))['fiches']
 PERSONNALISATION.update({a['id']: a['personnalisation'] for a in VEILLE['ajouts']})
@@ -42,6 +42,12 @@ def date_fr(value):
  d=date.fromisoformat(value)
  mois=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre']
  return f'{d.day} {mois[d.month-1]} {d.year}'
+
+def revue(a):
+ """Affiche la portée du contrôle, y compris si une source reste à confirmer."""
+ if not a.get('revue_note'): return ''
+ label = 'Contrôle partiel' if a.get('controle_partiel') else 'Revue du dispositif'
+ return f'<p class="aide-reference"><strong>{label} du {date_fr(a["revue"])} :</strong> {e(a["revue_note"])}</p>'
 
 # Ajouter une porte d'entrée à tous les footers, en conservant leur identité par langue.
 for directory in ['', 'en', 'de', 'it', 'zh']:
@@ -116,7 +122,7 @@ def detail(a):
 <nav class="article__ariane" aria-label="Fil d’Ariane"><a href="./">Accueil</a> › <a href="aides-vignerons.html">Subventions et aides viticoles</a> › {e(ETAPES[a['etape']][1])}</nav>
 <p class="aide-kicker">{e(ETAPES[a['etape']][1])} · {e(TYPES[a['type']])}</p>
 <h1>{e(a['titre'])}</h1><p class="aide-meta">Par <a href="./#apropos">Mon Chai</a> · Publié le <time datetime="{publie}">{date_fr(publie)}</time> · Mis à jour le <time datetime="{modifie}">{date_fr(modifie)}</time> · {minutes} min de lecture{presentation}</p><p class="article__chapo">{e(a['resume'])}</p>
-<aside class="aide-repere" aria-label="Situation vérifiée du dispositif"><p class="aide-statut aide-statut--{a['statut']}">{e(STATUTS[a['statut']])}</p><p><strong>Calendrier :</strong> {e(a['calendrier'])}</p><p><strong>Territoire :</strong> {e(territoire(a))}</p><p><strong>Financeur / gestionnaire :</strong> {e(a['financeur'])}</p><p>Repères du dispositif vérifiés le {date_fr(a['verifie'])}. Confirmez l’ouverture et les règles actuelles auprès de l’instructeur avant toute démarche. <a href="#sources">Lire les sources primaires</a>.</p></aside>
+<aside class="aide-repere" aria-label="Situation du dispositif"><p class="aide-statut aide-statut--{a['statut']}">{e(STATUTS[a['statut']])}</p><p><strong>Calendrier :</strong> {e(a['calendrier'])}</p><p><strong>Territoire :</strong> {e(territoire(a))}</p><p><strong>Financeur / gestionnaire :</strong> {e(a['financeur'])}</p><p>Repères du dispositif vérifiés le {date_fr(a['verifie'])}. Confirmez l’ouverture et les règles actuelles auprès de l’instructeur avant toute démarche. <a href="#sources">Lire les sources primaires</a>.</p>{revue(a)}</aside>
 <nav class="article-sommaire" aria-label="Sommaire de la fiche"><strong>Dans cette fiche</strong><ol>'''+''.join(f'<li><a href="#{i}">{e(t)}</a></li>' for i,t,_,_ in sections)+'''<li><a href="#preparer">Les questions à emporter</a></li><li><a href="#sources">Sources et date de contrôle</a></li></ol></nav>'''
  for ident,titre,par,index in sections:
   c+=f'<section aria-labelledby="{ident}"><h2 id="{ident}">{e(titre)}</h2><p>{e(par)}</p>'
@@ -134,6 +140,22 @@ def detail(a):
 
 for a in AIDES:
  if a['id']!='dja' and (not SELECTION or a['id'] in SELECTION): write(a['article'],detail(a))
+
+# Le guide DJA préexiste au catalogue : préserver son contenu long et lui
+# ajouter la conclusion actuelle, sans fabriquer une nouvelle date de publication.
+if not SELECTION or 'dja' in SELECTION:
+ a=PAR_ID['dja']
+ s=read(a['article'])
+ s=re.sub(r'<aside id="revue-dja"[^>]*>.*?</aside>','',s,flags=re.S)
+ encadre=f'<aside id="revue-dja" class="serie-carte"><h2>Installation : repères au {date_fr(a["revue"])}</h2><p>{e(a["calendrier"])}</p>{revue(a)}<p>Les exemples et montants régionaux du guide ne constituent pas une ouverture générale des campagnes 2027. <a href="aides-vignerons.html#installation">Consulter les aides à l’installation</a>.</p></aside>'
+ s=re.sub(r'(<p class="article__chapo">.*?</p>)',lambda m:m[1]+encadre,s,count=1,flags=re.S)
+ def actualiser_dja(m):
+  data=json.loads(m[1])
+  if data.get('@type')=='Article': data['dateModified']=a['modifie']
+  return '<script type="application/ld+json">'+json.dumps(data,ensure_ascii=False)+'</script>'
+ s=re.sub(r'<script type="application/ld\+json">(.*?)</script>',actualiser_dja,s,flags=re.S)
+ s=re.sub(r'(<meta property="article:modified_time" content=")[^"]+("\s*>)',lambda m:m[1]+a['modifie']+m[2],s)
+ write(a['article'],s)
 
 def option(values): return ''.join(f'<option value="{e(k)}">{e(v)}</option>' for k,v in values)
 n=len(AIDES)
@@ -165,7 +187,7 @@ for key,(num,title,desc) in ETAPES.items():
  content+=f'<section class="aides-etape" id="{key}" aria-labelledby="titre-{key}"><header class="aides-etape__titre"><span>{num}</span><div><h2 id="titre-{key}">{e(title)}</h2><p>{e(desc)}</p></div></header><div class="aides-cartes">'
  for a in (x for x in AIDES if x['etape']==key):
   data=' '.join(a[k] for k in ('titre','resume','mots','financeur','calendrier'))+' '+territoire(a)
-  content+=f'''<article class="aide-carte" data-aide="{a['id']}" data-texte="{e(data)}" data-etape="{key}" data-territoire="{' '.join(a['territoire'])}" data-type="{a['type']}" data-statut="{a['statut']}"><p class="aide-type">{e(TYPES[a['type']])}</p><h3><a href="{a['article']}">{e(a['titre'])}</a></h3><p>{e(a['resume'])}</p><p class="aide-statut aide-statut--{a['statut']}">{e(STATUTS[a['statut']])}</p><p class="aide-calendrier">{e(a['calendrier'])}</p><p class="aide-territoire">{e(territoire(a))}</p><p class="aide-financeur">{e(a['financeur'])}</p><div class="aide-carte__bas"><a class="aide-lire" href="{a['article']}" aria-label="Lire la fiche : {e(a['titre'])}">Fiche détaillée →</a><a href="{e(a['sources'][0][1])}" class="aide-source">Source officielle ↗</a></div><p class="aide-date">Vérifié le {date_fr(a['verifie'])}</p></article>'''
+  content+=f'''<article class="aide-carte" data-aide="{a['id']}" data-texte="{e(data)}" data-etape="{key}" data-territoire="{' '.join(a['territoire'])}" data-type="{a['type']}" data-statut="{a['statut']}"><p class="aide-type">{e(TYPES[a['type']])}</p><h3><a href="{a['article']}">{e(a['titre'])}</a></h3><p>{e(a['resume'])}</p><p class="aide-statut aide-statut--{a['statut']}">{e(STATUTS[a['statut']])}</p><p class="aide-calendrier">{e(a['calendrier'])}</p><p class="aide-territoire">{e(territoire(a))}</p><p class="aide-financeur">{e(a['financeur'])}</p><div class="aide-carte__bas"><a class="aide-lire" href="{a['article']}" aria-label="Lire la fiche : {e(a['titre'])}">Fiche détaillée →</a><a href="{e(a['sources'][0][1])}" class="aide-source">Source officielle ↗</a></div><p class="aide-date">Repères vérifiés le {date_fr(a['verifie'])}</p>{revue(a)}</article>'''
  content+='</div></section>'
 content+='''</div><section class="aides-largeur aides-mode" aria-labelledby="questions-financement"><p class="aide-kicker">Comprendre les financements viticoles</p><h2 id="questions-financement">Quelle subvention pour votre domaine viticole ?</h2>
 <div class="aides-regles"><section><h3>Subvention, prêt, exonération : quelle différence ?</h3><p>Une subvention ou une dotation soutient un projet sous conditions. Un prêt constitue un financement à rembourser ; une exonération réduit certaines charges ou certains impôts. Le moteur distingue ces formes de soutien : tous les financements publics ne sont pas des subventions.</p></section>
@@ -179,13 +201,14 @@ content+='''</div><section class="aides-largeur aides-mode" aria-labelledby="que
 <section><h3>04 · Financer le reste et l’attente</h3><p>Assiette admissible, taux et montant versé sont différents. Prévoyez les dépenses exclues, la TVA selon votre régime, le coût du crédit et le délai de paiement. Conservez règlement, accusé de dépôt, décision, factures et preuves exigées.</p></section></div>
 <p>Les fiches expliquent les engagements. Pour un dossier individuel, faites confirmer les réponses par l’organisme instructeur ; une simulation commerciale ou le cas d’un voisin ne vaut pas décision pour votre exploitation.</p></section>
 <section class="aides-largeur aides-territoires" id="territoires" aria-labelledby="titre-territoires"><p class="aide-kicker">France entière</p><h2 id="titre-territoires">Les portes d’entrée des 18 régions</h2><p>Ces portails complètent les fiches et permettent de rechercher les appels locaux. Un portail européen peut réunir plusieurs fonds : sa présence ne prouve pas qu’un appel est ouvert à la vigne. Pour les aides agricoles, vérifiez aussi la Région, la DRAAF ou DAAF et la DDT(M). En Corse, rapprochez-vous de l’ODARC. À La Réunion, consultez également le <a href="https://www.departement974.fr/aides-feader">FEADER du Département</a>.</p><ul class="aides-portails">'''+''.join(f'<li><a href="{e(url)}">{e(name)} ↗</a></li>' for _,name,url in REGIONS)+'''</ul><p class="aide-reference">Références : <a href="https://france.representation.ec.europa.eu/collectivites-territoriales-programmes-europeens-2021-2027_fr">Commission européenne, programmes territoriaux</a> et <a href="https://agriculture.gouv.fr/les-aides-des-regions">ministère de l’Agriculture, répartition du FEADER</a>. Les soutiens FEAGA au secteur du vin, le FEADER et les fonds FEDER ne sont pas interchangeables.</p></section>
-<section class="aides-largeur aides-veille" aria-labelledby="titre-veille"><p class="aide-kicker">Archives de veille · 5 novembre 2026</p><h2 id="titre-veille">Les repères de notre dernière veille</h2><ul>
-<li><a href="aide-rearmement-casi-viticulture.html">Fonds de réarmement agricole</a> : exemples locaux ajoutés ; Île-de-France jusqu’au 6 novembre à midi, Meurthe-et-Moselle et Gard jusqu’au 10 novembre, sous conditions propres à chaque territoire.</li>
-<li><a href="aide-isn-viticulture.html">Indemnisation climatique (ISN)</a> : Deux-Sèvres jusqu’au 20 novembre ; Indre jusqu’au 27 novembre, pour les productions reconnues.</li>
-<li><a href="aide-dephy-ferme-viticulture.html">DEPHY FERME 2027–2031</a> : candidatures des structures d’animation jusqu’au 31 décembre 2026 ; les domaines rejoignent un collectif.</li>
-<li><a href="aide-cab-viticulture.html">Conversion bio 2027 en Occitanie</a> : cadre publié les 3–4 novembre, à préparer pour la prochaine campagne PAC ; <a href="aide-maec-viticulture.html">Transition des pratiques en Grand Est</a> : appel distinct jusqu’au 13 novembre.</li>
-<li><a href="aide-promotion-tiers-viticulture.html">Promotion pays tiers</a> : candidatures closes le 4 novembre à midi ; <a href="aide-conseil-rse-grand-est-viticulture.html">conseil RSE Grand Est</a> : appel clos le 2 novembre.</li>
-</ul><p>Cette veille est datée : certains délais mentionnés sont désormais passés. Elle ne signifie pas que tous les dispositifs ont été revérifiés aujourd’hui : chaque fiche conserve sa propre date de contrôle.</p></section>
+<section class="aides-largeur aides-veille" aria-labelledby="titre-veille"><p class="aide-kicker">Veille du 15 décembre 2026</p><h2 id="titre-veille">Échéances et changements à examiner</h2><ul>
+<li><a href="aide-diversification-bfc-viticulture.html">Diversification à la ferme en Bourgogne-Franche-Comté</a> : clôture annoncée le 16 décembre ; <a href="aide-pam-filieres-viticulture.html">Plan Agriculture Méditerranée</a> : troisième relève le 18 décembre à 14 h, pour les porteurs et territoires admissibles.</li>
+<li><a href="aide-distillation-crise-viticulture.html">Distillation de crise</a> : troisième période jusqu’au 13 janvier 2027 à midi ; dépôt sans droit acquis et contrats sous condition du cadre européen.</li>
+<li><a href="aide-arrachage-viticulture.html">Arrachage : report pour les dossiers acceptés</a> : PARCEL avant le 30 avril 2027 et demande de paiement avant le 30 juin à midi. Aucune nouvelle candidature à l’AMI.</li>
+<li><a href="aide-promotion-oenotourisme-viticulture.html">Promotion de l’œnotourisme</a> et <a href="aide-dephy-ferme-viticulture.html">DEPHY FERME</a> : échéance du 31 décembre 2026, bénéficiaires collectifs à distinguer du domaine.</li>
+<li><a href="aide-pndv-2027-viticulture.html">Durabilité du vignoble 2027</a> : ouverture annoncée le 21 décembre ; <a href="aide-casdar-coinnovations-viticulture.html">Co-Innovations</a> et <a href="aide-casdar-demultiplication-viticulture.html">Démultiplication</a> : jusqu’au 15 janvier 2027.</li>
+<li><a href="aide-iaa-bfc-viticulture.html">Investissements agroalimentaires en BFC</a> : appel du 15 décembre au 16 février ; <a href="aide-pve-nouvelle-aquitaine-viticulture.html">PVE+ Nouvelle-Aquitaine</a> : jusqu’au 29 janvier 2027, selon les dépenses admissibles.</li>
+</ul><p>Les 64 fiches initiales ont fait l’objet d’une revue ; les nouvelles fiches complètent le panorama sans garantir l’exhaustivité locale. Les contrôles partiels et calendriers non confirmés sont signalés sur chaque carte et fiche. Les dates correspondent aux sources consultées, pas à une promesse de financement.</p></section>
 <section class="aides-largeur aides-methodo" aria-labelledby="methode"><h2 id="methode">Périmètre et méthode</h2><p>Publication supplémentaire du 28 octobre 2026. Le dossier comprend des dispositifs, familles de soutiens et portes d’entrée utiles à la vie d’un domaine. Il conserve certains appels clos pour éviter de les présenter à tort comme disponibles et pour préparer une éventuelle campagne suivante, sans en promettre la reconduction.</p><p>Priorité aux règlements, notices, téléservices et pages des administrations ou organismes gestionnaires. En cas d’écart entre une ancienne présentation et un appel daté, le dossier précise la campagne retenue. Les rubriques « calendrier territorial à vérifier » ne sont pas déclarées ouvertes. Les méthodes de préparation sont proposées par Mon Chai ; elles ne remplacent pas l’instruction administrative.</p></section></main>'''
 write('aides-vignerons.html',page('aides-vignerons.html','Subventions viticoles et aides aux vignerons',f'Subvention viticole, dotation, prêt ou exonération : explorez {n} fiches de financement pour votre domaine, par projet et région, avec sources officielles.',content,True))
 
@@ -227,11 +250,11 @@ for name in ['ressources.html','s-installer-en-viticulture.html','actualites-reg
 s=read('sitemap.xml')
 for nom in ('ressources.html','s-installer-en-viticulture.html','actualites-reglementaires.html'):
  s=re.sub(r'(<url>\s*<loc>https://monchai.fr/'+re.escape(nom)+r'</loc>.*?<lastmod>)[^<]+(</lastmod>)',lambda m:m[1]+COLLECTION_MODIFIED+m[2],s,flags=re.S)
-for slug in ['aides-vignerons.html']+[a['article'] for a in AIDES if a['id']!='dja']:
+for slug in ['aides-vignerons.html']+[a['article'] for a in AIDES]:
  modifie=COLLECTION_MODIFIED if slug=='aides-vignerons.html' else next(max(a['modifie'],a.get('seo',{}).get('date',a['modifie'])) for a in AIDES if a['article']==slug)
  if 'https://monchai.fr/'+slug not in s:
   s=s.replace('</urlset>',f'<url><loc>https://monchai.fr/{slug}</loc><lastmod>{modifie}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n</urlset>')
- elif slug=='aides-vignerons.html' or (SELECTION and any(a['article']==slug and a['id'] in SELECTION for a in AIDES)):
+ elif slug=='aides-vignerons.html' or not SELECTION or any(a['article']==slug and a['id'] in SELECTION for a in AIDES):
   s=re.sub(r'(<url>\s*<loc>https://monchai.fr/'+re.escape(slug)+r'</loc>.*?<lastmod>)[^<]+(</lastmod>)',lambda m:m[1]+modifie+m[2],s,flags=re.S)
 write('sitemap.xml',s)
 write('outils/aides/catalogue.json',json.dumps({'date':DATE,'derniere_veille':VEILLE_DATE,'perimetre':'France, principaux dispositifs et exemples territoriaux ; pas une garantie d’exhaustivité locale ni de droit','fiches':AIDES},ensure_ascii=False,indent=2)+'\n')

@@ -16,8 +16,8 @@ ETAPES = {
  'risques': ('05', 'Traverser un aléa ou une difficulté', 'Assurance, indemnisation, trésorerie et accompagnement.'),
  'transmission': ('06', 'Transmettre, se réorienter ou arracher', 'Préparer la suite du domaine et connaître les engagements de sortie.')
 }
-TYPES = {'subvention':'Subvention / dotation', 'fiscal':'Fiscalité / exonération', 'credit':'Prêt / garantie / avance', 'allocation':'Allocation / droits sociaux', 'conseil':'Accompagnement / formation', 'indemnite':'Assurance / indemnisation'}
-STATUTS = {'ouvert':'Dépôt ouvert sous conditions', 'permanent':'Dispositif sous conditions', 'local':'Calendrier territorial à vérifier', 'campagne':'Campagne annuelle — prochain dépôt à vérifier', 'clos':'Nouvelles demandes closes', 'paiement':'Paiement de dossiers acceptés uniquement'}
+TYPES = {'subvention':'Subvention / dotation', 'fiscal':'Fiscalité / exonération', 'credit':'Prêt / garantie / avance', 'allocation':'Allocation / droits sociaux', 'conseil':'Accompagnement / formation', 'indemnite':'Assurance / indemnisation', 'prime':'Prime / financement d’économies d’énergie'}
+STATUTS = {'ouvert':'Dépôt ouvert sous conditions', 'avenir':'Ouverture à venir', 'permanent':'Dispositif sous conditions', 'local':'Calendrier territorial à vérifier', 'campagne':'Campagne annuelle — prochain dépôt à vérifier', 'clos':'Nouvelles demandes closes', 'paiement':'Paiement de dossiers acceptés uniquement'}
 REGIONS = [
  ('ara','Auvergne-Rhône-Alpes','https://www.auvergnerhonealpes.fr/aides'),
  ('bfc','Bourgogne-Franche-Comté','https://www.europe-bfc.eu'),
@@ -714,3 +714,29 @@ SEO_PRESENTATION.update({
 for fiche in AIDES:
  if fiche['id'] in SEO_PRESENTATION:
   fiche['seo'] = SEO_PRESENTATION[fiche['id']]
+
+# La revue conserve les limites de contrôle : une relecture partielle ne
+# renouvelle pas la date de vérification des conditions du dispositif.
+ACTUALISATION = json.loads((Path(__file__).parent / 'veille-2026-12-15.json').read_text(encoding='utf-8'))
+assert set(ACTUALISATION['modifications']) == {a['id'] for a in AIDES}
+for fiche in AIDES:
+ changements = dict(ACTUALISATION['modifications'][fiche['id']])
+ prioritaires = changements.pop('sources_prioritaires', [])
+ fiche.update(changements, revue=ACTUALISATION['date'], modifie=ACTUALISATION['date'])
+ if prioritaires:
+  urls = {u for _, u in prioritaires}
+  fiche['sources'] = prioritaires + [s for s in fiche['sources'] if s[1] not in urls]
+ if not fiche.get('controle_partiel'):
+  fiche['verifie'] = ACTUALISATION['date']
+ fiche['sources'] = [['Telepac — formulaires et notices de la campagne 2026'
+                     if url.startswith('https://www.telepac.agriculture.gouv.fr/telepac/pdf/') else label,
+                     'https://www1.telepac.agriculture.gouv.fr/telepac/aide/formulaires2026.action'
+                     if url.startswith('https://www.telepac.agriculture.gouv.fr/telepac/pdf/') else url]
+                    for label, url in fiche['sources']]
+for ajout in ACTUALISATION['ajouts']:
+ fiche = {k: v for k, v in ajout.items() if k != 'personnalisation'}
+ fiche.update(publie=ACTUALISATION['date'], modifie=ACTUALISATION['date'],
+              verifie=ACTUALISATION['date'], revue=ACTUALISATION['date'])
+ AIDES.append(fiche)
+VEILLE['date'] = ACTUALISATION['date']
+VEILLE['ajouts'].extend(ACTUALISATION['ajouts'])

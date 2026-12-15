@@ -127,6 +127,7 @@ outils/salons/veille/resultats/
 !outils/verifier-concours-vigne.py
 !outils/ANTISPAM.md
 !outils/aides/verifier_navigateur.py
+!outils/aides/test_actualisation.py
 !outils/aides/PARCOURS_SUBVENTIONS_2026-11-18.md
 !outils/editorial/generer-guides.py
 !outils/editorial/integrer-analytics.py

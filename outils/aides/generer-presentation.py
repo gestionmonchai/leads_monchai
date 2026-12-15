@@ -34,7 +34,7 @@ def generate(root):
     body = body.replace('@@VEILLE_ISO@@', catalogue['derniere_veille']).replace('@@VEILLE_LIBELLE@@', date_fr(catalogue['derniere_veille']))
     url = f'https://monchai.fr/{SLUG}'
     schema = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': TITLE, 'description': DESCRIPTION, 'url': url,
-              'inLanguage': 'fr', 'datePublished': PUBLISHED, 'dateModified': PUBLISHED,
+              'inLanguage': 'fr', 'datePublished': PUBLISHED, 'dateModified': catalogue['derniere_veille'],
               'publisher': {'@type': 'Organization', 'name': 'Mon Chai', 'url': 'https://monchai.fr/'},
               'isPartOf': {'@type': 'WebSite', 'name': 'Mon Chai', 'url': 'https://monchai.fr/'},
               'relatedLink': ['https://monchai.fr/aides-vignerons.html'],
@@ -83,12 +83,13 @@ def generate(root):
             item['name'] = TITLE
         for i, item in enumerate(items):
             item['position'] = i + 1
-        data['dateModified'] = PUBLISHED
+        data['dateModified'] = catalogue['derniere_veille']
         return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>'
     resources = re.sub(r'<script type="application/ld\+json">(.*?)</script>', update_collection, resources, flags=re.S)
     resources_path.write_text(resources, encoding='utf-8', newline='\n')
     sitemap = (root / 'sitemap.xml').read_text(encoding='utf-8')
-    sitemap = re.sub(r'(<url>\s*<loc>https://monchai.fr/ressources\.html</loc>.*?<lastmod>)[^<]+(</lastmod>)', lambda m: m[1] + PUBLISHED + m[2], sitemap, flags=re.S)
+    for slug in ('ressources.html', SLUG):
+        sitemap = re.sub(r'(<url>\s*<loc>https://monchai.fr/' + re.escape(slug) + r'</loc>.*?<lastmod>)[^<]+(</lastmod>)', lambda m: m[1] + catalogue['derniere_veille'] + m[2], sitemap, flags=re.S)
     (root / 'sitemap.xml').write_text(sitemap, encoding='utf-8', newline='\n')
     print(f'Présentation générée : {SLUG} ; URL du moteur conservée.')
 

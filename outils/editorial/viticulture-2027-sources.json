@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-16",
+  "url": "https://monchai.fr/viticulture-2027-changements.html",
+  "intention": "Calendrier transversal 2027, distinct des guides détaillés existants.",
+  "verification": "Lecture des sources primaires, calendrier et rectificatif compris ; aucune mesure fiscale en discussion présentée comme définitive.",
+  "sources": [
+    "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000053228465",
+    "https://agriculture.gouv.fr/le-registre-dutilisation-des-produits-phytopharmaceutiques-au-format-electronique",
+    "https://www.economie.gouv.fr/tout-savoir-sur-la-facturation-electronique-pour-les-entreprises",
+    "https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/faq---fe_je-decouvre-la-facturation-electronique.pdf",
+    "https://eur-lex.europa.eu/eli/reg/2026/471/oj/fra",
+    "https://eur-lex.europa.eu/eli/reg/2026/471/corrigendum/2026-05-22/oj/fra",
+    "https://draaf.pays-de-la-loire.agriculture.gouv.fr/france-services-agriculture-nouveau-dispositif-d-accompagnement-dedie-a-l-a2206.html",
+    "https://info.agriculture.gouv.fr/boagri/instruction-2026-753",
+    "https://www.msa.fr/lfp/installation/exoneration-jeune-agriculteur",
+    "https://vivea.fr/chef-dentreprise-agricole/nos-criteres-de-prise-en-charge/",
+    "https://vivea.fr/questions-frequentes-2026/",
+    "https://www.franceagrimer.fr/aides/aide-la-distillation-de-crise-2026",
+    "https://www.franceagrimer.fr/aides/aide-nationale-larrachage-definitif-de-vignes-2026",
+    "https://www.franceagrimer.fr/aides/casdar-appel-projet-du-plan-national-durabilite-du-vignoble-2027",
+    "https://www.franceagrimer.fr/aides/aide-la-restructuration-et-reconversion-du-vignoble-campagne-20252026",
+    "https://www.senat.fr/dossier-legislatif/pjlf2027.html"
+  ],
+  "migrations": [],
+  "assistant": "Aucune nouvelle route applicative ni fonction Django.",
+  "ux_ui": {
+    "point_entree": "Actualités, Vigne & phyto, Ressources et trois guides existants.",
+    "hierarchie": "Introduction datée, trois dates, sommaire, calendrier selon le public, explication puis source et préparation.",
+    "etats": "Lecture statique sans chargement ni permissions ; mesures applicables, annoncées et à confirmer explicites. Le contenu reste accessible sans JavaScript.",
+    "feedback": "Liens d’ancre, focus clavier et liens officiels identifiables ; date de vérification visible.",
+    "responsive": "Composants article et cartes existants ; tableau défilant dans une région nommée et accessible au clavier.",
+    "accessibilite": "Titres hiérarchisés, liens nommés, tableau avec légende et en-têtes ; photographie de carte décorative.",
+    "coherence": "Réutilisation du header, footer, consentement et styles actuels. Aucun JS/CSS supplémentaire.",
+    "acceptation": [
+      "Lecture à 320, 390, 768 et 1440 px sans débordement de page.",
+      "Tableau défilant utilisable au clavier et contenu sans JavaScript.",
+      "Sources précises par section et dans le balisage Article ; canonique, sitemap et liens réciproques."
+    ]
+  }
+}

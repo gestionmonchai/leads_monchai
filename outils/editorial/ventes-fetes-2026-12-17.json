@@ -37,7 +37,7 @@
   "livraison": "Un lot éditorial, commit figé et qualifié, sauvegarde vérifiée du périmètre, publication autorisée. Aucune migration ni donnée réelle. Retour arrière par annulation du commit et republication après qualification.",
   "articles": {
     "vendre-vin-fetes-noel.html": {
-      "titre": "Vendre son vin pour les fêtes : coffrets et retraits au domaine",
+      "titre": "Vendre son vin pour les fêtes : connaître ses clients",
       "sources_verifiees": [
         "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/livraison-quelles-sont-les-obligations-du-professionnel-et-les-recours",
         "https://support.google.com/business/answer/6303076?hl=fr",
@@ -45,6 +45,48 @@
         "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049070860/2026-05-23"
       ],
       "date_verification": "2026-12-17"
+    }
+  },
+  "enrichissement_connaissance_client": {
+    "demande": "Denis souhaite des questions de réflexion sur la connaissance de sa base client, en montrant les éléments disponibles dans Mon Chai.",
+    "decision": "Enrichir la page existante avant les conseils sur les coffrets, sans créer de seconde URL ni développer une nouvelle fonction.",
+    "contenu": [
+      "Achats des fêtes précédentes sur périodes comparables",
+      "Régularité et saisonnalité",
+      "Budgets observés et exprimés",
+      "Occasion à demander",
+      "Cuvées et découverte",
+      "Origine de la relation et canal de vente distincts",
+      "Freins déclarés",
+      "Qualité et limites de la base"
+    ],
+    "verification_produit": {
+      "reference_production_lue": "71cabbd8c",
+      "fichiers": [
+        "apps/partners/views.py",
+        "apps/stats/services/rfm.py",
+        "templates/partners/partner_detail.html",
+        "templates/stats/clients.html"
+      ],
+      "constats": "Fiche liée à client_summary, écran Connaissance client et indicateurs calculés sur les ventes : récence, fréquence, montant, panier, rythme, saison et canal. Aucune prospection automatique. Les intentions et le budget du prochain cadeau ne sont pas déduits des indicateurs.",
+      "donnees_reelles_lues": false,
+      "code_modifie": false
+    },
+    "limites": "Le code de la référence de production a été consulté en lecture seule ; aucune donnée client ni instance connectée utilisée. Aucune règle RFM modifiée. Les segments restent des indices à examiner, sans prédiction de réachat.",
+    "ux_ui": {
+      "point_entree": "Même URL, mêmes six liens entrants ; libellés, cartes et métadonnées mis en cohérence.",
+      "hierarchie": "Réflexion client en premier, huit questions avec H3, section Mon Chai, puis offre et logistique.",
+      "etats": "Lecture statique ; connu, inconnu et partiel explicités dans les conseils. Aucun nouveau chargement ou refus de permission.",
+      "feedback": "Chaque question conduit à une vérification ou décision ; liens vers les fonctions et guides existants.",
+      "donnees": "Périodes comparables, montant observé distinct du budget déclaré, exemple fictif annoncé, aucun résultat réel publié.",
+      "responsive": "Listes et paragraphes du gabarit existant, aucune table ou nouvelle largeur.",
+      "accessibilite": "Titres structurés, deux ancres au sommaire clavier, contenu lisible sans JavaScript.",
+      "coherence": "Aucun nouveau composant ni fonction ERP ; lecture et liens observables dans les recettes.",
+      "acceptation": [
+        "Les huit questions et les deux ancres sont présentes dans le HTML.",
+        "Aucune nouvelle URL ; titre, cartes et données structurées concordent.",
+        "Les liens existants et la lecture mobile, bureau, clavier et sans JavaScript fonctionnent."
+      ]
     }
   }
 }

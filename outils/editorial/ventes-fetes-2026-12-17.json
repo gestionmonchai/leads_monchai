@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-17",
+  "autorisation": "Denis autorise la publication d'articles après examen des redites, puis propose le sujet : bien vendre pendant les fêtes.",
+  "base": "239c657fcb22aa9e0890fbc2e2c8854eb0e545e6",
+  "methode": "Inventaire des titres et intertitres commerciaux, recherche des mentions de Noël, coffrets et fêtes dans les contenus français, lecture des deux guides proches. Aucune mesure de requêtes Search Console ni de volume saisonnier revendiquée.",
+  "recouvrement": [
+    {
+      "page": "vente-directe-vin-marge.html",
+      "decision": "Conserver la référence sur la contribution et les coûts. Ne pas refaire le calcul de rentabilité dans l'article saisonnier."
+    },
+    {
+      "page": "vin-multigenerationnel-clienteles-adultes.html",
+      "decision": "Conserver la référence sur les besoins des clientèles adultes. Décliner seulement le parcours cadeau et le retrait."
+    },
+    {
+      "page": "ppwr-vin-emballages.html",
+      "decision": "La mention d'un coffret concerne les emballages réglementaires, sans guide de vente de Noël."
+    }
+  ],
+  "angle": "Derniers jours avant Noël et Nouvel An : offre courte, coffrets réellement disponibles, réservations, créneaux de retrait, visibilité locale et communication autorisée. Une seule URL réutilisable chaque saison, pas de pages annuelles clonées.",
+  "limites": "L'indexation avant Noël 2026 et l'apport en trafic ne sont pas garantis. Aucune statistique de marché, gain de chiffre d'affaires ou témoignage client inventé. Recommandations de gestion originales, sources primaires pour les procédures et règles citées.",
+  "ux_ui": {
+    "point_entree": "Actualités générales, rubrique Œnotourisme et vente directe, Ressources, guides sur la marge et les clientèles, présentation Ventes et clients.",
+    "hierarchie": "Réponse directe, trois priorités, sommaire, étapes d'offre et de retrait, liste de contrôle, sources, guides de référence et module existant.",
+    "etats": "Lecture statique sans compte. Disponibilité, réservation confirmée, commande prête et retrait sont distingués dans la méthode, sans prétendre ajouter ces fonctions au logiciel.",
+    "feedback": "Détails d'une offre et confirmation de disponibilité explicités dans le texte ; les liens mènent aux guides et présentations existants.",
+    "responsive": "Gabarit et cartes existants, listes courtes, aucune table large ni nouveau composant.",
+    "accessibilite": "Titre unique, titres structurés, liens explicites, navigation clavier et contenu intégral disponible sans JavaScript.",
+    "acceptation": [
+      "Lecture de 320 à 1440 pixels sans débordement horizontal.",
+      "Six liens entrants utiles et sommaire fonctionnel au clavier.",
+      "Canonique unique, sitemap, Article et citations conformes au contenu visible.",
+      "Aucune nouvelle dépendance JavaScript ni formulaire envoyé pendant les recettes."
+    ]
+  },
+  "assistant": "Site vitrine uniquement, aucune nouvelle fonction ERP ou route Django concernée.",
+  "livraison": "Un lot éditorial, commit figé et qualifié, sauvegarde vérifiée du périmètre, publication autorisée. Aucune migration ni donnée réelle. Retour arrière par annulation du commit et republication après qualification.",
+  "articles": {
+    "vendre-vin-fetes-noel.html": {
+      "titre": "Vendre son vin pour les fêtes : coffrets et retraits au domaine",
+      "sources_verifiees": [
+        "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/livraison-quelles-sont-les-obligations-du-professionnel-et-les-recours",
+        "https://support.google.com/business/answer/6303076?hl=fr",
+        "https://www.cnil.fr/fr/communication-electronique-quelles-regles",
+        "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049070860/2026-05-23"
+      ],
+      "date_verification": "2026-12-17"
+    }
+  }
+}

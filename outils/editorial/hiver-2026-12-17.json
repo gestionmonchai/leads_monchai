@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-17",
+  "autorisation": "Denis autorise la préparation et la mise en production des articles, après contrôle des redites avec le site existant.",
+  "methode": "Inventaire des titres et intertitres des pages françaises de premier niveau sur origin/main bf2f5d0, puis lecture ciblée des guides proches. Il s’agit d’un contrôle éditorial ; aucune cannibalisation de requêtes ni aucun volume de recherche actuel ne sont prétendus mesurés.",
+  "decisions": [
+    {
+      "sujet": "Coût de revient et prix des vins",
+      "action": "Conserver les références existantes",
+      "pages": [
+        "cout-de-revient-bouteille-vin.html",
+        "charges-indirectes-domaine-viticole.html",
+        "vente-directe-vin-marge.html"
+      ],
+      "raison": "Méthode, exemple complet et distinction des circuits déjà traités ; pas de nouveau guide général de rentabilité."
+    },
+    {
+      "sujet": "Préparer les salons et relancer les contacts",
+      "action": "Réutiliser la série existante",
+      "pages": [
+        "choisir-salon-vin-exposer.html",
+        "budget-salon-vin.html",
+        "stock-vin-salon.html",
+        "suivi-contacts-apres-salon-vin.html"
+      ],
+      "raison": "Le choix, le budget, les stocks et les suites commerciales ont déjà leur page de référence."
+    },
+    {
+      "sujet": "DRM, registre phyto et changements 2027",
+      "action": "Conserver les pages de référence",
+      "pages": [
+        "drm-vin-guide.html",
+        "registre-phyto-numerique-2027.html",
+        "viticulture-2027-changements.html"
+      ],
+      "raison": "Éviter une nouvelle synthèse générique ; ajouter seulement les liens utiles aux nouveaux angles."
+    },
+    {
+      "sujet": "Double authentification du compte Douane",
+      "action": "Nouvel article",
+      "page": "douane-double-authentification-2027.html",
+      "raison": "Le site traite les déclarations, pas la préparation du compte nominal et de son accès à la messagerie avant le 19 janvier. Intention distincte : accéder au service, pas remplir la déclaration."
+    },
+    {
+      "sujet": "Suivre un chantier de taille par parcelle",
+      "action": "Nouvel article avec relevé CSV",
+      "page": "chantier-taille-vigne-temps-cout.html",
+      "raison": "Le guide du coût par bouteille ne donne pas de journal de chantier, de distinction entre durée d’équipe et heures-personnes, ni de comparaison prévu/réalisé par surface terminée. Angle d’organisation du travail, sans conseils agronomiques de taille."
+    }
+  ],
+  "ux_ui": {
+    "point_entree": "Actualités générales, catégorie Douane ou Vigne selon l’article, Ressources et guides de référence concernés.",
+    "hierarchie": "Question précise, réponse datée, sommaire, procédure ou exemple refaisable, sources et liens vers les guides de fond.",
+    "etats": "Lecture statique sans compte ni chargement de données. Le guide Douane distingue accès au compte, accès à la messagerie et habilitation au service ; il renvoie à l’assistance sans recueillir de secret. Le relevé de taille distingue valeurs fictives, données réelles à saisir et postes manquants.",
+    "feedback": "Liens de téléchargement nommés, format CSV et absence de calcul automatique annoncés. Les sources et la date permettent de vérifier une évolution de procédure.",
+    "donnees": "Heures-personnes, durée, surface effectivement achevée et euros distingués. Hypothèses entièrement fictives et non présentées comme barème ou performance. Aucun identifiant personnel ou accès réel demandé.",
+    "responsive": "Composants article et cartes existants. Tableaux dans des régions défilantes nommées ; aucune largeur de page imposée sur mobile.",
+    "accessibilite": "Titres structurés, sommaire clavier, légende et en-têtes de tableaux, téléchargement explicite, contenu disponible sans JavaScript.",
+    "coherence": "Header, footer, consentement et styles existants ; aucune nouvelle fonction applicative, aucun nouveau JavaScript ni moteur de calcul.",
+    "acceptation": [
+      "Une intention distincte par nouvelle URL, liens vers les références existantes et aucun article cloné par année.",
+      "Liens, canonique, dates Article et sitemap cohérents ; sources et exemples visibles dans le HTML.",
+      "Lecture mobile et ordinateur, clavier, sans JavaScript ; CSV lisible en UTF-8 et montants de l’exemple vérifiés."
+    ]
+  },
+  "assistant": "Site vitrine uniquement : aucune nouvelle route Django, aucun bouton métier de l’ERP ni unité d’assistant concernée.",
+  "livraison": "Deux lots éditoriaux séparés, chacun figé, qualifié et publié avec contrôle de la révision distante. Aucune migration ni donnée réelle. Retour arrière par annulation du seul commit concerné et republication.",
+  "articles": {
+    "douane-double-authentification-2027.html": {
+      "titre": "Compte Douane : préparer la double authentification du 19 janvier 2027",
+      "sources_verifiees": [
+        "https://www.douane.gouv.fr/actualites/renforcement-de-la-securite-sur-votre-compte-douanegouvfr",
+        "https://www.douane.gouv.fr/services-en-ligne/contributions-indirectes-en-ligne-alcools-ciel",
+        "https://www.douane.gouv.fr/services-aide/infos-douane-service",
+        "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/double-authentification"
+      ],
+      "date_verification": "2026-12-17"
+    }
+  }
+}

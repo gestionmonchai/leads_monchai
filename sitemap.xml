@@ -68,7 +68,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://monchai.fr/de/actualites-douane-declarations.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://monchai.fr/zh/actualites-douane-declarations.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://monchai.fr/actualites-douane-declarations.html" />
-    <lastmod>2026-09-03</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -248,7 +248,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://monchai.fr/de/actualites-reglementaires.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://monchai.fr/zh/actualites-reglementaires.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://monchai.fr/actualites-reglementaires.html" />
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1677,7 +1677,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-  <url><loc>https://monchai.fr/ressources.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://monchai.fr/ressources.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://monchai.fr/cout-de-revient-bouteille-vin.html</loc><lastmod>2026-09-16</lastmod></url>
   <!-- FILE-ATTENTE : nouvelles URL insérées sous cette ligne (workflow publier-article.yml). Ne pas supprimer ce repère. -->
   <url>
@@ -1982,4 +1982,5 @@
 <url><loc>https://monchai.fr/aide-cap-viticulture-centre-viticulture.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://monchai.fr/aide-cee-energie-viticulture.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://monchai.fr/viticulture-2027-changements.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://monchai.fr/douane-double-authentification-2027.html</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

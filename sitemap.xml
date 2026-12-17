@@ -368,7 +368,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://monchai.fr/de/actualites-vigne-phyto.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://monchai.fr/zh/actualites-vigne-phyto.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://monchai.fr/actualites-vigne-phyto.html" />
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1613,7 +1613,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://monchai.fr/de/vigne-vendanges.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://monchai.fr/zh/vigne-vendanges.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://monchai.fr/vigne-vendanges.html" />
-    <lastmod>2026-09-03</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1983,4 +1983,5 @@
 <url><loc>https://monchai.fr/aide-cee-energie-viticulture.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://monchai.fr/viticulture-2027-changements.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://monchai.fr/douane-double-authentification-2027.html</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://monchai.fr/chantier-taille-vigne-temps-cout.html</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

@@ -74,6 +74,14 @@
         "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/double-authentification"
       ],
       "date_verification": "2026-12-17"
+    },
+    "chantier-taille-vigne-temps-cout.html": {
+      "titre": "Chantier de taille : suivre les heures et le coût par parcelle",
+      "sources_verifiees": [
+        "https://techniloire.com/sites/default/files/veg_brochure_touraine_est37_vf.pdf#page=4",
+        "https://lepaysanvigneron.com/a-ca12"
+      ],
+      "date_verification": "2026-12-17"
     }
   }
 }

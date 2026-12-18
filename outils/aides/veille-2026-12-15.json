@@ -150,7 +150,7 @@
       "revue_note": "Le BOFiP courant confirme l’application jusqu’à 2028, la condition de recettes bio et les règles de cumul. La loi de finances 2027 ne peut pas être anticipée.",
       "sources_prioritaires": [
         [
-          "BOFiP — crédit d’impôt agriculture biologique, version du 3 juin 2026",
+          "BOFiP · crédit d’impôt agriculture biologique, version du 3 juin 2026",
           "https://bofip.impots.gouv.fr/bofip/1585-PGP.html/identifiant%3DBOI-BA-RICI-20-40-20260603"
         ]
       ]
@@ -162,7 +162,7 @@
       "revue_note": "Service Public confirme l’exonération locale sous délibération. L’échéance de déclaration avant le 1er janvier et les justificatifs sont à examiner avec les impôts pour les parcelles concernées.",
       "sources_prioritaires": [
         [
-          "Service Public — TFPNB, exonérations et démarches",
+          "Service Public · TFPNB, exonérations et démarches",
           "https://entreprendre.service-public.gouv.fr/vosdroits/F31638"
         ]
       ]
@@ -202,7 +202,7 @@
       "demarche": "Pour une nouvelle demande, vérifier auprès de la DDT(M) du siège la reconnaissance de l’aléa, les communes, les productions et les dates. Le guichet des Deux-Sèvres cité ici est clos depuis le 4 décembre 2026 inclus. Une reconnaissance dans un autre département n’étend pas automatiquement la demande au vôtre.",
       "sources_prioritaires": [
         [
-          "Préfecture des Deux-Sèvres — prolongation ISN au 4 décembre 2026",
+          "Préfecture des Deux-Sèvres · prolongation ISN au 4 décembre 2026",
           "https://www.deux-sevres.gouv.fr/Actions-de-l-Etat/Agriculture-foret-et-developpement-rural/Aides-conjoncturelles-et-calamites-agricoles/ISN-date-prolongee-des-depots-de-vos-demandes"
         ]
       ]
@@ -277,11 +277,11 @@
       "revue_note": "Le report publié le 10 décembre remplace les anciennes échéances PARCEL et de paiement. La fiche reste réservée au paiement des dossiers acceptés.",
       "sources_prioritaires": [
         [
-          "FranceAgriMer — arrachage 2026, report des échéances",
+          "FranceAgriMer · arrachage 2026, report des échéances",
           "https://www.franceagrimer.fr/aides/aide-nationale-larrachage-definitif-de-vignes-2026"
         ],
         [
-          "Bulletin officiel — décision du 9 décembre 2026 INTV-GPASV-2026-85",
+          "Bulletin officiel · décision du 9 décembre 2026 INTV-GPASV-2026-85",
           "https://info.agriculture.gouv.fr/boagri/document_administratif-a7c27339-d5ad-49a6-a946-f1d56796c31d"
         ]
       ]
@@ -307,7 +307,7 @@
       "exemple": "Décrivez les visites proposées, leurs publics et les périodes d’accueil. Cela permet d’examiner avec l’interprofession la contribution du domaine à une destination, sans anticiper sa sélection.",
       "sources": [
         [
-          "FranceAgriMer / FEAGA — présentation et documents officiels",
+          "FranceAgriMer / FEAGA · présentation et documents officiels",
           "https://www.franceagrimer.fr/aides/promotion-oenotourisme-appel-projets-2026"
         ]
       ],
@@ -354,7 +354,7 @@
       "exemple": "Un ODG peut préparer les questions de ses adhérents sur un signe de qualité et en discuter avec un porteur admissible, sans présenter cette préparation comme un programme financé.",
       "sources": [
         [
-          "FranceAgriMer / FEAGA — présentation et documents officiels",
+          "FranceAgriMer / FEAGA · présentation et documents officiels",
           "https://www.franceagrimer.fr/aides/information-marche-interieur-appel-projets-2026-2027"
         ]
       ],
@@ -401,7 +401,7 @@
       "exemple": "Un groupe travaillant sur la réussite des plantations peut inventorier ses observations et les questions à tester avec un institut. Identifier ce que le projet doit mesurer avant d’établir son budget.",
       "sources": [
         [
-          "FranceAgriMer / CASDAR et CNIV — présentation et documents officiels",
+          "FranceAgriMer / CASDAR et CNIV · présentation et documents officiels",
           "https://www.franceagrimer.fr/aides/casdar-appel-projet-du-plan-national-durabilite-du-vignoble-2027"
         ]
       ],
@@ -449,7 +449,7 @@
       "exemple": "Un ODG souhaitant tester une méthode de circulation des données peut préciser les usages communs à plusieurs bassins et les acteurs nécessaires, avant d’envisager un partenariat de recherche.",
       "sources": [
         [
-          "FranceAgriMer / CASDAR — présentation et documents officiels",
+          "FranceAgriMer / CASDAR · présentation et documents officiels",
           "https://www.franceagrimer.fr/aides/casdar-appel-projets-co-innovations-2027"
         ]
       ],
@@ -496,7 +496,7 @@
       "exemple": "Un réseau viticole peut partir d’une méthode déjà éprouvée de suivi des interventions et définir des démonstrations et une évaluation d’usage avec les exploitations participantes.",
       "sources": [
         [
-          "FranceAgriMer / CASDAR — présentation et documents officiels",
+          "FranceAgriMer / CASDAR · présentation et documents officiels",
           "https://www.franceagrimer.fr/aides/casdar-appel-projets-demultiplication-2027"
         ]
       ],
@@ -547,7 +547,7 @@
       "exemple": "Pour un projet partagé de valorisation des vins, décrire les flux, les débouchés et l’organisation avant de chercher les dépenses admissibles de la structure porteuse.",
       "sources": [
         [
-          "FranceAgriMer / Plan Agriculture Méditerranée — présentation et documents officiels",
+          "FranceAgriMer / Plan Agriculture Méditerranée · présentation et documents officiels",
           "https://www.franceagrimer.fr/aides/appel-projets-structuration-de-filieres-aap-pam-2026"
         ]
       ],
@@ -595,7 +595,7 @@
       "exemple": "Décrire l’usage attendu, le matériel existant et l’effet du nouvel investissement. Cette préparation permet de discuter le besoin réel et le reste à financer.",
       "sources": [
         [
-          "Région Occitanie — présentation et documents officiels",
+          "Région Occitanie · présentation et documents officiels",
           "https://www.laregion.fr/Pass-Petits-investissements-dans-les-exploitations-agricoles"
         ]
       ],
@@ -641,7 +641,7 @@
       "exemple": "Distinguer les investissements urgents des transformations du domaine et les ordonner dans un plan. Demander quels postes peuvent être présentés ensemble avant de signer.",
       "sources": [
         [
-          "Région Occitanie / FEADER — présentation et documents officiels",
+          "Région Occitanie / FEADER · présentation et documents officiels",
           "https://www.europe-en-occitanie.eu/Investissements-exploitations-agricoles-FEADER23-27"
         ]
       ],
@@ -688,7 +688,7 @@
       "exemple": "Présenter séparément les dépenses d’équipement et les besoins liés au stockage d’un millésime. Comparer les échéanciers avant de retenir un financement.",
       "sources": [
         [
-          "Région Occitanie / fonds européens et opérateurs financiers — présentation et documents officiels",
+          "Région Occitanie / fonds européens et opérateurs financiers · présentation et documents officiels",
           "https://www.europe-en-occitanie.eu/FOSTER-Region-Occitanie"
         ]
       ],
@@ -734,7 +734,7 @@
       "exemple": "Pour un nouveau mode de vente à la ferme, séparer aménagements, matériels et produits concernés. Expliquer ce qui relève de la diversification et ce qui relève de la production habituelle.",
       "sources": [
         [
-          "Région Bourgogne-Franche-Comté / FEADER — présentation et documents officiels",
+          "Région Bourgogne-Franche-Comté / FEADER · présentation et documents officiels",
           "https://www.europe-bfc.eu/nos-aides/investissements-pour-la-diversification-des-activites-et-des-productions-agricoles"
         ]
       ],
@@ -781,7 +781,7 @@
       "exemple": "Inventorier les interventions et consommations que l’investissement doit améliorer, puis documenter les caractéristiques du matériel envisagé avec le fournisseur.",
       "sources": [
         [
-          "Région Bourgogne-Franche-Comté / FEADER — présentation et documents officiels",
+          "Région Bourgogne-Franche-Comté / FEADER · présentation et documents officiels",
           "https://www.europe-bfc.eu/nos-aides/accompagnement-des-transitions-agroecologiques-des-productions-vegetales"
         ]
       ],
@@ -827,7 +827,7 @@
       "exemple": "Présenter l’activité réelle, la part des ventes professionnelles et les investissements. Cette description permet à l’instructeur d’orienter le projet vers le guichet adéquat.",
       "sources": [
         [
-          "Région Bourgogne-Franche-Comté / FEADER — présentation et documents officiels",
+          "Région Bourgogne-Franche-Comté / FEADER · présentation et documents officiels",
           "https://www.europe-bfc.eu/nos-aides/soutien-aux-industries-agro-alimentaires"
         ]
       ],
@@ -875,7 +875,7 @@
       "exemple": "Séparer le projet individuel de celui porté par la CUMA et relever les investissements déjà engagés. Vérifier avec l’instructeur ceux qui peuvent entrer dans un futur dossier.",
       "sources": [
         [
-          "Région Sud / FEADER — présentation et documents officiels",
+          "Région Sud / FEADER · présentation et documents officiels",
           "https://europe.maregionsud.fr/aides-et-appels-a-projets/projets/detail/contrat-de-transition-2025-26-intervention-regionale-7301-et-7317"
         ]
       ],
@@ -922,7 +922,7 @@
       "exemple": "À partir des besoins des adhérents, préciser les surfaces et périodes d’usage, l’organisation et les charges. Le projet collectif se justifie par des usages réels.",
       "sources": [
         [
-          "Région Nouvelle-Aquitaine / FEADER — présentation et documents officiels",
+          "Région Nouvelle-Aquitaine / FEADER · présentation et documents officiels",
           "https://les-aides.nouvelle-aquitaine.fr/economie-et-emploi/pcae-investissements-collectifs-cuma"
         ]
       ],
@@ -968,7 +968,7 @@
       "exemple": "Documenter la ressource, les besoins saisonniers et les économies possibles avant de dimensionner les travaux. Distinguer stockage, réseau et équipement de la parcelle.",
       "sources": [
         [
-          "Région Nouvelle-Aquitaine / FEADER — présentation et documents officiels",
+          "Région Nouvelle-Aquitaine / FEADER · présentation et documents officiels",
           "https://les-aides.nouvelle-aquitaine.fr/economie-et-emploi/irrigation-agricole-developpement-des-infrastructures-hydrauliques-individuelles-ou-collectives"
         ]
       ],
@@ -1015,7 +1015,7 @@
       "exemple": "Présenter le bilan des usages de l’eau et l’objectif de l’étude. Comparer l’économie de ressource et le besoin de stockage avant de choisir l’équipement.",
       "sources": [
         [
-          "Région Grand Est / Agence de l’eau Rhin-Meuse selon le projet — présentation et documents officiels",
+          "Région Grand Est / Agence de l’eau Rhin-Meuse selon le projet · présentation et documents officiels",
           "https://www.grandest.fr/vos-aides-regionales/economie-eau-agriculture/"
         ]
       ],
@@ -1061,7 +1061,7 @@
       "exemple": "Un collectif peut préparer une question de transition ou de développement de la filière et préciser ce qu’il attend d’un accompagnement, avant d’examiner son inscription dans une action.",
       "sources": [
         [
-          "Région Centre-Val de Loire / CAP filière Viticulture — présentation et documents officiels",
+          "Région Centre-Val de Loire / CAP filière Viticulture · présentation et documents officiels",
           "https://www.centre-valdeloire.fr/le-guide-des-aides-de-la-region-centre-val-de-loire/viticulture"
         ]
       ],
@@ -1107,7 +1107,7 @@
       "exemple": "À partir du DUERP, choisir une situation précise : manutention, circulation ou risque de chute. Examiner avec le conseiller la solution de prévention avant de consulter les fournisseurs.",
       "sources": [
         [
-          "MSA / service Santé-Sécurité au Travail — présentation et documents officiels",
+          "MSA / service Santé-Sécurité au Travail · présentation et documents officiels",
           "https://lorraine.msa.fr/lfp/afsa"
         ],
         [
@@ -1157,7 +1157,7 @@
       "exemple": "Pour un projet au chai, inventorier les équipements et consommations, identifier la solution technique puis comparer les offres sur le même périmètre et avec le même reste à charge.",
       "sources": [
         [
-          "Ministère de la Transition écologique / opérateurs CEE — présentation et documents officiels",
+          "Ministère de la Transition écologique / opérateurs CEE · présentation et documents officiels",
           "https://www.ecologie.gouv.fr/politiques-publiques/operations-standardisees-deconomies-denergie"
         ]
       ],

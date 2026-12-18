@@ -9,7 +9,7 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="icon" type="image/png" href="../assets/img/favicon-mon-chai-96.png">
-  <title>Connecteur (MCP + OAuth 2.1) — Documentation développeurs Mon Chai</title>
+  <title>Connecteur (MCP + OAuth 2.1) · Documentation développeurs Mon Chai</title>
   <meta name="description" content="Obtenir un accès en lecture à une exploitation et appeler les outils : découverte, enregistrement, autorisation, jeton, appels, révocation.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://monchai.fr/developpeurs/connecteur.html">
@@ -267,7 +267,7 @@ l'exploitation, ou si l'accès a été révoqué : votre application doit alors
 relancer l'autorisation.</p>
 
 <h2 id="revocation">Révoquer l'accès</h2>
-<p>Depuis votre application (RFC 7009) — n'importe lequel des deux jetons
+<p>Depuis votre application (RFC 7009) · n'importe lequel des deux jetons
 coupe <strong>tout</strong> l'accès :</p>
 <pre tabindex="0" aria-label="Révoquer"><code>curl -s -o /dev/null -w &quot;%{http_code}\n&quot; -X POST &quot;$MON_CHAI/oauth/revoke&quot; \
   -d &quot;token=$RAFRAICHI&quot; \
@@ -322,12 +322,12 @@ Claude</a> et peut révoquer chacun d'eux ; l'effet est immédiat.</p>
 
 
 <h2 id="exemple-python">Exemple complet : lire mes stocks depuis mon appli (Python)</h2>
-<p>Installation : <code>pip install &quot;mcp==2.1.1&quot;</code> — lancement :
+<p>Installation : <code>pip install &quot;mcp==2.1.1&quot;</code> · lancement :
 <code>python mes_stocks.py</code>. Le script affiche un lien d'autorisation ;
 ouvrez-le, autorisez, et le résultat s'affiche dans le terminal. Outils
 appelés : <code>contexte_connexion</code>, <code>stock_resume</code>.
 Fichier <code>mes_stocks.py</code>, à copier tel quel :</p>
-<pre tabindex="0" aria-label="Code de mes_stocks.py"><code>&quot;&quot;&quot;Lire mes stocks Mon Chai depuis mon appli — exemple complet en Python.
+<pre tabindex="0" aria-label="Code de mes_stocks.py"><code>&quot;&quot;&quot;Lire mes stocks Mon Chai depuis mon appli · exemple complet en Python.
 
 Ce que fait ce script :
   1. il se présente à Mon Chai comme une application (enregistrement
@@ -455,13 +455,13 @@ async def main() -&gt; None:
     async with httpx2.AsyncClient(auth=oauth, timeout=30) as http:
         async with Client(streamable_http_client(SERVEUR_MCP, http_client=http)) as mon_chai:
             contexte = donnees(await mon_chai.call_tool(&quot;contexte_connexion&quot;, {}))
-            print(&quot;Exploitation :&quot;, contexte.get(&quot;exploitation&quot;), &quot;— rôle :&quot;, contexte.get(&quot;role&quot;))
+            print(&quot;Exploitation :&quot;, contexte.get(&quot;exploitation&quot;), &quot;· rôle :&quot;, contexte.get(&quot;role&quot;))
 
             stock = donnees(await mon_chai.call_tool(&quot;stock_resume&quot;, {}))
             if stock.get(&quot;etat&quot;) != &quot;ok&quot;:
                 print(&quot;Stocks non lisibles :&quot;, stock.get(&quot;etat&quot;), stock.get(&quot;message&quot;, &quot;&quot;))
                 return
-            print(&quot;Bouteilles :&quot;, stock[&quot;bouteilles_total&quot;], &quot;— vrac :&quot;, stock[&quot;vrac_litres&quot;], &quot;L&quot;)
+            print(&quot;Bouteilles :&quot;, stock[&quot;bouteilles_total&quot;], &quot;· vrac :&quot;, stock[&quot;vrac_litres&quot;], &quot;L&quot;)
             for ligne in stock[&quot;par_cuvee&quot;]:
                 print(f&quot;  {ligne[&#x27;cuvee&#x27;]} : {ligne[&#x27;bouteilles&#x27;]} bouteilles&quot;)
 
@@ -471,13 +471,13 @@ if __name__ == &quot;__main__&quot;:
 </code></pre>
 
 <h2 id="exemple-typescript">Exemple complet : lister mes impayés (TypeScript)</h2>
-<p>Installation : <code>npm install @modelcontextprotocol/sdk@1.32.1 tsx</code> — lancement :
+<p>Installation : <code>npm install @modelcontextprotocol/sdk@1.32.1 tsx</code> · lancement :
 <code>npx tsx mes_impayes.ts</code>. Le script affiche un lien d'autorisation ;
 ouvrez-le, autorisez, et le résultat s'affiche dans le terminal. Outils
 appelés : <code>factures_impayees</code>.
 Fichier <code>mes_impayes.ts</code>, à copier tel quel :</p>
 <pre tabindex="0" aria-label="Code de mes_impayes.ts"><code>/**
- * Lister mes impayés Mon Chai depuis mon appli — exemple complet en TypeScript.
+ * Lister mes impayés Mon Chai depuis mon appli · exemple complet en TypeScript.
  *
  * Ce que fait ce script :
  *   1. il se présente à Mon Chai comme une application (enregistrement
@@ -607,9 +607,9 @@ async function main() {
   } else if (impayes.etat !== &quot;ok&quot;) {
     console.log(&quot;Factures non lisibles :&quot;, impayes.etat, impayes.message ?? &quot;&quot;);
   } else {
-    console.log(`${impayes.nombre} facture(s) impayée(s), ${impayes.nombre_echues} échue(s) — total dû : ${impayes.montant_du_total} €`);
+    console.log(`${impayes.nombre} facture(s) impayée(s), ${impayes.nombre_echues} échue(s) · total dû : ${impayes.montant_du_total} €`);
     for (const facture of impayes.factures) {
-      console.log(`  ${facture.numero}  ${facture.client}  reste dû ${facture.reste_du} €  échéance ${facture.date_echeance ?? &quot;—&quot;}`);
+      console.log(`  ${facture.numero}  ${facture.client}  reste dû ${facture.reste_du} €  échéance ${facture.date_echeance ?? &quot;·&quot;}`);
     }
   }
   await client.close();
@@ -631,7 +631,7 @@ pour vérifier cette page. Versions testées : <code>mcp</code> 2.1.1 (Python) e
 
   <footer class="dv-pied">
     <div class="dv-pied__barre">
-      <span>Mon Chai — logiciel de gestion viticole, développé et hébergé en France.</span>
+      <span>Mon Chai · logiciel de gestion viticole, développé et hébergé en France.</span>
       <span>Une question : <a href="mailto:contact@monchai.fr">contact@monchai.fr</a> · <a href="contact.html">Contact et support</a></span>
     </div>
   </footer>

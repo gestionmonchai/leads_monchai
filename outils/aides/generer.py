@@ -34,8 +34,8 @@ def write(p,s):
 REG=dict((r[0],r[1]) for r in REGIONS)
 def territoire(a):
  if a.get('territoire_libelle'): return a['territoire_libelle']
- if a['territoire']==['fr']: return 'France — conditions locales et statut à vérifier'
- if a['territoire']==['metropole']: return 'Métropole — cadre territorial à vérifier, Corse comprise selon dispositif'
+ if a['territoire']==['fr']: return 'France · conditions locales et statut à vérifier'
+ if a['territoire']==['metropole']: return 'Métropole · cadre territorial à vérifier, Corse comprise selon dispositif'
  return ', '.join(REG[r] for r in a['territoire'])
 
 def date_fr(value):

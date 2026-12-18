@@ -9,8 +9,8 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="icon" type="image/png" href="../assets/img/favicon-mon-chai-96.png">
-  <title>API REST v1 — Documentation développeurs Mon Chai</title>
-  <meta name="description" content="Lire stocks et factures avec une clé d&#x27;API personnelle et de simples requêtes HTTP — référence engendrée depuis la description OpenAPI.">
+  <title>API REST v1 · Documentation développeurs Mon Chai</title>
+  <meta name="description" content="Lire stocks et factures avec une clé d&#x27;API personnelle et de simples requêtes HTTP · référence engendrée depuis la description OpenAPI.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://monchai.fr/developpeurs/api-rest.html">
   <meta name="theme-color" content="#7B1E22">
@@ -62,7 +62,7 @@
 
     <main id="contenu" class="dv-contenu" tabindex="-1">
       <h1>API REST v1</h1>
-      <p class="dv-chapo">Lire stocks et factures avec une clé d&#x27;API personnelle et de simples requêtes HTTP — référence engendrée depuis la description OpenAPI.</p>
+      <p class="dv-chapo">Lire stocks et factures avec une clé d&#x27;API personnelle et de simples requêtes HTTP · référence engendrée depuis la description OpenAPI.</p>
       
 <p>L'API REST v1 lit les <strong>mêmes données que le
 <a href="connecteur.html">connecteur</a></strong> (chaque point d'API sert
@@ -75,7 +75,7 @@ vaut pour <strong>une personne</strong> dans <strong>une exploitation</strong>.<
   <p><strong>Connecteur MCP ou API REST : lequel choisir ?</strong></p>
   <ul>
     <li><strong>API REST</strong> : un script, un tableur, un serveur, une
-      tâche planifiée — un programme qui tourne seul. Une clé dans une variable
+      tâche planifiée · un programme qui tourne seul. Une clé dans une variable
       d'environnement, un <code>GET</code>, du JSON.</li>
     <li><strong>Connecteur MCP</strong> : un assistant IA (Claude, ChatGPT) ou une
       application dont chaque utilisateur se connecte lui-même à Mon Chai, avec
@@ -308,7 +308,7 @@ Réponses : <code>200</code>, <code>400</code>, <code>401</code>, <code>403</cod
 
 
 <h2 id="exemples">Exemples complets</h2>
-<p>Ils lisent la clé dans la variable d'environnement <code>MON_CHAI_CLE</code> —
+<p>Ils lisent la clé dans la variable d'environnement <code>MON_CHAI_CLE</code> ·
 jamais écrite dans le code. Dans un terminal (bash, zsh, Git Bash) :</p>
 <pre tabindex="0" aria-label="Variable de la clé"><code>export MON_CHAI_CLE="mc_live_…"   # collez votre clé ; PowerShell : $env:MON_CHAI_CLE = "…"</code></pre>
 
@@ -322,9 +322,9 @@ jamais écrite dans le code. Dans un terminal (bash, zsh, Git Bash) :</p>
 
 
 <h3 id="exemple-api-python">Mes stocks et mes impayés (Python)</h3>
-<p>Installation : pip install httpx — lancement : <code>python api_mes_donnees.py</code>.
+<p>Installation : pip install httpx · lancement : <code>python api_mes_donnees.py</code>.
 Fichier <code>api_mes_donnees.py</code>, à copier tel quel :</p>
-<pre tabindex="0" aria-label="Code de api_mes_donnees.py"><code>&quot;&quot;&quot;Mes stocks et mes impayés par l&#x27;API REST v1 de Mon Chai — exemple complet en Python.
+<pre tabindex="0" aria-label="Code de api_mes_donnees.py"><code>&quot;&quot;&quot;Mes stocks et mes impayés par l&#x27;API REST v1 de Mon Chai · exemple complet en Python.
 
 Avant de lancer :
   1. dans Mon Chai, Administration › Connecteur IA &amp; clés d&#x27;API › « Clés d&#x27;API
@@ -365,10 +365,10 @@ def main() -&gt; None:
     entetes = {&quot;Authorization&quot;: f&quot;Bearer {CLE}&quot;}
     with httpx.Client(base_url=MON_CHAI + &quot;/api/v1&quot;, headers=entetes, timeout=30) as client:
         moi = lire(client, &quot;/moi&quot;)
-        print(&quot;Exploitation :&quot;, moi[&quot;exploitation&quot;], &quot;— portées :&quot;, &quot;, &quot;.join(moi[&quot;portee&quot;]))
+        print(&quot;Exploitation :&quot;, moi[&quot;exploitation&quot;], &quot;· portées :&quot;, &quot;, &quot;.join(moi[&quot;portee&quot;]))
 
         stocks = lire(client, &quot;/stocks&quot;)
-        print(&quot;Bouteilles :&quot;, stocks[&quot;bouteilles_total&quot;], &quot;— vrac :&quot;, stocks[&quot;vrac_litres&quot;], &quot;L&quot;)
+        print(&quot;Bouteilles :&quot;, stocks[&quot;bouteilles_total&quot;], &quot;· vrac :&quot;, stocks[&quot;vrac_litres&quot;], &quot;L&quot;)
         for ligne in stocks[&quot;par_cuvee&quot;]:
             print(f&quot;  {ligne[&#x27;cuvee&#x27;]} : {ligne[&#x27;bouteilles&#x27;]} bouteilles&quot;)
 
@@ -377,10 +377,10 @@ def main() -&gt; None:
             print(&quot;Aucune facture impayée.&quot;)
             return
         print(f&quot;{impayes[&#x27;nombre&#x27;]} facture(s) impayée(s), {impayes[&#x27;nombre_echues&#x27;]} échue(s)&quot;
-              f&quot; — total dû : {impayes[&#x27;montant_du_total&#x27;]} €&quot;)
+              f&quot; · total dû : {impayes[&#x27;montant_du_total&#x27;]} €&quot;)
         for facture in impayes[&quot;factures&quot;]:
             print(f&quot;  {facture[&#x27;numero&#x27;]}  {facture[&#x27;client&#x27;]}  reste dû {facture[&#x27;reste_du&#x27;]} €&quot;
-                  f&quot;  échéance {facture[&#x27;date_echeance&#x27;] or &#x27;—&#x27;}&quot;)
+                  f&quot;  échéance {facture[&#x27;date_echeance&#x27;] or &#x27;·&#x27;}&quot;)
 
 
 if __name__ == &quot;__main__&quot;:
@@ -388,10 +388,10 @@ if __name__ == &quot;__main__&quot;:
 </code></pre>
 
 <h3 id="exemple-api-typescript">Mes stocks et mes impayés (TypeScript)</h3>
-<p>Installation : aucune dépendance (fetch de Node.js 18+) ; tsx pour exécuter le TypeScript — lancement : <code>npx tsx api_mes_donnees.ts</code>.
+<p>Installation : aucune dépendance (fetch de Node.js 18+) ; tsx pour exécuter le TypeScript · lancement : <code>npx tsx api_mes_donnees.ts</code>.
 Fichier <code>api_mes_donnees.ts</code>, à copier tel quel :</p>
 <pre tabindex="0" aria-label="Code de api_mes_donnees.ts"><code>/**
- * Mes stocks et mes impayés par l&#x27;API REST v1 de Mon Chai — exemple complet en TypeScript.
+ * Mes stocks et mes impayés par l&#x27;API REST v1 de Mon Chai · exemple complet en TypeScript.
  *
  * Avant de lancer :
  *   1. dans Mon Chai, Administration › Connecteur IA &amp; clés d&#x27;API › « Clés d&#x27;API
@@ -430,10 +430,10 @@ async function main() {
   if (!CLE) throw new Error(&quot;Définissez la variable d&#x27;environnement MON_CHAI_CLE (votre clé d&#x27;API).&quot;);
 
   const moi = await lire(&quot;/moi&quot;);
-  console.log(`Exploitation : ${moi.exploitation} — portées : ${moi.portee.join(&quot;, &quot;)}`);
+  console.log(`Exploitation : ${moi.exploitation} · portées : ${moi.portee.join(&quot;, &quot;)}`);
 
   const stocks = await lire(&quot;/stocks&quot;);
-  console.log(`Bouteilles : ${stocks.bouteilles_total} — vrac : ${stocks.vrac_litres} L`);
+  console.log(`Bouteilles : ${stocks.bouteilles_total} · vrac : ${stocks.vrac_litres} L`);
   for (const ligne of stocks.par_cuvee) {
     console.log(`  ${ligne.cuvee} : ${ligne.bouteilles} bouteilles`);
   }
@@ -443,9 +443,9 @@ async function main() {
     console.log(&quot;Aucune facture impayée.&quot;);
     return;
   }
-  console.log(`${impayes.nombre} facture(s) impayée(s), ${impayes.nombre_echues} échue(s) — total dû : ${impayes.montant_du_total} €`);
+  console.log(`${impayes.nombre} facture(s) impayée(s), ${impayes.nombre_echues} échue(s) · total dû : ${impayes.montant_du_total} €`);
   for (const facture of impayes.factures) {
-    console.log(`  ${facture.numero}  ${facture.client}  reste dû ${facture.reste_du} €  échéance ${facture.date_echeance ?? &quot;—&quot;}`);
+    console.log(`  ${facture.numero}  ${facture.client}  reste dû ${facture.reste_du} €  échéance ${facture.date_echeance ?? &quot;·&quot;}`);
   }
 }
 
@@ -463,7 +463,7 @@ serveur réel, avec une clé de test, pour vérifier cette page.</p>
 
   <footer class="dv-pied">
     <div class="dv-pied__barre">
-      <span>Mon Chai — logiciel de gestion viticole, développé et hébergé en France.</span>
+      <span>Mon Chai · logiciel de gestion viticole, développé et hébergé en France.</span>
       <span>Une question : <a href="mailto:contact@monchai.fr">contact@monchai.fr</a> · <a href="contact.html">Contact et support</a></span>
     </div>
   </footer>

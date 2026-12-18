@@ -5,8 +5,8 @@
   "entries": [
     {
       "id": "civc",
-      "label": "Champagne — CIVC / Comité Champagne",
-      "name": "CIVC — Comité interprofessionnel du vin de Champagne",
+      "label": "Champagne · CIVC / Comité Champagne",
+      "name": "CIVC · Comité interprofessionnel du vin de Champagne",
       "html": "<p><strong>En Champagne, la déclaration de récolte passe par le Comité Champagne.</strong> La décision V.2.2026 du 22 juillet 2026 fixe son dépôt au <strong>5 novembre 2026 au plus tard</strong>. Elle distingue cette formalité de la déclaration d’approvisionnement et de production, attendue au plus tard le 10 décembre 2026.</p><p>Consultez les circulaires de campagne dans votre extranet pour les modalités applicables et les éventuelles mises à jour. N’attendez donc pas l’échéance générale de décembre pour vérifier votre situation.</p>",
       "sources": [
         {
@@ -30,8 +30,8 @@
     },
     {
       "id": "civa",
-      "label": "Alsace — CIVA",
-      "name": "CIVA — Comité interprofessionnel des vins d’Alsace",
+      "label": "Alsace · CIVA",
+      "name": "CIVA · Comité interprofessionnel des vins d’Alsace",
       "html": "<p><strong>Pour les ressortissants du CIVA, le dépôt s’effectue auprès de l’interprofession</strong>, sur le portail VinsAlsace.pro, et non dans VENDANGES. Vérifiez les consignes de récolte 2026 dans votre espace professionnel.</p><p>La déclaration de récolte CIVA et la déclaration de revendication auprès de l’AVA sont deux démarches à distinguer. La documentation AVA explique cette articulation ; son guide 2025 ne doit pas servir de calendrier pour la récolte 2026.</p>",
       "sources": [
         {
@@ -59,8 +59,8 @@
     },
     {
       "id": "bnic",
-      "label": "Cognac — BNIC",
-      "name": "BNIC — Bureau national interprofessionnel du Cognac",
+      "label": "Cognac · BNIC",
+      "name": "BNIC · Bureau national interprofessionnel du Cognac",
       "html": "<p><strong>Les récoltants ressortissants du BNIC déclarent auprès de leur interprofession.</strong> L’entrée professionnelle est l’extranet eBNIC, accessible depuis pro.cognac.fr.</p><p>Pour la récolte 2026, consultez le calendrier et les règles de validation de cet espace avant de déposer. La possibilité de modifier une déclaration dans VENDANGES jusqu’au 31 juillet suivant ne doit pas être transposée automatiquement au portail BNIC.</p>",
       "sources": [
         {
@@ -84,8 +84,8 @@
     },
     {
       "id": "interloire",
-      "label": "Val de Loire — InterLoire",
-      "name": "InterLoire — Interprofession des vins du Val de Loire",
+      "label": "Val de Loire · InterLoire",
+      "name": "InterLoire · Interprofession des vins du Val de Loire",
       "html": "<p><strong>Les ressortissants d’InterLoire peuvent déposer dans VENDANGES ou sur le portail de leur interprofession.</strong> Les conditions d’utilisation de vinsdeloire.pro prévoient des formulaires de déclaration de récolte et de production.</p><p>Les Vignerons Indépendants du Centre Val de Loire rappellent pour 2026 l’échéance du 10 décembre et présentent la saisie sur vinsdeloire.pro lorsque la récolte comporte uniquement des vins du ressort d’InterLoire. En cas de plusieurs productions, vérifiez le circuit adapté avant de saisir. Le Centre-Loire / BIVC possède ses propres outils : consultez sa fiche dédiée.</p>",
       "sources": [
         {
@@ -109,8 +109,8 @@
     },
     {
       "id": "anivin",
-      "label": "Vin De France — ANIVIN de France",
-      "name": "ANIVIN de France — Association nationale interprofessionnelle des vins de France",
+      "label": "Vin De France · ANIVIN de France",
+      "name": "ANIVIN de France · Association nationale interprofessionnelle des vins de France",
       "html": "<p><strong>Pour la récolte relevant du circuit douanier, utilisez VENDANGES.</strong> Les déclarations de volumes demandées par l’ANIVIN de France constituent une obligation interprofessionnelle distincte.</p><p>Si vous commercialisez du Vin De France avec mention de cépage ou de millésime, consultez aussi les démarches de certification de FranceAgriMer. Une déclaration de récolte ne tient pas lieu de certification.</p>",
       "sources": [
         {
@@ -134,8 +134,8 @@
     },
     {
       "id": "bnia",
-      "label": "Armagnac — BNIA",
-      "name": "BNIA — Bureau national interprofessionnel de l’Armagnac",
+      "label": "Armagnac · BNIA",
+      "name": "BNIA · Bureau national interprofessionnel de l’Armagnac",
       "html": "<p><strong>La récolte de raisins et le suivi des eaux-de-vie d’Armagnac sont des formalités distinctes.</strong> Pour la déclaration de récolte relevant du droit commun, reportez-vous au circuit VENDANGES.</p><p>Rapprochez-vous du BNIA pour les formalités propres à l’Armagnac, notamment le suivi des stocks et mouvements d’eaux-de-vie. Ne déduisez pas de la proximité des sigles BNIA et BNIC qu’ils utilisent le même portail de récolte.</p>",
       "sources": [
         {
@@ -159,8 +159,8 @@
     },
     {
       "id": "inter-beaujolais",
-      "label": "Beaujolais — Inter Beaujolais",
-      "name": "Inter Beaujolais — Interprofession des vins AOC du Beaujolais",
+      "label": "Beaujolais · Inter Beaujolais",
+      "name": "Inter Beaujolais · Interprofession des vins AOC du Beaujolais",
       "html": "<p><strong>La déclaration de récolte relève du circuit VENDANGES de droit commun.</strong> Pour un vin nouveau ou primeur, vérifiez séparément les formalités de revendication et de mise en marché de votre appellation : la date de dépôt de la récolte ne suffit pas à déterminer la date de commercialisation.</p><p>L’extranet d’Inter Beaujolais fournit notamment les coordonnées du service douanier de la viticulture.</p>",
       "sources": [
         {
@@ -180,8 +180,8 @@
     },
     {
       "id": "ivbd",
-      "label": "Bergerac et Duras — IVBD",
-      "name": "IVBD — Interprofession des vins de Bergerac et Duras",
+      "label": "Bergerac et Duras · IVBD",
+      "name": "IVBD · Interprofession des vins de Bergerac et Duras",
       "html": "<p><strong>Le dépôt de la récolte passe par VENDANGES.</strong> La Fédération des vins de Bergerac et Duras consacre une rubrique à la récolte 2026, avec une fiche d’information sur ce téléservice et les conditions de production du millésime.</p><p>Utilisez ces documents de la fédération de producteurs pour préparer les quantités et appellations, puis vérifiez séparément la revendication. L’IVBD et la fédération sont deux organismes à distinguer.</p>",
       "sources": [
         {
@@ -205,8 +205,8 @@
     },
     {
       "id": "civb",
-      "label": "Bordeaux — CIVB",
-      "name": "CIVB — Conseil interprofessionnel du vin de Bordeaux",
+      "label": "Bordeaux · CIVB",
+      "name": "CIVB · Conseil interprofessionnel du vin de Bordeaux",
       "html": "<p><strong>À Bordeaux, la FGVB confirme pour 2026 le dépôt dans VENDANGES.</strong> Sa communication du 15 septembre rappelle le 10 décembre 2026 pour les récoltants et bailleurs vinificateurs, et le 10 janvier 2027 pour la production des caves coopératives et négociants-vinificateurs.</p><p>Ces consignes proviennent de la Fédération des grands vins de Bordeaux, à distinguer du CIVB. Les démarches de votre ODG restent à vérifier pour la revendication.</p>",
       "sources": [
         {
@@ -226,8 +226,8 @@
     },
     {
       "id": "bivb",
-      "label": "Bourgogne — BIVB",
-      "name": "BIVB — Bureau interprofessionnel des vins de Bourgogne",
+      "label": "Bourgogne · BIVB",
+      "name": "BIVB · Bureau interprofessionnel des vins de Bourgogne",
       "html": "<p><strong>La CAVB publie des tutoriels 2026 pour enregistrer la déclaration de récolte dans VENDANGES et préparer les formalités sur Déclar’AOC.</strong> Consultez-les dans cet ordre pour éviter de confondre les deux outils.</p><p>Son information du 7 octobre 2026 annonce aussi une assistance aux déclarations et une échéance au 10 décembre 2026 pour la télédéclaration de production sur Déclar’AOC. La CAVB accompagne les producteurs ; elle ne se confond pas avec le BIVB.</p>",
       "sources": [
         {
@@ -251,8 +251,8 @@
     },
     {
       "id": "uivc",
-      "label": "Cahors et Côtes du Lot — UIVCCL / UIVC",
-      "name": "UIVCCL — Union interprofessionnelle du vin de Cahors et des Côtes du Lot (anciennement UIVC)",
+      "label": "Cahors et Côtes du Lot · UIVCCL / UIVC",
+      "name": "UIVCCL · Union interprofessionnelle du vin de Cahors et des Côtes du Lot (anciennement UIVC)",
       "html": "<p><strong>La déclaration de récolte suit le circuit VENDANGES de droit commun.</strong> L’accord interprofessionnel 2025–2027 utilise le nom UIVCCL et couvre l’AOP Cahors ainsi que l’IGP Côtes du Lot ; l’ancien sigle UIVC reste présent sur certains supports.</p><p>Préparez vos données en distinguant les produits et vérifiez les consignes de l’organisme compétent pour chaque revendication.</p>",
       "sources": [
         {
@@ -276,8 +276,8 @@
     },
     {
       "id": "bivc",
-      "label": "Centre-Loire — BIVC",
-      "name": "BIVC — Bureau interprofessionnel des vins du Centre",
+      "label": "Centre-Loire · BIVC",
+      "name": "BIVC · Bureau interprofessionnel des vins du Centre",
       "html": "<p><strong>Le BIVC / Centre-Loire ne doit pas être confondu avec InterLoire.</strong> Pour le dépôt douanier de récolte, suivez le circuit VENDANGES de droit commun.</p><p>Le guide des plateformes du BIVC distingue son portail DRM de la plateforme des ODG et de la FUVC, qui comporte notamment des démarches de récolte et de revendication. Ce guide aide à identifier les outils ; il ne constitue pas un calendrier de campagne 2026.</p>",
       "sources": [
         {
@@ -301,8 +301,8 @@
     },
     {
       "id": "civ-corse",
-      "label": "Corse — CIV Corse",
-      "name": "CIV Corse — Conseil interprofessionnel des vins de Corse",
+      "label": "Corse · CIV Corse",
+      "name": "CIV Corse · Conseil interprofessionnel des vins de Corse",
       "html": "<p><strong>Pour la récolte soumise au droit commun, le dépôt se fait dans VENDANGES.</strong> Le CIV Corse présente sur son site le rôle de l’interprofession et un accès à son espace professionnel.</p><p>Avant la saisie, séparez les volumes par produit et vérifiez auprès de votre ODG les formalités propres à l’AOP ou à l’IGP concernée.</p>",
       "sources": [
         {
@@ -322,8 +322,8 @@
     },
     {
       "id": "civj",
-      "label": "Jura — CIVJ",
-      "name": "CIVJ — Comité interprofessionnel des vins du Jura",
+      "label": "Jura · CIVJ",
+      "name": "CIVJ · Comité interprofessionnel des vins du Jura",
       "html": "<p><strong>Pour le dépôt douanier de récolte, utilisez VENDANGES selon la règle générale.</strong> Le CIVJ est le repère interprofessionnel des vins du Jura dans l’annuaire du CNIV.</p><p>La revendication et les autres formalités de votre appellation demandent une vérification distincte auprès de l’ODG. Consultez ses consignes 2026 avant de reprendre une date trouvée dans un ancien guide.</p>",
       "sources": [
         {
@@ -347,8 +347,8 @@
     },
     {
       "id": "civl",
-      "label": "Languedoc — CIVL",
-      "name": "CIVL — Conseil interprofessionnel des vins du Languedoc",
+      "label": "Languedoc · CIVL",
+      "name": "CIVL · Conseil interprofessionnel des vins du Languedoc",
       "html": "<p><strong>La déclaration de récolte relève du circuit VENDANGES de droit commun.</strong> Le CIVL présente les AOP et IGP de son ressort sur son site institutionnel.</p><p>Ne choisissez pas votre organisme sur le seul nom du département : identifiez le produit et l’ODG figurant dans vos documents. Les vins Pays d’Oc relèvent d’Inter Oc, présenté dans une fiche distincte.</p>",
       "sources": [
         {
@@ -368,8 +368,8 @@
     },
     {
       "id": "inter-oc",
-      "label": "Pays d’Oc IGP — Inter Oc",
-      "name": "Inter Oc — Interprofession des vins Pays d’Oc IGP",
+      "label": "Pays d’Oc IGP · Inter Oc",
+      "name": "Inter Oc · Interprofession des vins Pays d’Oc IGP",
       "html": "<p><strong>Le dépôt douanier de récolte passe par VENDANGES.</strong> Identifiez séparément les volumes destinés à Pays d’Oc IGP et consultez les consignes de l’organisme compétent pour leur revendication.</p><p>Le site officiel Pays d’Oc est le point de repère pour identifier le label et ses interlocuteurs. Ne déduisez pas un délai de revendication 2026 d’une ancienne campagne.</p>",
       "sources": [
         {
@@ -389,8 +389,8 @@
     },
     {
       "id": "cnpc",
-      "label": "Pineau des Charentes — CNPC",
-      "name": "CNPC — Comité national interprofessionnel du Pineau des Charentes",
+      "label": "Pineau des Charentes · CNPC",
+      "name": "CNPC · Comité national interprofessionnel du Pineau des Charentes",
       "html": "<p><strong>La récolte et la revendication du Pineau sont deux démarches à distinguer.</strong> Si votre exploitation relève du BNIC, vérifiez auprès de cet organisme les productions à déclarer dans son circuit de récolte.</p><p>Le CNPC fournit un accès professionnel sur son site. Cette entrée ne permet pas de confirmer publiquement ici un formulaire ni un calendrier de revendication 2026. Demandez les consignes actuelles à votre organisme compétent ; ne transposez pas la date d’une autre démarche.</p>",
       "sources": [
         {
@@ -410,8 +410,8 @@
     },
     {
       "id": "civp",
-      "label": "Provence — CIVP",
-      "name": "CIVP — Conseil interprofessionnel des vins de Provence",
+      "label": "Provence · CIVP",
+      "name": "CIVP · Conseil interprofessionnel des vins de Provence",
       "html": "<p><strong>Le calendrier vitivinicole des Vins de Provence renvoie à VENDANGES pour la déclaration de récolte et de production.</strong> Il précise que l’ancien service RECOLTE ne reçoit plus les nouveaux dépôts depuis la récolte 2025.</p><p>La déclaration de revendication constitue une autre étape. Vérifiez son délai auprès de votre ODG avant une première commercialisation.</p>",
       "sources": [
         {
@@ -431,8 +431,8 @@
     },
     {
       "id": "inter-rhone",
-      "label": "Vallée du Rhône — Inter Rhône",
-      "name": "Inter Rhône — Interprofession des vins AOC Côtes du Rhône et Vallée du Rhône",
+      "label": "Vallée du Rhône · Inter Rhône",
+      "name": "Inter Rhône · Interprofession des vins AOC Côtes du Rhône et Vallée du Rhône",
       "html": "<p><strong>La récolte suit le circuit VENDANGES de droit commun.</strong> Inter Rhône propose un espace adhérent pour ses informations professionnelles.</p><p>Declarvins est présenté par les interprofessions comme un outil de DRM et de contrats. Son utilisation pour ces démarches ne remplace pas, à elle seule, le dépôt de votre déclaration de récolte.</p>",
       "sources": [
         {
@@ -456,8 +456,8 @@
     },
     {
       "id": "civr",
-      "label": "Roussillon — CIVR",
-      "name": "CIVR — Conseil interprofessionnel des vins du Roussillon",
+      "label": "Roussillon · CIVR",
+      "name": "CIVR · Conseil interprofessionnel des vins du Roussillon",
       "html": "<p><strong>Le dépôt douanier de récolte s’effectue dans VENDANGES selon le droit commun.</strong> Le site du CIVR permet d’identifier l’interprofession et les vins de son ressort.</p><p>Pour préparer la saisie, distinguez vos produits et vérifiez auprès de l’ODG les démarches de revendication. Une échéance de commercialisation d’un vin particulier ne remplace pas la date de dépôt de récolte.</p>",
       "sources": [
         {
@@ -477,8 +477,8 @@
     },
     {
       "id": "civs",
-      "label": "Savoie — CIVS",
-      "name": "CIVS — Comité interprofessionnel des vins de Savoie",
+      "label": "Savoie · CIVS",
+      "name": "CIVS · Comité interprofessionnel des vins de Savoie",
       "html": "<p><strong>La déclaration de récolte suit le circuit VENDANGES de droit commun.</strong> Le CIVS fournit sur son site actuel les coordonnées de l’interprofession.</p><p>Avant de déclarer, identifiez précisément l’appellation ou l’IGP de chaque volume et vérifiez les consignes de revendication auprès de l’ODG concerné. Une recherche « vins de Savoie » ne suffit pas à déterminer toutes les démarches applicables.</p>",
       "sources": [
         {
@@ -498,8 +498,8 @@
     },
     {
       "id": "ivse",
-      "label": "Sud-Est, vins IGP — Intervins Sud-Est",
-      "name": "IVSE — Intervins Sud-Est",
+      "label": "Sud-Est, vins IGP · Intervins Sud-Est",
+      "name": "IVSE · Intervins Sud-Est",
       "html": "<p><strong>Pour la déclaration de récolte relevant du droit commun, utilisez VENDANGES.</strong> Intervins Sud-Est dispose d’un site officiel avec un espace adhérent et les dénominations de son ressort.</p><p>La plateforme commune Declarvins concerne notamment les DRM et les contrats. Distinguez ces opérations du dépôt de récolte et des démarches de revendication propres à votre IGP.</p>",
       "sources": [
         {
@@ -523,8 +523,8 @@
     },
     {
       "id": "ivso",
-      "label": "Sud-Ouest — IVSO",
-      "name": "IVSO — Interprofession des vins du Sud-Ouest",
+      "label": "Sud-Ouest · IVSO",
+      "name": "IVSO · Interprofession des vins du Sud-Ouest",
       "html": "<p><strong>Pour les récoltes relevant du circuit douanier de droit commun, le dépôt s’effectue dans VENDANGES.</strong> L’IVSO est l’éditeur du site Vignobles du Sud-Ouest.</p><p>Identifiez l’interprofession et l’ODG de chaque produit plutôt que de retenir seulement « Sud-Ouest » : l’Armagnac, Bergerac-Duras et Cahors / Côtes du Lot ont leurs propres organismes, présentés séparément dans ce guide.</p>",
       "sources": [
         {

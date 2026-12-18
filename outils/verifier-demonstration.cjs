@@ -19,7 +19,7 @@ assert.match(html, /domaine fictif/i);
 assert.match(html, /aucun achat/i);
 assert.match(html, /réservation simulée/i);
 assert.match(html, /class="saas-bridge"/, 'Volet professionnel commun attendu');
-assert.match(html, /Projection — futures API à construire/, 'Les connexions futures doivent être annoncées comme telles');
+assert.match(html, /Projection · futures API à construire/, 'Les connexions futures doivent être annoncées comme telles');
 assert.match(html, /Cette démo n’est pas connectée au logiciel/, 'Aucune connexion réelle ne doit être suggérée');
 assert.doesNotMatch(js, /\b(?:fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|WebSocket)\b/, 'La démo ne transmet ni ne persiste de données');
 assert.doesNotMatch(html, /<form\b[^>]*\baction\s*=/, 'Aucun destinataire de formulaire dans une simulation');

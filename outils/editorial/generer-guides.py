@@ -80,7 +80,7 @@ for entry in entries:
     p = profiles[entry['id']]
     slug = p['slug']
     title = f'Déclaration de récolte {p["territoire"]} : circuit et consignes 2026'
-    description = f'Récolte 2026 — {p["territoire"]} : portail compétent, calendrier confirmé ou à vérifier, préparation et sources pour votre déclaration.'
+    description = f'Récolte 2026 · {p["territoire"]} : portail compétent, calendrier confirmé ou à vérifier, préparation et sources pour votre déclaration.'
     sources = list(entry['sources'])
     if not any(s['url'] == VENDANGES for s in sources):
         sources.append({'url': VENDANGES, 'label': 'Douane : circuits, échéances et accès VENDANGES'})

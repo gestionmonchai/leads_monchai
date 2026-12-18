@@ -208,7 +208,7 @@ globalThis.MonChaiFonctions = {
     },
     "degustation-visiteur": {
       "title": "Une dégustation courte ou guidée",
-      "text": "Tout le monde n’a ni le même temps ni les mêmes mots pour parler d’un vin. Mon Chai propose une note rapide ou un parcours guidé — observation, arômes, bouche et avis — pour recueillir le ressenti de chacun.",
+      "text": "Tout le monde n’a ni le même temps ni les mêmes mots pour parler d’un vin. Mon Chai propose une note rapide ou un parcours guidé · observation, arômes, bouche et avis · pour recueillir le ressenti de chacun.",
       "href": "/oenotourisme.html",
       "kind": "capture",
       "image": "assets/captures/degustation-visiteur.png",

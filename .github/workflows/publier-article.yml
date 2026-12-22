@@ -176,6 +176,10 @@ jobs:
         if: steps.choix.outputs.publier == 'oui' && inputs.test != true
         uses: actions/configure-pages@v5
 
+      - name: Assembler le prototype autonome à son adresse publique
+        if: steps.choix.outputs.publier == 'oui' && inputs.test != true
+        run: python site/outils/accueil-proto/publier.py
+
       # Même optimisation que static.yml, après la poussée : elle ne touche
       # que la copie publiée, jamais ce qui est commité.
       - name: Optimiser le site

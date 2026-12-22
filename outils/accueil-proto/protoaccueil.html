@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>Moins de paperasse, plus de domaine · Mon Chai</title>
+<meta name="description" content="Et si on parlait de votre vrai métier ? Prenez position, racontez votre quotidien et découvrez votre compte rendu Mon Chai.">
+<link rel="icon" href="assets/favicon.png"><link rel="stylesheet" href="vote.css">
+<script defer src="parcours.js"></script><script defer src="catalogue.js"></script><script defer src="editions.js"></script><script defer src="moteur.js"></script><script defer src="vote.js"></script>
+</head>
+<body>
+<a class="skip" href="#experience">Aller au contenu</a>
+<header><a href="/protoaccueil" class="brand"><img src="assets/mon-chai.webp" alt="Mon Chai, logiciel viticole" width="602" height="195"></a><span class="header-note">La parole aux vignerons</span><a class="header-link" href="https://monchai.fr/tarifs.html">Les tarifs ↗</a></header>
+<main id="experience">
+<section id="intro" class="intro">
+<div class="intro-copy"><p class="eyebrow">Votre domaine mérite mieux que la paperasse</p>
+<h1>Vous faites du vin.<br><em>Ou de l’administratif ?</em></h1>
+<p class="lead">Les vignes. Le chai. Les clients. Et tous ces écrans entre les trois. Parlons de ce qui vous prend vraiment du temps.</p>
+<button class="button wine" id="start">J’ai mon mot à dire <span aria-hidden="true">↗</span></button>
+<p class="quiet">8 questions · À votre rythme · Votre compte rendu à la fin</p>
+</div>
+<div class="intro-scene"><img src="assets/carnet.webp" alt="Un carnet de domaine ouvert sur une table de bois." width="1380" height="920"><div class="scene-caption"><span>Votre métier mérite votre temps.</span><span>Mon Chai</span></div></div>
+<div class="facts"><article><strong>86</strong><p>déclarations potentielles recensées pour la filière viticole.</p></article><article><strong>54</strong><p>portails entre administrations et organismes professionnels.</p></article><div class="fact-context"><p>Un constat cité par le Sénat en 2025, à partir du recensement annoncé en février 2024.</p><a href="https://www.senat.fr/rap/r25-096/r25-09613.html" target="_blank" rel="noopener noreferrer">Lire le rapport ↗</a><small>Ces obligations varient selon les activités du domaine.</small></div></div>
+</section>
+<section id="journey" hidden aria-labelledby="question-title">
+<div class="journey-top"><button class="text-button" id="back">← Retour</button><span id="counter"></span><button class="text-button" id="later">Passer →</button></div><div class="track" aria-hidden="true"><div id="progress"></div></div>
+<div class="question-layout"><aside class="question-aside"><p class="eyebrow" id="category"></p><p class="side-title">Parlons<br><em>franchement.</em></p><p id="context"></p><a id="source" target="_blank" rel="noopener noreferrer"></a><p class="aside-bottom">Vos réponses restent dans cet onglet.</p></aside>
+<div id="card" class="vote-card"><div class="card-top"><span id="kind" class="eyebrow"></span><span class="card-sign" aria-hidden="true">M<span>C</span></span></div><h2 id="question-title" tabindex="-1"></h2><p id="question-hint"></p><div id="response-area"></div><div id="feedback" aria-live="polite"></div></div></div>
+<div class="journey-bottom"><button class="text-button" id="partial">Voir mon compte rendu maintenant ↗</button><span class="quiet">Vous pouvez passer chaque question.</span></div>
+</section>
+<section id="report" hidden aria-labelledby="report-title"></section>
+<noscript><div class="noscript"><p>Activez JavaScript pour composer votre compte rendu, ou découvrez directement le logiciel.</p><a href="https://monchai.fr/fonctionnalites.html">Parcourir Mon Chai ↗</a></div></noscript>
+</main>
+<footer><span>Imaginé avec les vignerons. Développé en France.</span><a href="https://monchai.fr/politique-confidentialite.html">Confidentialité</a><a href="https://monchai.fr/">Découvrir Mon Chai ↗</a></footer>
+<div id="status" class="sr" role="status" aria-live="polite"></div>
+</body></html>

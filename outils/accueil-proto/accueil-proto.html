@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light">
+  <title>Mon Chai · Le logiciel du domaine viticole</title>
+  <meta name="description"
+    content="Parcourez Mon Chai à la carte, de la vigne à la vente. Choisissez les besoins de votre domaine pour découvrir les fonctionnalités correspondantes.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="parcours.js"></script>
+  <script defer src="catalogue.js"></script>
+  <script defer src="editions.js"></script>
+  <script defer src="moteur.js"></script>
+  <script defer src="dessins.js"></script>
+  <script defer src="vues.js"></script>
+  <script defer src="simulateur.js"></script>
+  <script defer src="app.js"></script>
+</head>
+
+<body>
+  <a class="skip" href="#principal" tabindex="0">Aller au contenu</a>
+  <header class="masthead">
+    <div class="wrap head-inner">
+      <a class="brand" href="#principal" aria-label="Mon Chai, accueil"><img src="assets/mon-chai.webp" width="602"
+          height="195" alt="Mon Chai · Logiciel viticole"></a>
+      <nav class="head-nav" id="head-nav" aria-label="Navigation principale">
+        <a href="#logiciel">Le logiciel</a><a href="#tarifs">Tarifs</a><a href="#questions">Questions fréquentes</a>
+        <button type="button" class="edit-link" data-act="edit">Mes priorités</button>
+        <a class="mobile-login" href="https://tester.monchai.fr/auth/connexion/" target="_blank"
+          rel="noopener noreferrer">Connexion ↗</a>
+        <button type="button" class="mobile-lab" data-act="lab">Simulateur du prototype</button>
+      </nav>
+      <div class="head-actions"><a class="login" href="https://tester.monchai.fr/auth/connexion/" target="_blank"
+          rel="noopener noreferrer">Connexion <span aria-hidden="true">↗</span></a>
+        <button type="button" class="edit-link edit-mobile" data-act="edit" aria-label="Modifier mes priorités"
+          title="Modifier mes priorités"></button>
+        <a class="button wine demo-header" data-event="demo" href="https://calendar.app.google/bJGuZudhQ7q9ka3T9"
+          target="_blank" rel="noopener noreferrer"><span class="long-label">Réserver une démo</span><span
+            class="short-label">Démo</span> <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" data-act="menu" aria-expanded="false" aria-controls="head-nav"
+          aria-label="Ouvrir le menu">☰</button>
+      </div>
+    </div>
+  </header>
+  <main id="principal" tabindex="-1">
+    <section class="hero" aria-labelledby="titre">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow on-wine"><span class="flourish" aria-hidden="true"></span>Logiciel de gestion viticole
+          </div>
+          <h1 id="titre" tabindex="-1"><span class="title-line">Un seul logiciel</span> <span class="title-line">pour
+              gérer votre</span> <em class="title-line">domaine viticole.</em></h1>
+          <p id="hero-sub">De la vigne à la vente, découvrez ce que Mon Chai peut simplifier dans votre quotidien.</p>
+          <div class="hero-actions" id="hero-actions"><a class="button cream" href="#priorites">Choisir mes priorités
+              <span aria-hidden="true">↓</span></a><a class="text-link light" href="#logiciel">Explorer le logiciel</a>
+          </div>
+        </div>
+        <figure class="plate" aria-label="Carnet photographique du domaine">
+          <div class="photo-frame"><img id="photo" width="1380" height="920" fetchpriority="high"
+              src="assets/service.webp" alt="Un vin rouge servi dans un verre de Bourgogne sur une table de noyer.">
+          </div>
+          <figcaption><button id="photo-caption" type="button" class="caption-link" data-act="photo-feature">Le service
+              au caveau</button>
+            <div class="plate-controls"><span class="plate-count" id="photo-count">01 / 04</span><button type="button"
+                class="circle" data-act="photo-back" aria-label="Photographie précédente">‹</button><button
+                type="button" class="circle" data-act="photo-next" aria-label="Photographie suivante">›</button></div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="priorities" id="priorites" aria-label="Personnalisation de la visite">
+      <div class="wrap" id="question-area"></div>
+    </section>
+    <section class="catalog-section" id="logiciel" aria-labelledby="logiciel-titre">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow"><span class="flourish" aria-hidden="true"></span>Le logiciel</div>
+          <h2 id="logiciel-titre" class="headline">De la vigne <em>à la vente.</em></h2>
+          <p id="overview">Mon Chai relie les parcelles, le travail de cave et la commercialisation dans un même dossier
+            de domaine.</p>
+        </div>
+        <div id="composition"></div>
+      </div>
+    </section>
+    <section id="questions" class="faq-section" aria-labelledby="faq-titre">
+      <div class="wrap faq-grid">
+        <div>
+          <div class="eyebrow"><span class="flourish" aria-hidden="true"></span>Questions fréquentes</div>
+          <h2 class="headline" id="faq-titre">Avant de <em>commencer.</em></h2>
+        </div>
+        <div id="faq-list"></div>
+      </div>
+    </section>
+    <section class="closing">
+      <div class="wrap closing-grid">
+        <h2 class="headline" id="final-title">Et si l’on parcourait votre domaine ensemble ?</h2>
+        <div class="closing-actions" id="final-actions"></div>
+      </div>
+    </section>
+    <noscript>
+      <section class="wrap no-script">
+        <h2>Parcourir Mon Chai</h2>
+        <p>Le logiciel rassemble le parcellaire, les vendanges, la cave, les stocks et les ventes. L’abonnement est de
+          59 € HT par mois ou 590 € HT par an, pour deux utilisateurs inclus.</p><a
+          href="https://monchai.fr/fonctionnalites.html" rel="noreferrer">Voir toutes les fonctionnalités</a> · <a
+          href="https://monchai.fr/tarifs.html" rel="noreferrer">Consulter les tarifs</a>
+      </section>
+    </noscript>
+  </main>
+  <footer>
+    <div class="wrap foot-inner"><a href="#principal" class="brand"><img src="assets/mon-chai.webp" width="602"
+          height="195" alt="Mon Chai, accueil"></a>
+      <p>De la vigne à la vente.</p><a href="https://monchai.fr/" target="_blank" rel="noopener noreferrer">monchai.fr
+        ↗</a>
+    </div>
+  </footer>
+  <button type="button" id="lab-launch" class="lab-launch" data-act="lab" aria-haspopup="dialog"><span class="lab-icon"
+      aria-hidden="true">⚙</span> Simulateur</button>
+  <div class="sr" id="annonce" role="status" aria-live="polite"></div>
+  <dialog id="feature-dialog" class="dialog feature-dialog" aria-labelledby="feature-title">
+    <div id="feature-body"></div>
+  </dialog>
+  <dialog id="edit-dialog" class="dialog edit-dialog" aria-labelledby="edit-title">
+    <div id="edit-body"></div>
+  </dialog>
+  <dialog id="lab-dialog" class="dialog lab-dialog" aria-labelledby="lab-title">
+    <div id="lab-body"></div>
+  </dialog>
+</body>
+
+</html>

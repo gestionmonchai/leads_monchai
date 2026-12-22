@@ -36,6 +36,8 @@ jobs:
         run: python outils/header/generer.py .
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Assembler le prototype autonome à son adresse publique
+        run: python outils/accueil-proto/publier.py
       # Minification et CSS de l'accueil intégré à la page (outils/construire/
       # construire.js), sur cette copie seulement. En cas d'échec, le site part
       # tel quel : l'étape ne bloque pas le déploiement.
